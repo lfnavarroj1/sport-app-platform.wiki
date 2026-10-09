@@ -11,7 +11,7 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | Dimensión | Estado resumido | Evidencia o limitación |
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
-| Planeación | Tres sprints; capacidad histórica de 28, 28 y 42 PHU | Fechas y compromiso por HU pendientes de registrar |
+| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | 33 HU asignadas; 7 HU y 19 PHU permanecen sin asignar |
 | Backend | Andamiaje y HU001 backend/BFF web verificados localmente | Sin commit del incremento, CI remota ni despliegue |
 | Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |

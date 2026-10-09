@@ -20,7 +20,8 @@ Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, c
 | Control | Valor |
 | --- | --- |
 | Backlog consolidado | 40 HU, 100 PHU |
-| Línea base histórica | 33 HU asignadas a tres sprints; 7 HU sin asignar |
+| Cronograma vigente | S1: 05–18 oct.; S2: 19 oct.–1 nov.; S3: 2–22 nov.; evaluación: 23–29 nov. de 2026 |
+| Planeación inicial | 33 HU asignadas a tres sprints; 7 HU sin asignar |
 | Incrementos verticales aceptados en el ciclo actual | `N/D`: no existe todavía un cierre registrado |
 | Evidencia funcional actual | HU001 verificada localmente en backend y BFF web; cliente Angular y E2E pendientes |
 | Calidad verificada | Backend: 157 pruebas y 96 % de cobertura local |

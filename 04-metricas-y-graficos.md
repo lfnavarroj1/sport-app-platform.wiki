@@ -21,7 +21,7 @@ La capacidad planificada sirve como referencia, no como velocidad real.
 
 ```mermaid
 xychart-beta
-    title "Capacidad histórica planificada"
+    title "Capacidad planificada por sprint"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3"]
     y-axis "PHU" 0 --> 45
     bar [28, 28, 42]
@@ -35,7 +35,7 @@ El burndown usa el compromiso del sprint después de la planeación. Cada día r
 
 | Día | PHU ideales pendientes | PHU reales pendientes | Cambio de alcance | Motivo |
 | ---: | ---: | ---: | ---: | --- |
-| 0 | `N/D` | `N/D` | 0 | Registrar al iniciar el Sprint 1 |
+| 0 | 20 | `N/D` | 0 | Línea base del 05/10/2026 |
 
 Fórmula de la línea ideal para un sprint de `D` días:
 
@@ -45,7 +45,7 @@ Pendiente ideal del día d = compromiso inicial × (1 - d / D)
 
 Si entra o sale alcance, registre el cambio en una columna separada. No modifique retroactivamente la línea base.
 
-### Línea ideal de referencia para un sprint de 28 PHU
+### Línea ideal del Sprint 1: 20 PHU
 
 Este gráfico no representa ejecución real. Muestra la reducción lineal ideal durante diez días hábiles.
 
@@ -54,7 +54,7 @@ xychart-beta
     title "Sprint burndown ideal de referencia"
     x-axis ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10"]
     y-axis "PHU pendientes" 0 --> 30
-    line [28, 25.2, 22.4, 19.6, 16.8, 14, 11.2, 8.4, 5.6, 2.8, 0]
+    line [20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 0]
 ```
 
 Cuando existan mediciones, el gráfico debe mostrar la línea ideal y una segunda línea con los PHU reales pendientes.
@@ -72,7 +72,7 @@ El release burndown requiere primero aprobar qué HU forman el MVP. No debe usar
 
 ### Referencia contra el backlog completo
 
-La siguiente gráfica reproduce el comportamiento esperado de un release burndown como el del ejemplo: el eje horizontal representa los sprints y el vertical los PHU pendientes al inicio de cada sprint. Usa los 100 PHU del backlog completo y descuenta la capacidad histórica 28/28/42. Es una referencia de planeación; el release real debe recalcularse con las HU del MVP ratificado.
+La siguiente gráfica reproduce el comportamiento esperado de un release burndown como el del ejemplo: el eje horizontal representa los sprints y el vertical los PHU pendientes al inicio de cada sprint. Usa los 100 PHU del backlog completo y descuenta la capacidad planificada 28/28/42. Es una referencia de planeación; el release real debe recalcularse con las HU del MVP ratificado.
 
 ```mermaid
 xychart-beta
@@ -82,7 +82,7 @@ xychart-beta
     line [100, 72, 44, 2]
 ```
 
-El saldo final de 2 PHU muestra que la capacidad histórica de 98 PHU no cubre automáticamente un backlog de 100 PHU.
+El saldo final de 2 PHU muestra que la capacidad planificada de 98 PHU no cubre automáticamente un backlog de 100 PHU.
 
 ## Value chart
 

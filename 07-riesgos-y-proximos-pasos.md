@@ -4,7 +4,7 @@
 
 | Riesgo | Impacto en la presentación | Respuesta inmediata |
 | --- | --- | --- |
-| Sprints sin fechas ni compromiso registrados | No se pueden calcular burndown, velocidad ni predictibilidad | Configurar campos y sprints en GitHub Projects |
+| Sprint 1 sin mediciones diarias de burndown | No se puede comparar avance real con los 20 PHU comprometidos | Registrar desde el 05/10/2026 el saldo diario y su evidencia |
 | Andamiajes sin commit ni PR | No existe evidencia reproducible de integración | Crear ramas, PR y ejecutar checks remotos |
 | HU001 sin cliente Angular | No existe un incremento vertical aceptable | Implementar formulario, contrato y E2E |
 | Aplicación móvil sin andamiaje | Bloquea HU026–HU040 y varios requisitos MVP | Completar stack, comandos y CI móvil |
@@ -15,7 +15,7 @@
 
 ## Próximos pasos recomendados
 
-1. Definir fechas, objetivo y HU del Sprint 1 en GitHub Projects.
+1. Formular el objetivo del Sprint 1 y ratificar sus ocho HU en GitHub Projects.
 2. Asignar valor de negocio a las HU candidatas del MVP.
 3. Versionar e integrar el andamiaje backend y web mediante PR.
 4. Cerrar HU001 como incremento web vertical con E2E.
@@ -26,7 +26,7 @@
 
 ## Decisiones requeridas del equipo
 
-- fechas reales de los tres sprints;
+- objetivo y compromiso ratificado de cada sprint;
 - HU incluidas en la primera release;
 - responsable que acepta funcionalmente las HU;
 - puntuación de valor de negocio;
