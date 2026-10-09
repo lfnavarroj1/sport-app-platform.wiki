@@ -1,0 +1,58 @@
+# Avance de historias y MVP
+
+## Backlog por dominio
+
+| Dominio | HU | PHU | Avance verificable al corte |
+| --- | ---: | ---: | --- |
+| Gestión de usuarios | 8 | 20 | HU001 parcial: backend y BFF web verificados localmente; cliente y E2E pendientes |
+| Gestión de afiliación | 2 | 7 | Sin HU aceptadas registradas |
+| Servicios complementarios | 6 | 14 | Sin HU aceptadas registradas |
+| Gestión de entrenamientos | 14 | 36 | Sin HU aceptadas registradas |
+| Eventos masivos | 9 | 20 | Sin HU aceptadas registradas |
+| Gestión de terceros | 1 | 3 | Sin HU aceptadas registradas |
+| **Total** | **40** | **100** | **Ninguna HU tiene todavía evidencia vertical aceptada** |
+
+El detalle operativo se administrará en el [Project 2](https://github.com/users/lfnavarroj1/projects/2); esta wiki publica únicamente el resumen verificable.
+
+La asignación HU–Sprint del [Project 2](https://github.com/users/lfnavarroj1/projects/2) ya está incorporada como línea base histórica en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint). Aunque las 33 HU incluidas allí aparecen como `Done`, ese estado corresponde a 2024 y no se contabiliza como avance de la reimplementación actual.
+
+## Distribución del esfuerzo por dominio
+
+```mermaid
+xychart-beta
+    title "PHU del backlog por dominio"
+    x-axis ["Usuarios", "Afiliación", "Servicios", "Entrenamientos", "Eventos", "Terceros"]
+    y-axis "PHU" 0 --> 40
+    bar [20, 7, 14, 36, 20, 3]
+```
+
+Gestión de entrenamientos concentra 36 PHU y constituye el mayor bloque funcional del backlog.
+
+## Estado de HU001
+
+```mermaid
+flowchart LR
+    W[Cliente Angular\nPendiente]
+    B[BFF web\nVerificado localmente]
+    U[Usuarios\nVerificado localmente]
+    P[(PostgreSQL y outbox)\nVerificado localmente]
+    E[Pub/Sub emulado\nVerificado localmente]
+
+    W --> B --> U --> P --> E
+```
+
+HU001 no suma velocidad ni valor entregado hasta completar el cliente Angular, el recorrido E2E, la integración y la aceptación del sprint. El avance parcial sí reduce riesgo y debe mostrarse en la explicación técnica.
+
+## Avance del MVP
+
+| Grupo de alcance | Situación | Próxima evidencia |
+| --- | --- | --- |
+| Registro y selección de plan | HU001 backend parcial; HU016 pendiente | Registro web E2E y selección de plan demostrable |
+| Servicios de terceros | Diseñado | Dos servicios creados, publicados y consultables |
+| Plan y calendario | Diseñado | Plan creado y visible en web y móvil |
+| Sesión deportiva móvil | Diseñado | Inicio/fin idempotente desde móvil |
+| Plan gratuito, intermedio y premium | Backlog trazado; selección pendiente | Capacidades elegidas y aceptadas por plan |
+| Backend y persistencia en nube | Arquitectura documentada | Inventario desplegado, migraciones y smoke |
+| Atributos de calidad | Evidencia histórica parcial | Cinco tácticas medidas en ambiente representativo |
+
+El estado oficial resumido se mantiene en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes#alcance-mínimo) y se actualiza con evidencia del Project y de los repositorios.

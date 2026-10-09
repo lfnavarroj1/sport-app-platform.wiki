@@ -1,0 +1,63 @@
+# Decisiones, fuentes y alcance
+
+## Fuentes de verdad
+
+| Información | Fuente operativa |
+| --- | --- |
+| Backlog, sprint, estado y responsables | GitHub Projects |
+| Código y pruebas | repositorio propietario del componente |
+| Versión de componente | archivo de versión, tag y release del componente |
+| Composición entregada | manifiesto y tag de `sport-app-platform` |
+| Evidencia de calidad | GitHub Actions y reportes identificados |
+| Explicación para interesados | esta wiki |
+
+Los documentos académicos de entrada y la arquitectura detallada conservan la historia de las decisiones. Cuando una decisión posterior contradice una entrega anterior, prevalece el ADR aceptado más reciente.
+
+## Decisiones vigentes
+
+| ADR | Decisión resumida | Estado |
+| --- | --- | --- |
+| ADR-001 | Microservicios por dominio | Aceptada |
+| ADR-002 | CQRS selectivo | Aceptada con reservas |
+| ADR-003 | Persistencia PostgreSQL por servicio | Aceptada |
+| ADR-004 | Mensajería con Pub/Sub | Aceptada con reservas |
+| ADR-005 | GKE, Cloud Run y Cloud SQL | Aceptada |
+| ADR-006 | BFF independiente para web y móvil | Aceptada |
+| ADR-007 | Adaptador para Strava | Aceptada con reservas |
+| ADR-008 | Descubrimiento mediante Kubernetes | Aceptada |
+| ADR-009 | Hash y JWT centralizados | Aceptada con reservas |
+| ADR-012 | Angular, Android MVVM e internacionalización | Aceptada |
+| ADR-013 | FastAPI como framework backend | Aceptada |
+| ADR-014 | Locust y k6 para rendimiento | Aceptada |
+| ADR-015 | Outbox y proyector de usuarios | Aceptada |
+| ADR-016 | Publicador y proyector por dominio CQRS | Aceptada |
+| ADR-017 | Infraestructura local y GCP | Propuesta para ratificación |
+| ADR-018 | Kubernetes local con Docker Desktop | Aceptada |
+| ADR-019 | GitHub Actions para CI/CD | Propuesta para ratificación |
+| ADR-020 | Repositorio integrador y versiones independientes | Aceptada; implementación pendiente |
+
+## Flujo Git acordado
+
+Los cuatro repositorios usan `main` como rama principal, equivalente a `Master` en el diagrama histórico, y `develop` como rama de integración. Cada HU se desarrolla en `feature/HUxxx-*`; cada sprint aceptado pasa por `release/vX.Y.Z`; un hotfix parte de `main` y se reintegra tanto en `main` como en `develop`.
+
+## Alcance mínimo
+
+El MVP debe demostrar, como mínimo:
+
+- registro y gestión básica de usuarios;
+- selección de plan de afiliación;
+- creación, publicación y consulta de servicios;
+- plan de entrenamiento y calendario;
+- inicio y finalización de una práctica móvil;
+- integración entre clientes, BFF y servicios;
+- backend y persistencia desplegados en la nube;
+- atributos de calidad medidos con evidencia;
+- versiones reproducibles de componentes y plataforma.
+
+Una capacidad se reporta como cumplida únicamente cuando tiene recorrido vertical, criterios aceptados, pruebas aplicables, versión identificada y evidencia enlazada.
+
+## Organización de repositorios
+
+`sport-app-backend`, `sport-app-frontend` y `sport-app-movil` conservan versiones independientes. `sport-app-platform` los incorpora como submódulos, centraliza Terraform y fija una combinación compatible por sprint mediante un manifiesto de release.
+
+La Wiki comunica el proyecto, el README orienta el uso del repositorio y GitHub Projects administra el trabajo. Ninguno reemplaza las fuentes ejecutables de código, CI y artefactos.

@@ -1,0 +1,48 @@
+# Resumen ejecutivo de SportApp
+
+## Problema y propuesta
+
+SportApp busca integrar en una sola solución el perfil del deportista, planes de entrenamiento y alimentación, servicios profesionales, eventos deportivos, seguimiento de sesiones e integraciones externas. La solución contempla aplicaciones web y móvil, BFF por canal, microservicios por dominio, persistencia PostgreSQL y mensajería Pub/Sub.
+
+El alcance académico exige un prototipo demostrable, backend y persistencia en la nube y evidencia de tácticas para atributos de calidad. La [síntesis de alcance y decisiones](10-decisiones-y-fuentes#alcance-mínimo) es la fuente de la wiki para decidir qué se presenta como cumplido.
+
+## Estado al 2026-10-09
+
+| Dimensión | Estado resumido | Evidencia o limitación |
+| --- | --- | --- |
+| Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
+| Planeación | Tres sprints; capacidad histórica de 28, 28 y 42 PHU | Fechas y compromiso por HU pendientes de registrar |
+| Backend | Andamiaje y HU001 backend/BFF web verificados localmente | Sin commit del incremento, CI remota ni despliegue |
+| Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
+| Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
+| Calidad backend | 157 pruebas, 96 % de cobertura | Evidencia local del 2026-10-08 |
+| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por cliente web y E2E |
+| Nube | Arquitectura objetivo documentada | GCP, WIF, registro y destino sin ratificar |
+
+## Lectura del avance
+
+El proyecto ya redujo riesgo técnico en el backend: fijó stack, estructura, contratos, comandos reproducibles, pruebas, imagen OCI y Kubernetes local. El siguiente resultado que cambia el estado del producto es cerrar un incremento vertical: cliente Angular → BFF web → usuarios → persistencia/evento, con CI remota y demo de HU001.
+
+La presentación no debe confundir andamiaje con valor funcional. El andamiaje habilita el desarrollo; una HU aceptada demuestra valor entregado.
+
+## Distribución del backlog por canal
+
+```mermaid
+pie showData
+    title Distribución de PHU por canal
+    "Web HU001 a HU025" : 64
+    "Móvil HU026 a HU040" : 36
+```
+
+Esta distribución describe alcance estimado, no avance ejecutado.
+
+## Indicadores para el siguiente corte
+
+| Indicador | Situación actual | Siguiente evidencia esperada |
+| --- | --- | --- |
+| Velocidad real | `N/D` | Primer cierre de sprint con PHU aceptados |
+| Burndown | `N/D` | Compromiso y saldo diario del Sprint 1 |
+| Valor entregado | `N/D` | Valor de negocio asignado y HU aceptadas |
+| Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
+| CI remota | No evidenciada | PR con checks requeridos en verde |
+| MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |
