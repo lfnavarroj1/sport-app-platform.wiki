@@ -2,7 +2,7 @@
 
 ## Línea base histórica
 
-La planeación académica calculó una capacidad disponible de 28 PHU para cada sprint de dos semanas y 42 PHU para un sprint de tres semanas. La capacidad total planificada es 98 PHU. La asignación de historias se verificó el 9 de octubre de 2026 en el [Project 2 de SportApp-G9](https://github.com/users/lfnavarroj1/projects/2).
+La planeación académica calculó una capacidad disponible de 28 PHU para cada sprint de dos semanas y 42 PHU para un sprint de tres semanas. La capacidad total planificada es 98 PHU. La asignación histórica se conservó como referencia y fue cargada el 9 de octubre de 2026 en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4), creado desde cero para el ciclo vigente.
 
 ```mermaid
 xychart-beta
@@ -12,7 +12,7 @@ xychart-beta
     bar [28, 28, 42]
 ```
 
-| Sprint | Fechas históricas | Duración | Capacidad planificada | HU asignadas en Project 2 | PHU de HU |
+| Sprint | Fechas históricas de referencia | Duración | Capacidad planificada | HU en Project 4 | PHU de HU |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Sprint 1 | 1–14 abr. 2024 | 2 semanas | 28 | 8 | 20 |
 | Sprint 2 | 15–28 abr. 2024 | 2 semanas | 28 | 10 | 25 |
@@ -20,9 +20,9 @@ xychart-beta
 | Sin asignar | — | — | — | 7 | 19 |
 | **Total** | **7 semanas** | — | **98** | **40** | **100** |
 
-El catálogo consolidado suma 100 PHU. La Entrega 3 mencionó 104 PHU en su texto, pero la suma verificable de HU001–HU040 es 100. El Project 2 asigna 33 HU y 81 PHU; no incluye HU002, HU007, HU008, HU012, HU013, HU030 ni HU040, que suman 19 PHU. Por tanto, el tablero histórico no constituye todavía un compromiso completo del backlog actual.
+El catálogo consolidado suma 100 PHU. La Entrega 3 mencionó 104 PHU en su texto, pero la suma verificable de HU001–HU040 es 100. El Project 4 contiene las 40 HU nuevas: 33 HU y 81 PHU tienen un sprint inicial; HU002, HU007, HU008, HU012, HU013, HU030 y HU040, que suman 19 PHU, permanecen `Sin asignar`.
 
-El Project 2 también contiene historias de arquitectura y 21 puntos de deuda técnica. Esos ítems deben reportarse aparte y no mezclarse con los 100 PHU funcionales del catálogo.
+Las historias de arquitectura y la deuda técnica del Project 2 no se copiaron. Toda tarea técnica nueva debe crearse en el repositorio propietario y enlazarse con la HU vigente, sin mezclar sus puntos con los 100 PHU funcionales.
 
 ## Historias por sprint
 
@@ -35,13 +35,13 @@ El Project 2 también contiene historias de arquitectura y 21 puntos de deuda t�
 
 ```mermaid
 xychart-beta
-    title "PHU de HU asignados en Project 2"
+    title "PHU de HU en Project 4"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sin asignar"]
     y-axis "PHU" 0 --> 40
     bar [20, 25, 36, 19]
 ```
 
-La marca `Done` del tablero corresponde a la ejecución histórica de 2024. No se usa para acreditar avance ni velocidad de la reimplementación actual: ese resultado exige evidencia vertical y aceptación en el ciclo vigente.
+El Project 4 comenzó con HU001 `En curso` y las demás historias en `Backlog`. Ningún estado `Done` del tablero anterior fue copiado; el avance y la velocidad del ciclo vigente exigen evidencia vertical y aceptación nueva.
 
 ## Planeación operativa
 
@@ -68,5 +68,5 @@ Los PHU no se recalculan después del sprint para hacer coincidir el plan con el
 
 ## Fuente de seguimiento
 
-GitHub Projects debe conservar como mínimo los campos `HU`, `Sprint`, `Estado`, `PHU`, `Valor de negocio`, `Responsable`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`. El [Project 2](https://github.com/users/lfnavarroj1/projects/2) actualmente ofrece `Sprint`, `Estimation`, `Status`, responsables y repositorio, pero todavía requiere campos específicos de valor de negocio, fecha de aceptación, versión y evidencia de la reimplementación.
+El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. Valor, fechas, responsables y evidencia se completan cuando exista una decisión o medición verificable; no se inventan para llenar el tablero.
 

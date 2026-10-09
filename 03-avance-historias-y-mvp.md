@@ -12,9 +12,9 @@
 | Gestión de terceros | 1 | 3 | Sin HU aceptadas registradas |
 | **Total** | **40** | **100** | **Ninguna HU tiene todavía evidencia vertical aceptada** |
 
-El detalle operativo se administrará en el [Project 2](https://github.com/users/lfnavarroj1/projects/2); esta wiki publica únicamente el resumen verificable.
+El detalle operativo se administra en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
 
-La asignación HU–Sprint del [Project 2](https://github.com/users/lfnavarroj1/projects/2) ya está incorporada como línea base histórica en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint). Aunque las 33 HU incluidas allí aparecen como `Done`, ese estado corresponde a 2024 y no se contabiliza como avance de la reimplementación actual.
+Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
 ## Distribución del esfuerzo por dominio
 
