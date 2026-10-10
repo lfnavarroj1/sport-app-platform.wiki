@@ -84,5 +84,5 @@ Los PHU no se recalculan después del sprint para hacer coincidir el plan con el
 
 ## Fuente de seguimiento
 
-El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. Valor, fechas, responsables y evidencia se completan cuando exista una decisión o medición verificable; no se inventan para llenar el tablero.
+El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. El valor inicial ya está ponderado sobre un total de 100 puntos; fechas, responsables y evidencia se completan cuando exista una decisión o medición verificable y no se inventan para llenar el tablero.
 

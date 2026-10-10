@@ -42,7 +42,7 @@ Esta distribución describe alcance estimado, no avance ejecutado.
 | --- | --- | --- |
 | Velocidad real | `N/D` | Primer cierre de sprint con PHU aceptados |
 | Burndown | `N/D` | Compromiso y saldo diario del Sprint 1 |
-| Valor entregado | `N/D` | Valor de negocio asignado y HU aceptadas |
+| Valor entregado | `N/D` | Primera HU aceptada; el backlog ya distribuye 100 puntos de valor |
 | Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
 | CI remota | Backend en verde en el PR #1 (13 checks) | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
 | MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |

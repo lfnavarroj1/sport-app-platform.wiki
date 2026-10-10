@@ -86,18 +86,38 @@ El saldo final de 2 PHU muestra que la capacidad planificada de 98 PHU no cubre 
 
 ## Value chart
 
-El valor de negocio es distinto de los PHU. Antes de planear, el Product Owner asigna a cada HU una puntuación de 1 a 10:
+El valor de negocio es distinto de los PHU. El backlog distribuye **100 puntos de valor** entre las 40 HU; así, el porcentaje de valor aceptado se obtiene directamente sobre una base de 100. La ponderación inicial usa valores de 1 a 5 por historia:
 
 | Puntuación | Interpretación |
 | ---: | --- |
-| 1–3 | Valor complementario o habilitador con impacto indirecto |
-| 4–6 | Valor relevante para un recorrido o requisito del MVP |
-| 7–8 | Valor alto y visible para usuarios o evaluadores |
-| 9–10 | Capacidad imprescindible para aceptar la release |
+| 1 | Valor complementario o de evolución posterior |
+| 2 | Aporte funcional acotado |
+| 3 | Valor relevante para un recorrido de usuario |
+| 4 | Capacidad de alto impacto para el MVP |
+| 5 | Capacidad esencial o habilitadora de recorridos principales |
+
+La distribución completa está en el catálogo de historias. HU003 incluye el inicio de sesión web y móvil como una sola historia, con 5 puntos de valor; no se duplica por canal.
+
+```mermaid
+xychart-beta
+    title "Puntos de valor por dominio"
+    x-axis ["Usuarios", "Afiliación", "Servicios", "Entrenamientos", "Eventos", "Terceros"]
+    y-axis "Valor" 0 --> 35
+    bar [22, 7, 16, 31, 21, 3]
+```
+
+```mermaid
+xychart-beta
+    title "Puntos de valor por sprint inicial"
+    x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sin asignar"]
+    y-axis "Valor" 0 --> 40
+    bar [22, 34, 31, 13]
+```
 
 ```text
 Valor entregado del sprint = suma del valor de negocio de HU aceptadas
 Eficiencia de valor = valor entregado / PHU aceptados
+Avance de valor de la release = valor aceptado acumulado / 100
 ```
 
 No asigne valor proporcional a trabajo parcial. Para evitar sesgo, la puntuación se fija antes del sprint y cualquier cambio queda registrado.
@@ -106,7 +126,7 @@ No asigne valor proporcional a trabajo parcial. Para evitar sesgo, la puntuació
 
 ```mermaid
 flowchart LR
-    V[Asignar valor 1 a 10\nantes del sprint]
+    V[Asignar y ratificar valor\nsobre un total de 100]
     P[Planear HU\npor sprint]
     A[Aceptar HU\nen la revisión]
     S[Sumar valor\nde HU aceptadas]
@@ -115,7 +135,7 @@ flowchart LR
     V --> P --> A --> S --> G
 ```
 
-El `value chart` cuantitativo se incorpora cuando el responsable de producto asigne valor a las HU. Hasta entonces se mantiene como `N/D`; no se dibuja una serie de ceros.
+La línea de valor planificado puede construirse desde esta distribución. La línea de valor entregado permanece como `N/D` hasta que exista al menos una HU aceptada; no se dibuja una serie de ceros para simular avance.
 
 ## Métricas que no se usarán como velocidad
 
