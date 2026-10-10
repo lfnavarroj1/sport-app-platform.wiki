@@ -1,15 +1,33 @@
 # Arquitectura de la solución
 
-## Vista para presentación
+## Propósito
+
+Esta sección presenta la arquitectura general de SportApp para interesados técnicos y no técnicos. Resume la documentación detallada de `arquitectura/` sin trasladar a la Wiki las instrucciones operativas destinadas al desarrollo con agentes.
+
+Las vistas describen principalmente la **arquitectura objetivo**. Un elemento dibujado no se considera implementado hasta que exista código, prueba, despliegue o evidencia operativa enlazada.
+
+## Mapa de vistas
+
+| Vista | Pregunta que responde | Contenido |
+| --- | --- | --- |
+| [Contexto y alcance](06-1-contexto-y-alcance) | ¿Quién usa SportApp y con qué sistemas se relaciona? | Actores, problema, capacidades, límites y diagrama de contexto. |
+| [Vista funcional](06-2-vista-funcional) | ¿Cómo se distribuyen las responsabilidades? | Clientes, BFF, dominios, mensajería, persistencia y flujos principales. |
+| [Vista de despliegue](06-3-vista-de-despliegue) | ¿Dónde se ejecutan los componentes? | Entorno local, topología objetivo en GCP, comunicaciones y capacidad. |
+| [Vista de información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato y cómo se propaga? | Propiedad por dominio, PostgreSQL, CQRS, outbox y consistencia eventual. |
+| [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
+
+## Arquitectura general
 
 ```mermaid
 flowchart LR
-    WEB[Aplicación web\nAngular]
-    MOB[Aplicación móvil\nKotlin Android]
-    BW[BFF web]
-    BM[BFF móvil]
+    ACT["Deportistas, organizadores,<br/>proveedores y administradores"]
+    WEB["Aplicación web<br/>Angular"]
+    MOB["Aplicación móvil<br/>Kotlin Android"]
+    BFW[BFF web]
+    BFM[BFF móvil]
+    EDGE[API Gateway e Ingress]
 
-    subgraph CORE[Microservicios de dominio]
+    subgraph CORE[Microservicios por dominio]
       U[Usuarios]
       A[Afiliación]
       S[Servicios]
@@ -18,40 +36,53 @@ flowchart LR
       X[Terceros]
     end
 
-    DB[(PostgreSQL por dominio)]
     PS[Pub/Sub]
-    EXT[Strava y terceros]
+    DB[("PostgreSQL<br/>por dominio")]
+    EXT[Strava y dispositivos]
 
-    WEB --> BW
-    MOB --> BM
-    BW --> CORE
-    BM --> CORE
+    ACT --> WEB
+    ACT --> MOB
+    WEB --> BFW --> EDGE
+    MOB --> BFM --> EDGE
+    EDGE --> CORE
     CORE --> DB
     CORE <--> PS
     X <--> EXT
+    MOB <--> EXT
 ```
 
-## Decisiones que explican el diseño
+## Principios estructurales
 
-| Decisión | Razón para la presentación | Fuente detallada |
-| --- | --- | --- |
-| Microservicios por dominio | Separar responsabilidades y escalamiento | ADR-001 |
-| BFF por canal | Adaptar API a web y móvil sin exponer servicios internos | ADR-006 |
-| FastAPI | Stack backend vigente | ADR-013 |
-| CQRS selectivo y outbox | Separar lectura/escritura y publicar eventos sin perder atomicidad | ADR-002 y ADR-015 |
-| Kubernetes y GCP | Despliegue y escalamiento objetivo | ADR-005 |
-| GitHub Actions | Integración y entrega propuestas | ADR-019 |
-| Repositorio integrador | Combinar versiones independientes y reproducir una entrega completa | ADR-020 |
+1. Los microservicios se separan por dominio de negocio, no por pantalla.
+2. Web y móvil consumen un BFF propio y no acceden directamente a servicios internos ni bases de datos.
+3. Cada dominio es dueño de sus datos y no escribe en almacenes ajenos.
+4. Las operaciones síncronas usan API versionadas; la colaboración asíncrona usa eventos versionados en Pub/Sub.
+5. CQRS se aplica selectivamente a usuarios, entrenamientos y eventos.
+6. Los cambios de escritura y sus eventos se confirman mediante outbox transaccional.
+7. Strava y futuros terceros se aíslan detrás de adaptadores.
+8. Backend, web, móvil y plataforma conservan versiones independientes; la plataforma fija una composición reproducible por sprint.
 
-## Organización propuesta de repositorios
+## Estado verificable
+
+| Área | Estado al 09/10/2026 |
+| --- | --- |
+| Backend | Nueve paquetes Python administrados con uv; seis servicios de dominio, dos BFF y paquete compartido; HU001 verificada localmente. |
+| Persistencia local | PostgreSQL y migraciones Alembic verificadas para el alcance implementado. |
+| Contenedores y Kubernetes local | Imagen OCI, manifiestos base y overlay local presentes; renderizado validado. |
+| Web | Repositorio Angular disponible; integración vertical y E2E de HU001 pendientes. |
+| Móvil | Repositorio creado; andamiaje funcional pendiente. |
+| Plataforma | Repositorio integrador, submódulos, Wiki y Project 4 creados. |
+| GCP | Topología objetivo documentada; despliegue, WIF, Terraform y evidencia remota pendientes. |
+
+## Repositorios y versiones
 
 ```mermaid
 flowchart TB
-    P[sport-app-platform\nversión de plataforma]
-    R[Manifiesto de release\ntags commits y artefactos]
-    B[sport-app-backend\nSemVer independiente]
-    W[sport-app-frontend\nSemVer independiente]
-    M[sport-app-movil\nSemVer + versionCode]
+    P["sport-app-platform<br/>versión del sprint"]
+    R["Manifiesto de composición<br/>tags, commits y artefactos"]
+    B["sport-app-backend<br/>SemVer independiente"]
+    W["sport-app-frontend<br/>SemVer independiente"]
+    M["sport-app-movil<br/>SemVer y versionCode"]
 
     P --> R
     P -. submódulo .-> B
@@ -62,11 +93,5 @@ flowchart TB
     R --> M
 ```
 
-El repositorio nuevo funciona como monorepo de integración: permite consultar y probar el sistema como conjunto, pero no absorbe el historial ni obliga a sincronizar los números de versión. La decisión está resumida en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes#decisiones-vigentes).
-
-## Estado de implementación
-
-La arquitectura es más amplia que la implementación actual. El backend contiene los seis servicios, dos BFF, contratos, Dockerfile, manifiestos locales y workflows. Esto demuestra el andamiaje y el flujo backend de HU001, pero no demuestra todavía despliegue GCP, integración completa con clientes ni cumplimiento integral del MVP. La creación remota de `sport-app-platform` continúa pendiente aunque ADR-020 ya fue aceptada.
-
-Para la síntesis de decisiones, alcance y fuentes consulte [Decisiones, fuentes y alcance](10-decisiones-y-fuentes).
+La síntesis de decisiones, fuentes y alcance se mantiene en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes).
 

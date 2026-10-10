@@ -9,6 +9,7 @@
 | Versión de componente | archivo de versión, tag y release del componente |
 | Composición entregada | manifiesto y tag de `sport-app-platform` |
 | Evidencia de calidad | GitHub Actions y reportes identificados |
+| Arquitectura objetivo y decisiones | documentos de `arquitectura/` y ADR aceptados |
 | Explicación para interesados | esta wiki |
 
 Los documentos académicos de entrada y la arquitectura detallada conservan la historia de las decisiones. Cuando una decisión posterior contradice una entrega anterior, prevalece el ADR aceptado más reciente.
@@ -34,7 +35,7 @@ Los documentos académicos de entrada y la arquitectura detallada conservan la h
 | ADR-017 | Infraestructura local y GCP | Propuesta para ratificación |
 | ADR-018 | Kubernetes local con Docker Desktop | Aceptada |
 | ADR-019 | GitHub Actions para CI/CD | Propuesta para ratificación |
-| ADR-020 | Repositorio integrador y versiones independientes | Aceptada; implementación pendiente |
+| ADR-020 | Repositorio integrador y versiones independientes | Aceptada; repositorio, submódulos, Wiki y Project creados; manifiesto de release pendiente |
 
 ## Flujo Git acordado
 
