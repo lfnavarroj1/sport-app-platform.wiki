@@ -6,8 +6,11 @@ Plantilla para crear una página fechada dentro de la wiki.
 
 | Campo | Valor |
 | --- | --- |
+| Semana | `<NUMERO_DE_SEMANA>` |
+| Periodo | `<FECHA_INICIO> al <FECHA_FIN>` |
 | Fecha de corte | `<AAAA-MM-DD>` |
 | Sprint o periodo | `<SPRINT>` |
+| Estado | `<BORRADOR_EN_CURSO_CERRADA>` |
 | Objetivo | `<OBJETIVO>` |
 | Versión o commits | `<REVISIONES>` |
 | Ambiente de demostración | `<AMBIENTE_O_NO_DISPONIBLE>` |
@@ -53,4 +56,10 @@ Plantilla para crear una página fechada dentro de la wiki.
 1. <PASO_1>
 2. <PASO_2>
 3. <PASO_3>
+
+## Cierre de la entrega
+
+- Estado final: `<CERRADA_O_PENDIENTE>`
+- Fecha de cierre: `<AAAA-MM-DD>`
+- Observaciones o correcciones posteriores: `<NINGUNA_O_DETALLE>`
 
