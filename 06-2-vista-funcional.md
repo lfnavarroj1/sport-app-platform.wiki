@@ -107,4 +107,3 @@ sequenceDiagram
 - la proyección de lectura debe ser idempotente y observable.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
-

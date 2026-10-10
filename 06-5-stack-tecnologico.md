@@ -57,4 +57,3 @@ flowchart LR
 Redis, Memcached, MongoDB y sharding permanecen diferidos. No deben incorporarse sin una nueva decisión arquitectónica y evidencia experimental.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
-

@@ -101,4 +101,3 @@ flowchart LR
 Continúan pendientes la ratificación de Terraform, WIF, reglas de red, HA de Cloud SQL, backups, RPO/RTO, estrategia de promoción, SLO y evidencia de despliegue remoto.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
-

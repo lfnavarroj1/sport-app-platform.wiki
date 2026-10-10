@@ -68,4 +68,3 @@ El MVP debe demostrar como mínimo registro de usuarios, selección de afiliaci�
 No se consideran confirmados para la primera solución TrainingPeaks, MongoDB, caché distribuida, sharding, operación productiva continua ni SLO demostrados.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
-

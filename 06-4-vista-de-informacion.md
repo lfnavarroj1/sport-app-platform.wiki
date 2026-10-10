@@ -54,4 +54,3 @@ Los perfiles, métricas fisiológicas, hábitos y datos de salud requieren cifra
 - almacenamiento y rotación de tokens de terceros.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
-
