@@ -17,6 +17,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
 | [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | Pipelines por repositorio, release coordinada y comprobación de versiones. |
 | [Infraestructura Terraform](06-7-infraestructura-terraform) | ¿Dónde vive la infraestructura, cómo se clona y cómo se controla su costo? | Propiedad, raíces por ambiente, topologías, encendido, suspensión y destrucción segura. |
+| [Costos estimados de producción en GCP](06-8-costos-estimados-gcp) | ¿Cuánto cuesta operar la arquitectura objetivo? | Escenarios, supuestos, desglose por servicio, sensibilidad de capacidad y presupuesto recomendado. |
 
 ## Arquitectura general
 

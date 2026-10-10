@@ -147,6 +147,8 @@ flowchart LR
 
 `development` se crea bajo demanda y se destruye al terminar; `staging` después del ensayo y de conservar evidencia. Producción no admite destrucción programada. Cada ambiente tendrá presupuesto, alertas, cuotas, fecha de caducidad y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
 
+La estimación económica, sus supuestos y el presupuesto inicial de producción se mantienen en [Costos estimados de producción en GCP](06-8-costos-estimados-gcp).
+
 ## Estado al 10/10/2026
 
 - Decisión y arquitectura: aprobadas.
