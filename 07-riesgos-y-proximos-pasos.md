@@ -4,7 +4,7 @@
 
 | Riesgo | Impacto en la presentación | Respuesta inmediata |
 | --- | --- | --- |
-| Sprint 1 sin mediciones diarias de burndown | No se puede comparar avance real con los 20 PHU comprometidos | Registrar desde el 05/10/2026 el saldo diario y su evidencia |
+| Burndown con mediciones discontinuas | La línea real solo tiene puntos verificables del 05, 09 y 10 de octubre | Registrar diariamente el saldo desde el siguiente día hábil sin inventar datos pasados |
 | Andamiajes web y móvil sin commit ni PR | No existe evidencia reproducible de integración de los clientes | Crear ramas, PR y ejecutar checks remotos; el backend ya lo hizo (PR #1) |
 | HU001 sin cliente Angular | No existe un incremento vertical aceptable | Implementar formulario, contrato y E2E |
 | Aplicación móvil sin andamiaje | Bloquea HU026–HU040 y varios requisitos MVP | Completar stack, comandos y CI móvil |

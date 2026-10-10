@@ -14,36 +14,39 @@
 
 ## Resumen ejecutivo
 
-Entrega en elaboración. El resultado definitivo se registrará al cierre semanal.
+Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, valor, avance verificable y dos PR como evidencia. El resultado definitivo se registrará al cierre semanal del 11 de octubre.
 
 ## Alcance e historias de usuario
 
 | Elemento | Resultado | Evidencia |
 | --- | --- | --- |
-| HU comprometidas en la semana | `N/D` hasta el corte | [GitHub Project 4](https://github.com/users/lfnavarroj1/projects/4) |
-| HU aceptadas | `N/D` hasta el corte | Pull requests y criterios de aceptación |
-| HU pendientes | `N/D` hasta el corte | GitHub Project |
+| HU comprometidas en el Sprint 1 | 9 | [GitHub Project 4](https://github.com/users/lfnavarroj1/projects/4) |
+| HU en curso | 1 — HU001 al 50 % | [HU001](https://github.com/lfnavarroj1/sport-app-platform/issues/1) |
+| HU aceptadas | 0 | Ninguna cumple aún el incremento vertical |
+| HU pendientes del Sprint 1 | 9 | GitHub Project |
 
 ## Métricas
 
 | Métrica | Resultado | Observación |
 | --- | ---: | --- |
-| PHU comprometidos | `N/D` | Se consolida al corte |
-| PHU aceptados | `N/D` | Se consolida al corte |
-| Throughput | `N/D` | HU aceptadas durante la semana |
-| Valor entregado | `N/D` | Solo HU aceptadas |
-| Cobertura y pruebas | Backend: 157 pruebas; 96,9 % sentencias | CI del PR #1 el 2026-10-09; corte definitivo el 11 de octubre |
+| PHU comprometidos | 25 | 20 iniciales + 5 por incorporación visible de HU001 |
+| PHU aceptados | 0 | HU001 conserva sus 5 PHU pendientes |
+| Throughput | 0 | Ninguna HU aceptada |
+| Valor entregado | 0 | Ninguna HU aceptada; 5 puntos de HU001 siguen pendientes |
+| Cobertura y pruebas | Backend: 157 pruebas; 96,9 % sentencias; 89,2 % ramas | CI del PR #1 el 2026-10-09 |
 
 ## Calidad, demo y evidencias
 
 - Ejecución de CI: backend, [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) hacia `develop` con 13 checks en verde el 2026-10-09 ([ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38017064718)).
+- Infraestructura como código: [PR #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) fusionado el 2026-10-10; Terraform validado y probado, todavía sin aplicación en GCP.
 - Demo realizada: `N/D`.
 - Artefactos o versiones: 8 imágenes del backend construidas en CI sin publicar; sin versión etiquetada.
 - Defectos conocidos: `N/D`.
 
 ## Riesgos, decisiones y bloqueos
 
-`N/D` hasta el corte semanal.
+- HU001 aún no constituye valor aceptado porque faltan Angular y E2E.
+- El incremento de alcance de 20 a 25 PHU se registra sin modificar la línea base histórica.
 
 ## Próximos pasos
 

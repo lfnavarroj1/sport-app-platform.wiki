@@ -14,6 +14,28 @@
 
 El detalle operativo se administra en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
 
+## Corte operativo del 10 de octubre de 2026
+
+| Indicador | Resultado actual |
+| --- | ---: |
+| HU del backlog | 40 |
+| HU en curso | 1 — HU001 |
+| HU aceptadas | 0 |
+| PHU aceptados | 0 de 100 |
+| Valor aceptado | 0 de 100 |
+| Avance verificable de HU001 | 50 % |
+| PR técnicos en el tablero | 2 — uno en revisión y uno fusionado |
+| HU con responsable | 40 de 40 |
+
+```mermaid
+pie showData
+    title Estado actual de las historias
+    "En curso" : 1
+    "Backlog" : 39
+```
+
+El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. Por eso velocidad, throughput y valor entregado continúan en cero.
+
 Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
 ## Distribución del esfuerzo por dominio

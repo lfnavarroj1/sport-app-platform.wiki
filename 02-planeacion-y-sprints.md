@@ -29,8 +29,8 @@ xychart-beta
 
 | Fase | Semanas | Inicio | Fin | Duración | Capacidad | HU | PHU asignados |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Sprint 1 | 1–2 | 05/10/2026 | 18/10/2026 | 2 semanas | 28 | 8 | 20 |
-| Sprint 2 | 3–4 | 19/10/2026 | 01/11/2026 | 2 semanas | 28 | 10 | 25 |
+| Sprint 1 | 1–2 | 05/10/2026 | 18/10/2026 | 2 semanas | 28 | 9 | 25 |
+| Sprint 2 | 3–4 | 19/10/2026 | 01/11/2026 | 2 semanas | 28 | 9 | 20 |
 | Sprint 3 | 5–7 | 02/11/2026 | 22/11/2026 | 3 semanas | 42 | 15 | 36 |
 | Evaluación | 8 | 23/11/2026 | 29/11/2026 | 1 semana | — | — | — |
 | Sin asignar | — | — | — | — | — | 7 | 19 |
@@ -44,8 +44,8 @@ Las historias de arquitectura y la deuda técnica del Project 2 no se copiaron. 
 
 | Sprint | Historias de usuario de la planeación inicial |
 | --- | --- |
-| Sprint 1 | HU010, HU011, HU020, HU021, HU023, HU032, HU034, HU035 |
-| Sprint 2 | HU001, HU005, HU006, HU014, HU015, HU016, HU019, HU024, HU028, HU033 |
+| Sprint 1 | HU001, HU010, HU011, HU020, HU021, HU023, HU032, HU034, HU035 |
+| Sprint 2 | HU005, HU006, HU014, HU015, HU016, HU019, HU024, HU028, HU033 |
 | Sprint 3 | HU003, HU004, HU009, HU017, HU018, HU022, HU025, HU026, HU027, HU029, HU031, HU036, HU037, HU038, HU039 |
 | Sin asignar | HU002, HU007, HU008, HU012, HU013, HU030, HU040 |
 
@@ -54,10 +54,10 @@ xychart-beta
     title "PHU de HU en Project 4"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sin asignar"]
     y-axis "PHU" 0 --> 40
-    bar [20, 25, 36, 19]
+    bar [25, 20, 36, 19]
 ```
 
-El Project 4 comenzó con HU001 `En curso` y las demás historias en `Backlog`. Ningún estado `Done` del tablero anterior fue copiado; el avance y la velocidad del ciclo vigente exigen evidencia vertical y aceptación nueva.
+HU001 se trasladó de Sprint 2 a Sprint 1 porque comenzó el 9 de octubre y produjo evidencia CI durante esa ventana. El cambio de alcance agregó 5 PHU al Sprint 1 y retiró los mismos 5 PHU del Sprint 2; el total del backlog no cambió. HU001 continúa `En curso` y las demás historias permanecen en `Backlog`. Ningún estado `Done` del tablero anterior fue copiado.
 
 ## Planeación operativa
 
@@ -84,5 +84,5 @@ Los PHU no se recalculan después del sprint para hacer coincidir el plan con el
 
 ## Fuente de seguimiento
 
-El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. El valor inicial ya está ponderado sobre un total de 100 puntos; fechas, responsables y evidencia se completan cuando exista una decisión o medición verificable y no se inventan para llenar el tablero.
+El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `Tipo de elemento`, `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Avance verificable (%)`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. Las 40 HU tienen responsable y valor; los PR se incluyen como evidencia técnica, pero no suman PHU ni valor por separado.
 

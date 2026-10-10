@@ -46,13 +46,13 @@ Por eso cada corte debe presentar junto con cobertura:
 
 | Indicador | Fórmula o unidad | Sprint 1 | Sprint 2 | Sprint 3 |
 | --- | --- | ---: | ---: | ---: |
-| Pruebas ejecutadas | Conteo | `N/D` | `N/D` | `N/D` |
-| Pruebas aprobadas | Porcentaje | `N/D` | `N/D` | `N/D` |
-| Cobertura backend | Sentencias y ramas | `N/D` | `N/D` | `N/D` |
+| Pruebas ejecutadas | Conteo | 157 | `N/D` | `N/D` |
+| Pruebas aprobadas | Porcentaje | 100 % (157/157) | `N/D` | `N/D` |
+| Cobertura backend | Sentencias y ramas | 96,9 % · 89,2 % | `N/D` | `N/D` |
 | Cobertura web | Sentencias y ramas | `N/D` | `N/D` | `N/D` |
 | Defectos escapados | Conteo posterior a aceptación | `N/D` | `N/D` | `N/D` |
-| Vulnerabilidades bloqueantes | Conteo | `N/D` | `N/D` | `N/D` |
-| E2E críticos aprobados | Aprobados / total | `N/D` | `N/D` | `N/D` |
+| Vulnerabilidades bloqueantes | Conteo | 0 en la ejecución registrada | `N/D` | `N/D` |
+| E2E críticos aprobados | Aprobados / total | 0/1 recorrido vertical HU001 | `N/D` | `N/D` |
 
 Los valores de sprint se llenan desde CI. La evidencia local previa al Sprint 1 permanece como línea base técnica y no se atribuye retroactivamente a una velocidad de sprint.
 

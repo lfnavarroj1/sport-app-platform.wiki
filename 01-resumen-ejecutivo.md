@@ -6,18 +6,19 @@ SportApp busca integrar en una sola solución el perfil del deportista, planes d
 
 El alcance académico exige un prototipo demostrable, backend y persistencia en la nube y evidencia de tácticas para atributos de calidad. La [síntesis de alcance y decisiones](10-decisiones-y-fuentes#alcance-mínimo) es la fuente de la wiki para decidir qué se presenta como cumplido.
 
-## Estado al 2026-10-09
+## Estado al 2026-10-10
 
 | Dimensión | Estado resumido | Evidencia o limitación |
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
-| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | 33 HU asignadas; 7 HU y 19 PHU permanecen sin asignar |
+| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 9 HU y 25 PHU; 7 HU y 19 PHU permanecen sin asignar |
+| Tablero | 40 HU con responsable y 100 puntos de valor; 2 PR incorporados como evidencia | 1 HU en curso, 39 en backlog y ninguna aceptada |
 | Backend | Andamiaje y HU001 backend/BFF web versionados en `feature/HU001-registrar-usuario`, con CI remota en verde en el PR #1 | Sin integrar en `develop` ni desplegar |
 | Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
 | Calidad backend | 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas | Evidencia de CI del 2026-10-09 (PR #1) |
 | Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por cliente web y E2E |
-| Nube | Arquitectura objetivo documentada | GCP, WIF, registro y destino sin ratificar |
+| Infraestructura | Terraform local y base de producción fusionados en el PR #41 | Producción GCP validada sin aplicar; despliegue y evidencia pendientes |
 
 ## Lectura del avance
 
@@ -41,9 +42,9 @@ Esta distribución describe alcance estimado, no avance ejecutado. HU003 es mult
 
 | Indicador | Situación actual | Siguiente evidencia esperada |
 | --- | --- | --- |
-| Velocidad real | `N/D` | Primer cierre de sprint con PHU aceptados |
-| Burndown | `N/D` | Compromiso y saldo diario del Sprint 1 |
-| Valor entregado | `N/D` | Primera HU aceptada; el backlog ya distribuye 100 puntos de valor |
+| Velocidad real | 0 PHU aceptados al corte | Primer cierre de sprint |
+| Burndown | 25 PHU pendientes al 10/10 | Registro diario y aceptación de HU |
+| Valor entregado | 0 de 100 | Primera HU aceptada |
 | Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
 | CI remota | Backend en verde en el PR #1 (13 checks) | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
 | MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |
