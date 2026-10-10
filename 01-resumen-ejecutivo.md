@@ -12,10 +12,10 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
 | Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | 33 HU asignadas; 7 HU y 19 PHU permanecen sin asignar |
-| Backend | Andamiaje y HU001 backend/BFF web verificados localmente | Sin commit del incremento, CI remota ni despliegue |
+| Backend | Andamiaje y HU001 backend/BFF web versionados en `feature/HU001-registrar-usuario`, con CI remota en verde en el PR #1 | Sin integrar en `develop` ni desplegar |
 | Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
-| Calidad backend | 157 pruebas, 96 % de cobertura | Evidencia local del 2026-10-08 |
+| Calidad backend | 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas | Evidencia de CI del 2026-10-09 (PR #1) |
 | Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por cliente web y E2E |
 | Nube | Arquitectura objetivo documentada | GCP, WIF, registro y destino sin ratificar |
 
@@ -44,5 +44,5 @@ Esta distribución describe alcance estimado, no avance ejecutado.
 | Burndown | `N/D` | Compromiso y saldo diario del Sprint 1 |
 | Valor entregado | `N/D` | Valor de negocio asignado y HU aceptadas |
 | Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
-| CI remota | No evidenciada | PR con checks requeridos en verde |
+| CI remota | Backend en verde en el PR #1 (13 checks) | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
 | MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |

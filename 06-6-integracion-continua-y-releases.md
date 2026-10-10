@@ -1,5 +1,7 @@
 # Integración continua y releases
 
+> **Actualización 2026-10-10:** desarrollo es local, en el Kubernetes kubeadm de Docker Desktop, y GCP se usa solo para producción. Un merge a `develop` no aprovisiona ni despliega infraestructura en GCP. Cada desarrollador actualiza su ambiente mediante la raíz Terraform `environments/local`; las imágenes se publican en Artifact Registry únicamente como parte de una release.
+
 ## Principio
 
 Backend, frontend web y móvil conservan versiones independientes. La versión de `sport-app-platform` representa una combinación compatible, probada y aceptada; no obliga a que todos los números de versión sean iguales.
@@ -8,10 +10,10 @@ Backend, frontend web y móvil conservan versiones independientes. La versión d
 flowchart LR
     HU[Push de una HU] --> CI[CI del componente]
     CI --> PR[PR a develop]
-    PR --> DEV[Development]
+    PR --> DEV[Integración local]
     DEV --> C[Release del componente]
     C --> P[PR de plataforma]
-    P --> ST[Integración y staging]
+    P --> ST[Integración local y validación de release]
     ST --> V[Versión de plataforma]
     V --> PROD[Promoción aprobada]
 ```
@@ -21,10 +23,10 @@ flowchart LR
 | Evento | Resultado | ¿Despliega? |
 | --- | --- | --- |
 | Push a una rama `feature/**`, `fix/**` o `chore/**` | calidad y pruebas rápidas | No |
-| PR hacia `develop` | validación completa y revisión | Solo entorno efímero, si se habilita |
-| Merge a `develop` | artefacto inmutable por commit | Development |
+| PR hacia `develop` | validación completa, imagen candidata sin publicar y plan local seguro | No |
+| Merge a `develop` | código integrado; cada desarrollador reconstruye y aplica su ambiente local cuando lo necesite | No despliega GCP |
 | PR de release de un componente | valida y publica su versión | No libera todo SportApp |
-| PR de release de plataforma | contratos, integración, E2E y composición | Staging |
+| PR de release de plataforma | contratos, integración, E2E y composición; `staging` permanece pendiente | No despliega producción |
 | Versión de plataforma aprobada | promueve exactamente los artefactos probados | Producción con aprobación |
 
 Un push nunca realiza merge automático. `main` y `develop` deben estar protegidas.
@@ -47,13 +49,13 @@ sequenceDiagram
     participant B as Backend
     participant F as Frontend
     participant P as Plataforma
-    participant S as Staging
+    participant S as Integración local
     participant R as Producción
 
     B-->>P: versión + imágenes por digest
     F-->>P: versión + artefacto por digest/checksum
     P->>P: validar tags, commits, submódulos y contratos
-    P->>S: desplegar manifiesto candidato
+    P->>S: probar manifiesto candidato
     S-->>P: E2E, smoke y versiones observadas
     P->>P: aprobar y etiquetar versión de plataforma
     P->>R: promover los mismos artefactos
@@ -82,12 +84,12 @@ Un smoke posterior compara estos valores con el manifiesto. Una diferencia bloqu
 
 ## Estado actual
 
-Al 9 de octubre de 2026 el esquema está documentado, pero no activo en GitHub Actions:
+Al 10 de octubre de 2026 el esquema de producción está documentado, pero todavía no está activo en GitHub Actions:
 
-- backend y frontend tienen workflows únicamente en sus árboles locales;
-- los repositorios remotos de componentes todavía usan `master` y contienen solo el README inicial;
+- el backend ya demostró su CI remota; el workflow anterior de entrega a `development` debe retirarse o convertirse en workflow de release sin despliegue automático;
+- desarrollo se aplica localmente con Terraform y Docker Desktop, no desde un runner hacia GCP;
 - móvil aún no tiene andamiaje ni pipeline;
 - plataforma todavía no tiene workflows ni manifiesto ejecutable;
-- GCP, Artifact Registry, ambientes y OIDC/WIF continúan pendientes.
+- producción GCP, Artifact Registry y OIDC/WIF continúan pendientes de aplicación y evidencia.
 
 El manual operativo completo está en [`docs/esquema-ci-y-release.md`](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/esquema-ci-y-release.md).

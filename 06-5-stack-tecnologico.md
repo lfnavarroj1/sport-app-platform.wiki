@@ -24,7 +24,7 @@
 | Contenedores | Docker y Docker Desktop | Construcción OCI y entorno local. | Verificado localmente. |
 | Orquestación | Kubernetes, GKE y Kustomize | Servicios core, configuración y escalamiento. | Local parcialmente verificado; GKE objetivo. |
 | Servicios GCP | Cloud Run, Cloud SQL, Artifact Registry y Cloud Functions | Clientes/BFF, datos, imágenes e integración. | Arquitectura objetivo. |
-| Infraestructura | Terraform y Secret Manager | Recursos compartidos, identidades y referencias a secretos desde `sport-app-platform`. | Aprobado en ADR-021; implementación pendiente. |
+| Infraestructura | Terraform y Secret Manager | Recursos compartidos, identidades y referencias a secretos desde `sport-app-platform`. | Aprobado en ADR-021 y ADR-022; desarrollo local implementado y verificado, producción implementada sin aplicar. |
 | CI/CD | GitHub Actions y OIDC/WIF | Calidad, seguridad, artefactos y promoción. | Workflows backend presentes; ejecución y despliegue remoto pendientes. |
 
 ## Calidad y pruebas

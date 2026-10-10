@@ -4,7 +4,7 @@
 
 | Dominio | HU | PHU | Avance verificable al corte |
 | --- | ---: | ---: | --- |
-| Gestión de usuarios | 8 | 20 | HU001 parcial: backend y BFF web verificados localmente; cliente y E2E pendientes |
+| Gestión de usuarios | 8 | 20 | HU001 parcial: backend y BFF web verificados en CI (PR #1 abierto); cliente y E2E pendientes |
 | Gestión de afiliación | 2 | 7 | Sin HU aceptadas registradas |
 | Servicios complementarios | 6 | 14 | Sin HU aceptadas registradas |
 | Gestión de entrenamientos | 14 | 36 | Sin HU aceptadas registradas |
@@ -33,10 +33,10 @@ Gestión de entrenamientos concentra 36 PHU y constituye el mayor bloque funcion
 ```mermaid
 flowchart LR
     W[Cliente Angular\nPendiente]
-    B[BFF web\nVerificado localmente]
-    U[Usuarios\nVerificado localmente]
-    P[(PostgreSQL y outbox)\nVerificado localmente]
-    E[Pub/Sub emulado\nVerificado localmente]
+    B[BFF web\nVerificado en CI]
+    U[Usuarios\nVerificado en CI]
+    P[(PostgreSQL y outbox)\nVerificado en CI]
+    E[Pub/Sub emulado\nVerificado en CI]
 
     W --> B --> U --> P --> E
 ```

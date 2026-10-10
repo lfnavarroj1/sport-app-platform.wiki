@@ -6,20 +6,20 @@ Esta página está preparada para publicarse en la wiki de `sport-app-platform`.
 
 | Repositorio | Pruebas | Cobertura | CI remota | Estado |
 | --- | ---: | ---: | --- | --- |
-| Backend | 157 | 96 % | Sin evidencia | `VERIFICADO_LOCALMENTE` el 2026-10-08 |
+| Backend | 157 | 96,9 % sentencias · 89,2 % ramas | [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) en verde el 2026-10-09 | `VERIFICADO_EN_CI` |
 | Frontend web | `N/D` | `N/D` | Sin evidencia | Andamiaje y comandos presentes; retorno pendiente |
 | Móvil | `N/D` | `N/D` | Sin evidencia | Andamiaje pendiente |
 
 ## Code coverage chart
 
-La barra representa la cobertura local backend y la línea el umbral mínimo de 80 %. No se incluyen web ni móvil hasta contar con reportes reproducibles.
+La barra representa la cobertura de sentencias del backend medida por CI el 2026-10-09 y la línea el umbral mínimo de 80 %. No se incluyen web ni móvil hasta contar con reportes reproducibles.
 
 ```mermaid
 xychart-beta
-    title "Cobertura backend verificada localmente"
+    title "Cobertura backend verificada en CI"
     x-axis ["Backend"]
     y-axis "Cobertura (%)" 0 --> 100
-    bar [96]
+    bar [96.9]
     line [80]
 ```
 

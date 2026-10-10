@@ -9,14 +9,13 @@ Esta página estima el costo mensual de ejecutar la arquitectura objetivo de Spo
 **Moneda de facturación:** dólares estadounidenses, antes de impuestos.  
 **Conversión de planeación:** COP 4.000 por USD; no representa una tasa de cambio contractual.
 
-La topología física de Cloud SQL, la capacidad definitiva de GKE y el tráfico todavía están pendientes de pruebas. Por esa razón se presentan escenarios y supuestos explícitos.
+La topología física de Cloud SQL, la capacidad definitiva de GKE y el tráfico todavía están pendientes de pruebas. Por esa razón se presentan escenarios y supuestos explícitos. El ambiente de desarrollo no forma parte de este costo: se ejecuta localmente en Docker Desktop y no aprovisiona recursos de GCP.
 
 ## Resultado ejecutivo
 
 | Escenario | Costo mensual estimado | Costo anual estimado | Aproximado mensual en COP |
 | --- | ---: | ---: | ---: |
 | Desarrollo local | USD 0 en GCP | USD 0 | COP 0 |
-| Desarrollo GCP bajo demanda, destruido después de probar | USD 20–80 | Depende de las ventanas de uso | COP 80.000–320.000 |
 | **Producción piloto optimizada** | **USD 700–950** | **USD 8.400–11.400** | **COP 2,8–3,8 millones** |
 | Capacidad aplicada literalmente: 22 pods de 2 vCPU y 2 GiB | USD 2.300–2.800 | USD 27.600–33.600 | COP 9,2–11,2 millones |
 | Una instancia Cloud SQL HA por cada uno de los cinco dominios | USD 3.200–3.800 | USD 38.400–45.600 | COP 12,8–15,2 millones |
@@ -126,7 +125,7 @@ La estimación no incluye:
 - tráfico elevado hacia Internet o entre regiones;
 - réplicas de lectura, múltiples regiones o una segunda región de recuperación;
 - Backup for GKE, soporte Premium o herramientas externas de observabilidad;
-- pruebas de carga prolongadas y ambientes `development` o `staging` encendidos permanentemente;
+- pruebas de carga prolongadas o un futuro ambiente `staging` encendido permanentemente;
 - descuentos por compromiso, créditos promocionales o precios negociados.
 
 ## Presupuesto y controles obligatorios

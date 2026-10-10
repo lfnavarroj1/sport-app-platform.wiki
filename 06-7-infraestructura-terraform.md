@@ -2,7 +2,7 @@
 
 ## Ubicación y alcance
 
-Terraform se implementará exclusivamente en `sport-app-platform`. No estará dentro de backend o frontend porque administra recursos compartidos y debe desplegar una combinación compatible de todos los componentes.
+Terraform está implementado exclusivamente en `sport-app-platform`. No estará dentro de backend o frontend porque administra recursos compartidos y debe desplegar una combinación compatible de todos los componentes.
 
 La plataforma se clona como carpeta hermana de `backend`, `frontend`, `movil` y `documentacion`. Para Terraform se usa `git clone --no-recurse-submodules`: descarga solo la plataforma y deja los tres submódulos sin inicializar. `.gitmodules` usa `update = none` y deshabilita el *fetch* recursivo como protección adicional.
 
@@ -10,7 +10,7 @@ El comando `git submodule status` debe mostrar el prefijo `-` para backend, fron
 
 El procedimiento completo está en la [Guía de clonado seguro](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/guia-clonado-seguro.md).
 
-Antes de escribir o aplicar los módulos debe completarse la [Preparación local y de GCP para Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md): herramientas, Kubernetes local, proyectos, facturación, APIs, ADC, WIF, estado remoto, variables y presupuestos.
+Hay dos ambientes (ADR-022): **desarrollo**, en el Kubernetes kubeadm de Docker Desktop, y **producción**, en GCP. Antes del primer `apply` se completa la [Preparación local y de GCP para Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md): activar Kubernetes con kubeadm en local, o crear los proyectos, autenticarse sin llaves y completar `bootstrap.auto.tfvars`, `gcp.auto.tfvars` y `backend.hcl` en GCP. La operación diaria está en la [guía de Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/infra/terraform/README.md).
 
 | Componentes | Plataforma integradora |
 | --- | --- |
@@ -25,34 +25,29 @@ flowchart TB
     B["Backend<br/>imagen y migraciones"]
     W["Frontend<br/>imagen o paquete"]
     M["Móvil<br/>APK o AAB"]
-    L[Local]
-    D[Development GCP]
-    S[Staging GCP]
+    L[Desarrollo local<br/>Docker Desktop kubeadm]
+    S[Staging<br/>pendiente por definir]
     R[Production GCP]
 
     B -. digest .-> P
     W -. digest o checksum .-> P
     M -. versión y checksum .-> P
     P --> L
-    P --> D
     P --> S
     P --> R
 ```
 
-## Estructura objetivo
+## Estructura implementada
 
 ```text
-infra/terraform/
-├── bootstrap/gcp-state/
-├── modules/
-│   ├── common/
-│   ├── local/
-│   └── gcp/
-└── environments/
-    ├── local/
-    ├── development/
-    ├── staging/
-    └── production/
+infra/
+├── kubernetes/local/           # PostgreSQL, emulador Pub/Sub, tópicos y accesos de desarrollo
+└── terraform/
+    ├── bootstrap/gcp-state/    # estado, WIF, cuentas y presupuesto de producción
+    ├── modules/gcp/            # red, GKE, Cloud SQL, Pub/Sub, Cloud Run, IAM, secretos, alertas
+    └── environments/
+        ├── local/              # desarrollo
+        └── production/         # producción
 ```
 
 Cada ambiente es una raíz independiente, con estado, variables e identidad propios. No se utilizarán workspaces para representar ambientes.
@@ -78,7 +73,7 @@ flowchart LR
     API <--> PS
 ```
 
-El ambiente local permite probar composición, migraciones, contratos, outbox, eventos y recorridos E2E sin conectarse a GCP. Su estado es desechable y no se versiona. IAM, cuotas, alta disponibilidad y servicios administrados se validan en `development` GCP.
+El ambiente local es el ambiente de desarrollo. Permite probar composición, migraciones, contratos, outbox, eventos y recorridos E2E sin conectarse a GCP. Terraform compone las dependencias de la plataforma con los manifiestos `deploy/k8s/base` del backend, de modo que cada cambio del backend llega con un `terraform apply` y un tag de imagen nuevo. Su estado es desechable y no se versiona. IAM, cuotas, alta disponibilidad y servicios administrados solo se ejercitan en producción, con plan revisado por otra persona.
 
 ## Arquitectura GCP
 
@@ -110,9 +105,8 @@ flowchart TB
 
 | Ambiente | Estado | Control de aplicación |
 | --- | --- | --- |
-| Local | archivo desechable ignorado | desarrollador o CI seguro |
-| Development | GCS exclusivo | aprobación técnica |
-| Staging | GCS exclusivo | ambiente protegido |
+| Local (desarrollo) | archivo desechable ignorado | desarrollador o CI seguro |
+| Staging (pendiente) | No creado; ubicación y estado por definir | ambiente protegido |
 | Production | GCS exclusivo y reforzado | aprobación independiente |
 
 ## Flujo de validación
@@ -145,7 +139,7 @@ flowchart LR
 | `destroy` | eliminación revisada de recursos del ambiente | solo para ambientes recreables; el estado remoto se conserva aparte |
 | deshabilitar facturación | freno de emergencia | puede detener y eliminar recursos; no se usa como interruptor diario |
 
-`development` se crea bajo demanda y se destruye al terminar; `staging` después del ensayo y de conservar evidencia. Producción no admite destrucción programada. Cada ambiente tendrá presupuesto, alertas, cuotas, fecha de caducidad y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
+Desarrollo es local y no genera costos de nube. `Staging` no existe todavía y su ubicación deberá decidirse antes de implementarlo. Producción no admite destrucción programada y tendrá presupuesto, alertas, cuotas y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
 
 La estimación económica, sus supuestos y el presupuesto inicial de producción se mantienen en [Costos estimados de producción en GCP](06-8-costos-estimados-gcp).
 
@@ -153,10 +147,11 @@ La estimación económica, sus supuestos y el presupuesto inicial de producción
 
 - Decisión y arquitectura: aprobadas.
 - Repositorio propietario: `sport-app-platform`.
-- Módulos, raíces, bootstrap y workflows: pendientes de implementación.
-- Automatización `start`, `suspend`, `destroy` y control de costos: definida; implementación pendiente.
-- Preparación local/GCP: guía publicada; ejecución y evidencias pendientes.
-- Despliegue remoto y evidencia GCP: pendientes.
+- Raíz local (desarrollo): implementada, aplicada en Docker Desktop kubeadm y verificada con un registro de usuario de punta a punta (BFF → servicio → PostgreSQL → outbox → Pub/Sub).
+- Bootstrap, módulos GCP y raíz de producción: implementados y validados con `terraform validate` y `terraform test`; sin aplicar.
+- Preparación local/GCP: guía actualizada con el paso a paso de cada plataforma.
+- Workflows de Terraform, overlay Kubernetes de producción e imagen del frontend: pendientes.
+- Despliegue y evidencia en GCP: pendientes.
 
 La especificación operativa completa se encuentra en [Arquitectura Terraform de SportApp](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/arquitectura-terraform.md).
 

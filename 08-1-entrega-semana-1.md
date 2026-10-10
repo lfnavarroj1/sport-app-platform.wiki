@@ -32,13 +32,13 @@ Entrega en elaboración. El resultado definitivo se registrará al cierre semana
 | PHU aceptados | `N/D` | Se consolida al corte |
 | Throughput | `N/D` | HU aceptadas durante la semana |
 | Valor entregado | `N/D` | Solo HU aceptadas |
-| Cobertura y pruebas | `N/D` | Resultado verificable de CI |
+| Cobertura y pruebas | Backend: 157 pruebas; 96,9 % sentencias | CI del PR #1 el 2026-10-09; corte definitivo el 11 de octubre |
 
 ## Calidad, demo y evidencias
 
-- Ejecución de CI: `N/D`.
+- Ejecución de CI: backend, [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) hacia `develop` con 13 checks en verde el 2026-10-09 ([ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38017064718)).
 - Demo realizada: `N/D`.
-- Artefactos o versiones: `N/D`.
+- Artefactos o versiones: 8 imágenes del backend construidas en CI sin publicar; sin versión etiquetada.
 - Defectos conocidos: `N/D`.
 
 ## Riesgos, decisiones y bloqueos

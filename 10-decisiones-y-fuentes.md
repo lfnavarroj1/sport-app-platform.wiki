@@ -36,6 +36,8 @@ Los documentos académicos de entrada y la arquitectura detallada conservan la h
 | ADR-018 | Kubernetes local con Docker Desktop | Aceptada |
 | ADR-019 | GitHub Actions para CI/CD | Propuesta para ratificación |
 | ADR-020 | Repositorio integrador y versiones independientes | Aceptada; repositorio, submódulos, Wiki y Project creados; manifiesto de release pendiente |
+| ADR-021 | Terraform centralizado en sport-app-platform | Aceptada; modificada por ADR-022 |
+| ADR-022 | Desarrollo local en Kubernetes kubeadm de Docker Desktop y producción en GCP | Aceptada; ambiente local verificado |
 
 ## Flujo Git acordado
 
