@@ -26,7 +26,7 @@ El detalle operativo se administra en el [Project 4: SportApp Platform](https://
 | Avance verificable de HU001 | 50 % |
 | PR técnicos en el tablero | 2 — uno en revisión y uno fusionado |
 | HU con responsable | 40 de 40 |
-| Estado del Sprint 1 | `AT_RISK` — 25 PHU pendientes al corte |
+| Estado del Sprint 1 | `AT_RISK` — 27 PHU pendientes al corte |
 
 ```mermaid
 pie showData
@@ -35,7 +35,7 @@ pie showData
     "Backlog" : 39
 ```
 
-El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. Por eso velocidad, throughput y valor entregado continúan en cero.
+El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. HU003 fue adelantada al Sprint 1 por su carácter habilitador, pero permanece en `Backlog` con 0 %. Por eso velocidad, throughput y valor entregado continúan en cero.
 
 Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 

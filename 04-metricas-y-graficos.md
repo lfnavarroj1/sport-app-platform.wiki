@@ -7,10 +7,10 @@ Esta página está preparada para publicarse en la wiki de `sport-app-platform`.
 | Métrica | Definición | Frecuencia | Fuente | Estado actual |
 | --- | --- | --- | --- | --- |
 | Velocidad | PHU aceptados durante el sprint | Cierre de sprint | GitHub Projects y revisión | 0 PHU al corte; cierre pendiente |
-| Predictibilidad | PHU aceptados / PHU comprometidos | Cierre de sprint | Registro de sprints | 0/25 al corte; cierre pendiente |
+| Predictibilidad | PHU aceptados / PHU comprometidos | Cierre de sprint | Registro de sprints | 0/27 al corte; cierre pendiente |
 | Throughput | Número de HU aceptadas | Cierre de sprint | GitHub Projects | 0 al corte |
 | Tiempo de ciclo | Días desde `En curso` hasta `Aceptada` | Por HU y sprint | GitHub Projects | `N/D` |
-| Burndown | PHU comprometidos pendientes por día | Diario | Registro de burndown | 25 PHU pendientes al 10/10 |
+| Burndown | PHU comprometidos pendientes por día | Diario | Registro de burndown | 27 PHU pendientes al 10/10 |
 | Release burndown | PHU pendientes del alcance de release | Cierre de sprint | Alcance MVP y sprints | `N/D` |
 | Valor entregado | Suma del valor de negocio de HU aceptadas | Cierre de sprint | Product Owner y revisión | 0 de 100 al corte |
 | Cobertura | Sentencias y ramas ejecutadas por pruebas | Ejecución de CI | Reportes de cobertura | Backend 96,9 % sentencias y 89,2 % ramas en CI |
@@ -37,7 +37,7 @@ El burndown usa el compromiso del sprint después de la planeación. Cada día r
 | ---: | ---: | ---: | ---: | --- |
 | 0 — 05/10 | 20 | 20 | 0 | Línea base del Sprint 1 |
 | 4 — 09/10 | 12 | 25 | +5 | HU001 se incorpora al Sprint 1 al existir trabajo y CI verificables |
-| 5 — 10/10 | 10 | 25 | 0 | Ninguna HU aceptada; HU001 continúa en curso |
+| 5 — 10/10 | 10 | 27 | +2 | HU003 se adelanta desde Sprint 3; ninguna HU ha sido aceptada |
 
 Fórmula de la línea ideal para un sprint de `D` días:
 
@@ -67,10 +67,10 @@ xychart-beta
     x-axis ["05/10", "09/10", "10/10"]
     y-axis "PHU pendientes" 0 --> 30
     line [20, 12, 10]
-    line [20, 25, 25]
+    line [20, 25, 27]
 ```
 
-La primera línea conserva la base ideal original de 20 PHU. La segunda muestra el saldo real y hace visible la incorporación de HU001; no se reduce por trabajo parcial.
+La primera línea conserva la base ideal original de 20 PHU. La segunda muestra el saldo real y hace visibles las incorporaciones de HU001 (+5 PHU) y HU003 (+2 PHU); no se reduce por trabajo parcial.
 
 ## Release burndown chart
 
@@ -124,7 +124,7 @@ xychart-beta
     title "Puntos de valor por sprint inicial"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sin asignar"]
     y-axis "Valor" 0 --> 40
-    bar [27, 29, 31, 13]
+    bar [32, 29, 26, 13]
 ```
 
 ```text

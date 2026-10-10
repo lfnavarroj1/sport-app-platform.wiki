@@ -11,7 +11,7 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | Dimensión | Estado resumido | Evidencia o limitación |
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
-| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 9 HU y 25 PHU; 7 HU y 19 PHU permanecen sin asignar |
+| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
 | Tablero | 40 HU con responsable y 100 puntos de valor; 2 PR incorporados como evidencia | 1 HU en curso, 39 en backlog y ninguna aceptada |
 | Backend | Andamiaje y HU001 backend/BFF web versionados en `feature/HU001-registrar-usuario`, con CI remota en verde en el PR #1 | Sin integrar en `develop` ni desplegar |
 | Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
@@ -43,7 +43,7 @@ Esta distribución describe alcance estimado, no avance ejecutado. HU003 es mult
 | Indicador | Situación actual | Siguiente evidencia esperada |
 | --- | --- | --- |
 | Velocidad real | 0 PHU aceptados al corte | Primer cierre de sprint |
-| Burndown | 25 PHU pendientes al 10/10 | Registro diario y aceptación de HU |
+| Burndown | 27 PHU pendientes al 10/10 | Registro diario y aceptación de HU |
 | Valor entregado | 0 de 100 | Primera HU aceptada |
 | Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
 | CI remota | Backend en verde en el PR #1 (13 checks) | Checks marcados como obligatorios y PR con prueba fallida bloqueado |

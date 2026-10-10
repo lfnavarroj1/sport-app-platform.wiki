@@ -20,16 +20,16 @@ Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, v
 
 | Elemento | Resultado | Evidencia |
 | --- | --- | --- |
-| HU comprometidas en el Sprint 1 | 9 | [GitHub Project 4](https://github.com/users/lfnavarroj1/projects/4) |
+| HU comprometidas en el Sprint 1 | 10 | [GitHub Project 4](https://github.com/users/lfnavarroj1/projects/4) |
 | HU en curso | 1 — HU001 al 50 % | [HU001](https://github.com/lfnavarroj1/sport-app-platform/issues/1) |
 | HU aceptadas | 0 | Ninguna cumple aún el incremento vertical |
-| HU pendientes del Sprint 1 | 9 | GitHub Project |
+| HU pendientes del Sprint 1 | 10 | GitHub Project |
 
 ## Métricas
 
 | Métrica | Resultado | Observación |
 | --- | ---: | --- |
-| PHU comprometidos | 25 | 20 iniciales + 5 por incorporación visible de HU001 |
+| PHU comprometidos | 27 | 20 iniciales + 5 por HU001 + 2 por HU003 |
 | PHU aceptados | 0 | HU001 conserva sus 5 PHU pendientes |
 | Throughput | 0 | Ninguna HU aceptada |
 | Valor entregado | 0 | Ninguna HU aceptada; 5 puntos de HU001 siguen pendientes |
@@ -46,8 +46,8 @@ Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, v
 ## Riesgos, decisiones y bloqueos
 
 - HU001 aún no constituye valor aceptado porque faltan Angular y E2E.
-- El incremento de alcance de 20 a 25 PHU se registra sin modificar la línea base histórica.
-- El Project registra el Sprint 1 como `AT_RISK`: al corte siguen pendientes los 25 PHU comprometidos.
+- El incremento de alcance de 20 a 27 PHU se registra sin modificar la línea base histórica: HU001 aporta 5 PHU y HU003 aporta 2 PHU.
+- El Project registra el Sprint 1 como `AT_RISK`: al corte siguen pendientes los 27 PHU comprometidos.
 
 ## Próximos pasos
 

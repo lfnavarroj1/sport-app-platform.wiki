@@ -29,9 +29,9 @@ xychart-beta
 
 | Fase | Semanas | Inicio | Fin | Duración | Capacidad | HU | PHU asignados |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Sprint 1 | 1–2 | 05/10/2026 | 18/10/2026 | 2 semanas | 28 | 9 | 25 |
+| Sprint 1 | 1–2 | 05/10/2026 | 18/10/2026 | 2 semanas | 28 | 10 | 27 |
 | Sprint 2 | 3–4 | 19/10/2026 | 01/11/2026 | 2 semanas | 28 | 9 | 20 |
-| Sprint 3 | 5–7 | 02/11/2026 | 22/11/2026 | 3 semanas | 42 | 15 | 36 |
+| Sprint 3 | 5–7 | 02/11/2026 | 22/11/2026 | 3 semanas | 42 | 14 | 34 |
 | Evaluación | 8 | 23/11/2026 | 29/11/2026 | 1 semana | — | — | — |
 | Sin asignar | — | — | — | — | — | 7 | 19 |
 | **Total del ciclo** | **1–8** | **05/10/2026** | **29/11/2026** | **8 semanas** | **98** | **40** | **100** |
@@ -44,9 +44,9 @@ Las historias de arquitectura y la deuda técnica del Project 2 no se copiaron. 
 
 | Sprint | Historias de usuario de la planeación inicial |
 | --- | --- |
-| Sprint 1 | HU001, HU010, HU011, HU020, HU021, HU023, HU032, HU034, HU035 |
+| Sprint 1 | HU001, HU003, HU010, HU011, HU020, HU021, HU023, HU032, HU034, HU035 |
 | Sprint 2 | HU005, HU006, HU014, HU015, HU016, HU019, HU024, HU028, HU033 |
-| Sprint 3 | HU003, HU004, HU009, HU017, HU018, HU022, HU025, HU026, HU027, HU029, HU031, HU036, HU037, HU038, HU039 |
+| Sprint 3 | HU004, HU009, HU017, HU018, HU022, HU025, HU026, HU027, HU029, HU031, HU036, HU037, HU038, HU039 |
 | Sin asignar | HU002, HU007, HU008, HU012, HU013, HU030, HU040 |
 
 ```mermaid
@@ -54,10 +54,10 @@ xychart-beta
     title "PHU de HU en Project 4"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sin asignar"]
     y-axis "PHU" 0 --> 40
-    bar [25, 20, 36, 19]
+    bar [27, 20, 34, 19]
 ```
 
-HU001 se trasladó de Sprint 2 a Sprint 1 porque comenzó el 9 de octubre y produjo evidencia CI durante esa ventana. El cambio de alcance agregó 5 PHU al Sprint 1 y retiró los mismos 5 PHU del Sprint 2; el total del backlog no cambió. HU001 continúa `En curso` y las demás historias permanecen en `Backlog`. Ningún estado `Done` del tablero anterior fue copiado.
+HU001 se trasladó de Sprint 2 a Sprint 1 porque comenzó el 9 de octubre y produjo evidencia CI durante esa ventana. HU003 se trasladó de Sprint 3 a Sprint 1 el 10 de octubre porque la autenticación web y móvil habilita los recorridos protegidos de las demás HU. En conjunto, los movimientos agregaron 7 PHU a la línea base de 20 PHU del Sprint 1: 5 retirados de Sprint 2 y 2 de Sprint 3. El backlog total no cambió. HU001 continúa `En curso`; HU003 y las demás historias permanecen en `Backlog`. Ningún estado `Done` del tablero anterior fue copiado.
 
 ## Planeación operativa
 
