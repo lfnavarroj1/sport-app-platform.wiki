@@ -30,11 +30,12 @@ La presentación no debe confundir andamiaje con valor funcional. El andamiaje h
 ```mermaid
 pie showData
     title Distribución de PHU por canal
-    "Web HU001 a HU025" : 64
-    "Móvil HU026 a HU040" : 36
+    "Solo web" : 62
+    "Solo móvil" : 36
+    "Web y móvil - HU003" : 2
 ```
 
-Esta distribución describe alcance estimado, no avance ejecutado.
+Esta distribución describe alcance estimado, no avance ejecutado. HU003 es multicanal, pero sus 2 PHU se contabilizan una sola vez.
 
 ## Indicadores para el siguiente corte
 
