@@ -8,6 +8,8 @@ La plataforma se clona como carpeta hermana de `backend`, `frontend`, `movil` y 
 
 El comando `git submodule status` debe mostrar el prefijo `-` para backend, frontend y móvil. Solo integración/E2E puede habilitarlos expresamente con `git submodule update --init --checkout`. Un push de plataforma usa `git push --no-recurse-submodules` y no puede publicar cambios de los componentes; actualizar un puntero exige un PR de release y la actualización simultánea del manifiesto.
 
+El procedimiento completo está en la [Guía de clonado seguro](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/guia-clonado-seguro.md).
+
 | Componentes | Plataforma integradora |
 | --- | --- |
 | Código, dependencias y pruebas | Módulos y raíces Terraform |
