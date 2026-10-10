@@ -13,7 +13,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Contexto y alcance](06-1-contexto-y-alcance) | ¿Quién usa SportApp y con qué sistemas se relaciona? | Actores, problema, capacidades, límites y diagrama de contexto. |
 | [Vista funcional](06-2-vista-funcional) | ¿Cómo se distribuyen las responsabilidades? | Clientes, BFF, dominios, mensajería, persistencia y flujos principales. |
 | [Vista de despliegue](06-3-vista-de-despliegue) | ¿Dónde se ejecutan los componentes? | Entorno local, topología objetivo en GCP, comunicaciones y capacidad. |
-| [Vista de información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato y cómo se propaga? | Propiedad por dominio, PostgreSQL, CQRS, outbox y consistencia eventual. |
+| [Vista de datos e información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato, cómo se relaciona y cómo se protege? | Entidades, propiedad por dominio, referencias lógicas, PostgreSQL, CQRS, eventos, seguridad y ciclo de vida. |
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
 | [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | Pipelines por repositorio, release coordinada y comprobación de versiones. |
 

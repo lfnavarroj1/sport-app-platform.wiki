@@ -10,7 +10,7 @@
   - [Contexto y alcance](06-1-contexto-y-alcance)
   - [Vista funcional](06-2-vista-funcional)
   - [Vista de despliegue](06-3-vista-de-despliegue)
-  - [Vista de información](06-4-vista-de-informacion)
+  - [Vista de datos e información](06-4-vista-de-informacion)
   - [Stack tecnológico](06-5-stack-tecnologico)
   - [Integración continua y releases](06-6-integracion-continua-y-releases)
 - [Riesgos y próximos pasos](07-riesgos-y-proximos-pasos)
