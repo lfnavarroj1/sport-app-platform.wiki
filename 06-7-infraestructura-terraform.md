@@ -4,7 +4,9 @@
 
 Terraform se implementará exclusivamente en `sport-app-platform`. No estará dentro de backend o frontend porque administra recursos compartidos y debe desplegar una combinación compatible de todos los componentes.
 
-La plataforma se clona como carpeta hermana de `backend`, `frontend`, `movil` y `documentacion`. Un `git clone` normal descarga solo la plataforma y deja los submódulos sin inicializar; es suficiente para comenzar Terraform. `git clone --recurse-submodules` —o `git submodule update --init --recursive` después— descarga además los tres componentes en `components/`.
+La plataforma se clona como carpeta hermana de `backend`, `frontend`, `movil` y `documentacion`. Para Terraform se usa `git clone --no-recurse-submodules`: descarga solo la plataforma y deja los tres submódulos sin inicializar. `.gitmodules` usa `update = none` y deshabilita el *fetch* recursivo como protección adicional.
+
+El comando `git submodule status` debe mostrar el prefijo `-` para backend, frontend y móvil. Solo integración/E2E puede habilitarlos expresamente con `git submodule update --init --checkout`. Un push de plataforma usa `git push --no-recurse-submodules` y no puede publicar cambios de los componentes; actualizar un puntero exige un PR de release y la actualización simultánea del manifiesto.
 
 | Componentes | Plataforma integradora |
 | --- | --- |
