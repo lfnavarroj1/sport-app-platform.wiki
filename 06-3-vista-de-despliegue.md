@@ -68,7 +68,7 @@ flowchart TB
 | Base de datos | PostgreSQL local o contenedor de pruebas | Cloud SQL PostgreSQL. |
 | Mensajería | Dobles o emuladores cuando se definan | Google Cloud Pub/Sub. |
 | Imágenes | Docker local | Artifact Registry. |
-| Configuración | Kustomize base y overlay local | Overlays por ambiente y Terraform centralizado en plataforma. |
+| Configuración | Composición Terraform y overlay local desde plataforma; manifiestos internos permanecen en cada componente | Raíces Terraform y overlays por ambiente centralizados en plataforma. |
 | Secretos | Variables locales no versionadas | Secret Manager e identidades de carga. |
 | Observabilidad | Logs y pruebas locales | Cloud Logging, Monitoring, métricas, alertas y SLO. |
 
@@ -98,6 +98,6 @@ flowchart LR
     TF --> PROD
 ```
 
-Continúan pendientes la ratificación de Terraform, WIF, reglas de red, HA de Cloud SQL, backups, RPO/RTO, estrategia de promoción, SLO y evidencia de despliegue remoto.
+Terraform está aprobado y centralizado en `sport-app-platform`; continúan pendientes su implementación, WIF, reglas de red, HA de Cloud SQL, backups, RPO/RTO, SLO y evidencia de despliegue remoto. Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)

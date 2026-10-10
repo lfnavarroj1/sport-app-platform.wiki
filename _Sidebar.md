@@ -13,6 +13,7 @@
   - [Vista de datos e información](06-4-vista-de-informacion)
   - [Stack tecnológico](06-5-stack-tecnologico)
   - [Integración continua y releases](06-6-integracion-continua-y-releases)
+  - [Infraestructura Terraform](06-7-infraestructura-terraform)
 - [Riesgos y próximos pasos](07-riesgos-y-proximos-pasos)
 - [Entregas semanales](08-entregas)
   - [Semana 1](08-1-entrega-semana-1)

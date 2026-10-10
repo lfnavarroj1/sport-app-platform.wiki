@@ -16,6 +16,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Vista de datos e información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato, cómo se relaciona y cómo se protege? | Entidades, propiedad por dominio, referencias lógicas, PostgreSQL, CQRS, eventos, seguridad y ciclo de vida. |
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
 | [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | Pipelines por repositorio, release coordinada y comprobación de versiones. |
+| [Infraestructura Terraform](06-7-infraestructura-terraform) | ¿Dónde vive la infraestructura, cómo se clona y cómo se controla su costo? | Propiedad, raíces por ambiente, topologías, encendido, suspensión y destrucción segura. |
 
 ## Arquitectura general
 
@@ -73,7 +74,7 @@ flowchart LR
 | Web | Repositorio Angular disponible; integración vertical y E2E de HU001 pendientes. |
 | Móvil | Repositorio creado; andamiaje funcional pendiente. |
 | Plataforma | Repositorio integrador, submódulos, Wiki y Project 4 creados. |
-| GCP | Topología objetivo documentada; despliegue, WIF, Terraform y evidencia remota pendientes. |
+| Terraform y GCP | Terraform centralizado en plataforma y arquitectura local/GCP aprobada; módulos, despliegue, WIF y evidencia remota pendientes. |
 
 ## Repositorios y versiones
 
