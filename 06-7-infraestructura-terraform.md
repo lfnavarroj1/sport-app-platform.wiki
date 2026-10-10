@@ -10,6 +10,8 @@ El comando `git submodule status` debe mostrar el prefijo `-` para backend, fron
 
 El procedimiento completo está en la [Guía de clonado seguro](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/guia-clonado-seguro.md).
 
+Antes de escribir o aplicar los módulos debe completarse la [Preparación local y de GCP para Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md): herramientas, Kubernetes local, proyectos, facturación, APIs, ADC, WIF, estado remoto, variables y presupuestos.
+
 | Componentes | Plataforma integradora |
 | --- | --- |
 | Código, dependencias y pruebas | Módulos y raíces Terraform |
@@ -145,12 +147,13 @@ flowchart LR
 
 `development` se crea bajo demanda y se destruye al terminar; `staging` después del ensayo y de conservar evidencia. Producción no admite destrucción programada. Cada ambiente tendrá presupuesto, alertas, cuotas, fecha de caducidad y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
 
-## Estado al 09/10/2026
+## Estado al 10/10/2026
 
 - Decisión y arquitectura: aprobadas.
 - Repositorio propietario: `sport-app-platform`.
 - Módulos, raíces, bootstrap y workflows: pendientes de implementación.
 - Automatización `start`, `suspend`, `destroy` y control de costos: definida; implementación pendiente.
+- Preparación local/GCP: guía publicada; ejecución y evidencias pendientes.
 - Despliegue remoto y evidencia GCP: pendientes.
 
 La especificación operativa completa se encuentra en [Arquitectura Terraform de SportApp](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/arquitectura-terraform.md).
