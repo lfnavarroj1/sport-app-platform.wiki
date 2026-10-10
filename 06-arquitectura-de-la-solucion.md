@@ -15,6 +15,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Vista de despliegue](06-3-vista-de-despliegue) | ¿Dónde se ejecutan los componentes? | Entorno local, topología objetivo en GCP, comunicaciones y capacidad. |
 | [Vista de información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato y cómo se propaga? | Propiedad por dominio, PostgreSQL, CQRS, outbox y consistencia eventual. |
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
+| [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | Pipelines por repositorio, release coordinada y comprobación de versiones. |
 
 ## Arquitectura general
 
