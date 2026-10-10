@@ -26,6 +26,7 @@ El detalle operativo se administra en el [Project 4: SportApp Platform](https://
 | Avance verificable de HU001 | 50 % |
 | PR técnicos en el tablero | 2 — uno en revisión y uno fusionado |
 | HU con responsable | 40 de 40 |
+| Estado del Sprint 1 | `AT_RISK` — 25 PHU pendientes al corte |
 
 ```mermaid
 pie showData

@@ -47,6 +47,7 @@ Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, v
 
 - HU001 aún no constituye valor aceptado porque faltan Angular y E2E.
 - El incremento de alcance de 20 a 25 PHU se registra sin modificar la línea base histórica.
+- El Project registra el Sprint 1 como `AT_RISK`: al corte siguen pendientes los 25 PHU comprometidos.
 
 ## Próximos pasos
 
