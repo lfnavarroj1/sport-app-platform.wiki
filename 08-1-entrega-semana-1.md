@@ -202,14 +202,28 @@ La gráfica canónica está en [Sprint burndown chart](04-metricas-y-graficos#sp
 
 ### 4.2 Velocity chart — 5 puntos
 
+La medición distingue la velocidad con la que se construye el producto durante la semana de la velocidad con la que se entrega una versión aceptada a producción.
+
 | Indicador del Sprint 1 | Resultado al corte |
 | --- | ---: |
 | PHU comprometidos | 27 |
-| PHU aceptados | 0 |
-| Velocidad provisional | 0 PHU |
-| Predictibilidad provisional | 0 % |
+| Velocidad de desarrollo de la semana 1 | 5 PHU equivalentes |
+| Desarrollo acumulado | 5 de 27 PHU equivalentes; 18,5 % |
+| Velocidad de entrega a producción | 0 PHU |
+| Predictibilidad de entrega | `N/D` hasta cerrar el sprint |
 
-El Sprint 1 termina el 18 de octubre; por ello este valor es un corte semanal y no la velocidad definitiva. Consulte [Velocity chart](04-metricas-y-graficos#velocity-chart).
+El cálculo pondera HU001 (`5 PHU × 80 % = 4`) y HU003 (`2 PHU × 50 % = 1`). Los otros 20 PHU comprometidos permanecen en backlog.
+
+```mermaid
+xychart-beta
+    title "Sprint 1: velocidad acumulada por semana"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "PHU equivalentes" 0 --> 6
+    line [0, 5]
+    line [0, 0]
+```
+
+La primera línea es el desarrollo acumulado; la segunda, la entrega acumulada a producción. Que producción permanezca en cero antes del 18 de octubre no significa que el desarrollo esté detenido: la versión `v0.1.0` se libera al cerrar el sprint. Consulte el [Velocity chart y sus fórmulas](04-metricas-y-graficos#velocity-chart).
 
 ### 4.3 Value chart — 5 puntos
 
@@ -217,10 +231,22 @@ El Sprint 1 termina el 18 de octubre; por ello este valor es un corte semanal y 
 | --- | ---: |
 | Valor total del backlog | 100 puntos |
 | Valor planificado en Sprint 1 | 32 puntos |
-| Valor aceptado | 0 puntos |
-| Avance de valor | 0 % |
+| Valor desarrollado en la semana 1 | 6,5 puntos |
+| Avance de valor desarrollado del sprint | 20,3 % |
+| Valor entregado a producción | 0 puntos |
 
-HU001 y HU003 tienen avance técnico, pero sus diez puntos de valor permanecen pendientes hasta la aceptación completa. Consulte [Value chart](04-metricas-y-graficos#value-chart).
+HU001 aporta `5 × 80 % = 4` puntos desarrollados y HU003 aporta `5 × 50 % = 2,5`. Esta ponderación permite observar progreso semanal sin declarar prematuramente la aceptación o la entrega productiva.
+
+```mermaid
+xychart-beta
+    title "Sprint 1: valor acumulado por semana"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "Puntos de valor" 0 --> 10
+    line [0, 6.5]
+    line [0, 0]
+```
+
+La primera línea representa el valor desarrollado; la segunda, el valor liberado a producción. La curva productiva se actualizará al aceptar y liberar la versión del sprint. Consulte el [Value chart y sus fórmulas](04-metricas-y-graficos#value-chart).
 
 ## 5. Tablero del proyecto — 15 puntos
 
@@ -234,7 +260,7 @@ El seguimiento operativo se realiza en [SportApp Platform](https://github.com/us
 | PHU | 100 puntos distribuidos |
 | Valor de negocio | 100 puntos distribuidos |
 | Estado y avance verificable | HU001 en revisión al 80 %; HU003 en curso al 50 %; las demás en backlog |
-| Evidencia técnica | PR vinculados sin sumar PHU ni valor adicional |
+| Evidencia técnica | PR vinculados sin crear PHU ni valor adicionales; los equivalentes se calculan únicamente desde las HU padre |
 | Estado del Sprint 1 | `AT_RISK`: 27 PHU pendientes y ninguna HU aceptada |
 
 Campos mínimos que debe mostrar la grabación del tablero: `HU`, título, responsable, estado, sprint, PHU, valor, avance verificable, fechas, repositorios afectados y evidencia.
@@ -269,7 +295,9 @@ No debe marcarse este criterio como entregado hasta comprobar que el enlace func
 | HU activas | 2: HU001 en revisión y HU003 en curso |
 | HU aceptadas | 0 |
 | PHU comprometidos vigentes | 27 |
+| PHU equivalentes desarrollados | 5 de 27 |
 | PHU aceptados | 0 |
+| Valor desarrollado | 6,5 de 32 puntos del Sprint 1 |
 | Valor aceptado | 0 de 100 |
 | Pruebas backend de la última CI | 328 aprobadas |
 | Cobertura backend | 96 % combinado |

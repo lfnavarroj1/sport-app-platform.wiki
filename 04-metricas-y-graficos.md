@@ -13,42 +13,64 @@ Para evitar que una proyección se interprete como resultado real, todos los dat
 | **Proyectado** | Escenario hipotético; no representa avance conseguido |
 | **N/D** | Aún no existe una medición válida |
 
-Una HU solo suma velocidad, throughput y valor cuando está **aceptada**. El avance parcial y los pull requests no descuentan PHU ni valor.
+Se administran dos planos complementarios. El **desarrollo** se mide semanalmente mediante PHU y valor equivalentes ponderados por el avance verificable; la **entrega a producción** solo contabiliza HU aceptadas y liberadas al cierre del sprint. Los equivalentes de desarrollo muestran trabajo construido, pero no descuentan el burndown ni sustituyen los PHU y el valor efectivamente entregados.
 
 ## Cuadro de mando
 
 | Métrica | Definición | Momento de medición | Resultado al corte |
 | --- | --- | --- | --- |
-| Velocidad | PHU de HU aceptadas en un sprint cerrado | Cierre del sprint | `N/D`; Sprint 1 continúa abierto |
-| PHU aceptados al corte | PHU de HU aceptadas hasta la fecha | Cada corte | 0 de 27 PHU del Sprint 1 |
-| Predictibilidad | PHU aceptados / PHU comprometidos | Cierre del sprint | `N/D`; indicador provisional: 0/27 |
+| Velocidad de desarrollo semanal | Incremento semanal de PHU equivalentes, calculados como `PHU × avance verificable` | Cada cierre semanal | 5 PHU equivalentes en la semana 1 |
+| Avance de desarrollo acumulado | PHU equivalentes desarrollados / PHU comprometidos | Cada cierre semanal | 5 de 27 PHU equivalentes; 18,5 % |
+| Velocidad de entrega a producción | PHU de HU aceptadas y liberadas en la versión del sprint | Cierre del sprint | 0 PHU; Sprint 1 continúa abierto |
+| Predictibilidad de entrega | PHU liberados / PHU comprometidos | Cierre del sprint | `N/D` hasta el 18 de octubre |
 | Throughput | Número de HU aceptadas | Cierre del sprint | 0 HU |
 | Tiempo de ciclo | Días desde `En curso` hasta `Aceptada` | Por HU aceptada | `N/D` |
 | Sprint burndown | PHU pendientes dentro del sprint | Diario | 27 PHU pendientes |
 | Release burndown | PHU pendientes del alcance aprobado de la release | Cierre de cada sprint | `N/D`; alcance del MVP por ratificar |
-| Valor entregado | Valor de negocio de HU aceptadas | Cada corte | 0 de 100 puntos |
+| Valor desarrollado acumulado | Suma de `valor HU × avance verificable` | Cada cierre semanal | 6,5 puntos; 20,3 % de los 32 planificados en Sprint 1 |
+| Valor entregado a producción | Valor de HU aceptadas y liberadas | Cierre del sprint | 0 de 100 puntos |
 | Cobertura backend | Sentencias y ramas ejecutadas por pruebas | Cada ejecución de CI | 96 % combinado, incluidas ramas; PR #8, 328 pruebas |
 | Cobertura frontend | Sentencias y ramas ejecutadas por pruebas | Cada ejecución de CI | 98,07 % sentencias y 92,67 % ramas; PR #7, 167 pruebas |
 
 ## Velocity chart
 
-La velocidad solo se calcula al cerrar un sprint. Por tanto, los 27, 20 y 34 PHU asignados son **compromiso planificado**, no velocidad.
+La velocidad se observa desde dos perspectivas:
 
-### Resultado real al corte del Sprint 1
+- **velocidad de desarrollo:** progreso construido durante cada semana, expresado en PHU equivalentes;
+- **velocidad de entrega:** PHU aceptados y liberados a producción con la versión del sprint.
+
+```text
+PHU equivalentes acumulados = suma(PHU de la HU × avance verificable de la HU)
+Velocidad de desarrollo semanal = PHU equivalentes del corte - PHU equivalentes del corte anterior
+Velocidad de entrega del sprint = suma(PHU de las HU aceptadas y liberadas)
+```
+
+### Cálculo de desarrollo de la semana 1
+
+| HU | PHU | Avance verificable | PHU equivalentes desarrollados |
+| --- | ---: | ---: | ---: |
+| HU001 | 5 | 80 % | 4,0 |
+| HU003 | 2 | 50 % | 1,0 |
+| **Total** | **7** | — | **5,0** |
+
+Los otros 20 PHU comprometidos en el Sprint 1 permanecen en backlog y aportan cero al corte.
 
 ```mermaid
 xychart-beta
-    title "Sprint 1 al 11/10: compromiso frente a aceptación"
-    x-axis ["Comprometidos", "Aceptados"]
-    y-axis "PHU" 0 --> 30
-    bar [27, 0]
+    title "Sprint 1: velocidad acumulada por corte semanal"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "PHU equivalentes" 0 --> 6
+    line [0, 5]
+    line [0, 0]
 ```
 
-| Sprint | Estado | PHU comprometidos | Velocidad real |
-| --- | --- | ---: | ---: |
-| Sprint 1 | En curso | 27 | `N/D` hasta el cierre |
-| Sprint 2 | Planificado | 20 | `N/D` |
-| Sprint 3 | Planificado | 34 | `N/D` |
+En la gráfica, la primera línea representa el desarrollo acumulado y la segunda la entrega acumulada a producción. Al terminar la semana 1 se han desarrollado **5 PHU equivalentes**; todavía se han liberado **0 PHU** porque la versión `v0.1.0` se entrega al cierre del sprint.
+
+| Corte | Velocidad de desarrollo semanal | Desarrollo acumulado | Entrega acumulada a producción |
+| --- | ---: | ---: | ---: |
+| Inicio del Sprint 1 | 0 PHU-eq | 0 PHU-eq | 0 PHU |
+| Fin de la semana 1 | 5 PHU-eq | 5 PHU-eq | 0 PHU |
+| Fin de la semana 2 / Sprint 1 | `N/D` | `N/D` | `N/D` hasta aceptar y liberar `v0.1.0` |
 
 ### Carga planificada, no velocidad
 
@@ -60,7 +82,7 @@ xychart-beta
     bar [27, 20, 34]
 ```
 
-Al cerrar cada sprint se reemplazará `N/D` por los PHU efectivamente aceptados y se construirá el gráfico histórico de velocidad. No se contabilizan historias «casi terminadas».
+Cada semana se agrega un punto a la curva de desarrollo. Al cerrar el sprint se registra además el punto de entrega productiva; los PHU equivalentes no se confunden con PHU aceptados.
 
 ## Sprint burndown chart
 
@@ -140,19 +162,38 @@ Los 19 PHU finales pertenecen a HU002, HU007, HU008, HU012, HU013, HU030 y HU040
 
 ## Value chart
 
-Los PHU expresan esfuerzo relativo; los puntos de valor expresan aporte al negocio. Las 40 HU distribuyen **100 puntos de valor**, por lo que el valor aceptado también puede leerse directamente como porcentaje.
+Los PHU expresan esfuerzo relativo; los puntos de valor expresan aporte al negocio. También se separan el **valor desarrollado** durante la semana y el **valor entregado a producción** con la versión del sprint.
 
-### Valor real del Sprint 1
+```text
+Valor desarrollado acumulado = suma(valor de la HU × avance verificable de la HU)
+Valor desarrollado semanal = valor desarrollado del corte - valor desarrollado del corte anterior
+Valor entregado a producción = suma(valor de las HU aceptadas y liberadas)
+```
+
+### Cálculo de valor de la semana 1
+
+| HU | Valor | Avance verificable | Valor desarrollado |
+| --- | ---: | ---: | ---: |
+| HU001 | 5 | 80 % | 4,0 |
+| HU003 | 5 | 50 % | 2,5 |
+| **Total** | **10** | — | **6,5** |
 
 ```mermaid
 xychart-beta
-    title "Sprint 1 al 11/10: valor planificado frente a aceptado"
-    x-axis ["Planificado", "Aceptado"]
-    y-axis "Puntos de valor" 0 --> 35
-    bar [32, 0]
+    title "Sprint 1: valor acumulado por corte semanal"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "Puntos de valor" 0 --> 10
+    line [0, 6.5]
+    line [0, 0]
 ```
 
-HU001 y HU003 tienen avance técnico, pero sus diez puntos de valor permanecen pendientes hasta la aceptación completa.
+La primera línea representa el valor desarrollado acumulado y la segunda el valor entregado a producción. Al corte se han desarrollado **6,5 puntos**, equivalentes al **20,3 %** de los 32 puntos planificados para el Sprint 1; la entrega productiva permanece en **0 puntos** hasta liberar la versión del sprint.
+
+| Corte | Valor desarrollado semanal | Desarrollo acumulado | Valor acumulado en producción |
+| --- | ---: | ---: | ---: |
+| Inicio del Sprint 1 | 0 | 0 | 0 |
+| Fin de la semana 1 | 6,5 | 6,5 | 0 |
+| Fin de la semana 2 / Sprint 1 | `N/D` | `N/D` | `N/D` hasta aceptar y liberar `v0.1.0` |
 
 ### Valor planificado por sprint
 
@@ -178,12 +219,12 @@ pie showData
 ```
 
 ```text
-Valor entregado del sprint = suma del valor de las HU aceptadas
-Eficiencia de valor = valor entregado / PHU aceptados
-Avance de valor de la release = valor aceptado acumulado / valor total de la release
+Eficiencia de desarrollo = valor desarrollado / PHU equivalentes desarrollados
+Avance de valor del sprint = valor desarrollado / valor planificado del sprint
+Avance productivo de la release = valor liberado acumulado / valor total de la release
 ```
 
-No se asigna valor proporcional al trabajo parcial. HU003 reúne el inicio de sesión web y móvil como una sola historia de 5 puntos de valor; no se duplica por canal.
+El valor proporcional se usa exclusivamente para observar el desarrollo semanal; no equivale a valor de negocio realizado ni autoriza facturación, aceptación o release. HU003 reúne el inicio de sesión web y móvil como una sola historia de 5 puntos de valor; no se duplica por canal.
 
 ## Code coverage chart
 
@@ -201,7 +242,7 @@ El backend reporta cobertura combinada de sentencias y ramas; el frontend report
 
 ## Avance verificable del flujo
 
-El campo `Avance verificable (%)` permite observar ejecución sin alterar las métricas de entrega:
+El campo `Avance verificable (%)` alimenta los equivalentes de desarrollo sin alterar las métricas de entrega a producción:
 
 | Estado | Avance verificable |
 | --- | ---: |
@@ -211,7 +252,7 @@ El campo `Avance verificable (%)` permite observar ejecución sin alterar las m�
 | En revisión | 80 % |
 | Aceptada | 100 % |
 
-Al corte, HU001 está `En revisión` con 80 % y HU003 está `En curso` con 50 %. Estos porcentajes son indicadores de flujo y no se convierten en PHU o valor parcial.
+Al corte, HU001 está `En revisión` con 80 % y HU003 está `En curso` con 50 %. Estos porcentajes se ponderan con sus PHU y valor para construir las curvas semanales, pero los resultados se rotulan siempre como **equivalentes desarrollados**, no como entrega productiva.
 
 ## Métricas que no se usarán como velocidad
 
@@ -220,11 +261,11 @@ Al corte, HU001 está `En revisión` con 80 % y HU003 está `En curso` con 50 %.
 - horas conectadas;
 - número de archivos modificados;
 - puntos terminados por persona;
-- porcentaje de avance verificable;
+- porcentaje de avance verificable aislado, sin ponderación por PHU y sin comparar cortes;
 - cobertura aislada como sustituto de valor.
 
 Estas cifras pueden ayudar a investigar un problema, pero no representan por sí mismas productividad ni valor entregado.
 
 ## Regla de actualización
 
-En cada corte semanal se actualizan los saldos reales. Al cierre de cada sprint se registran velocidad, predictibilidad, throughput y valor aceptado. Las proyecciones permanecen separadas y rotuladas para que nunca se confundan con resultados obtenidos.
+En cada corte semanal se actualizan PHU equivalentes, velocidad de desarrollo y valor desarrollado. Al cierre de cada sprint se registran por separado PHU y valor aceptados/liberados, predictibilidad y throughput. Las proyecciones permanecen separadas y rotuladas para que nunca se confundan con resultados obtenidos.

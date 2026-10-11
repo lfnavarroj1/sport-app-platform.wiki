@@ -23,6 +23,8 @@ El detalle operativo se administra en el proyecto [SportApp Platform](https://gi
 | HU aceptadas | 0 |
 | PHU aceptados | 0 de 100 |
 | Valor aceptado | 0 de 100 |
+| PHU equivalentes desarrollados en la semana 1 | 5,0 de 27 comprometidos |
+| Valor desarrollado en la semana 1 | 6,5 de 32 puntos planificados |
 | Avance verificable de HU001 | 80 % |
 | Avance verificable de HU003 | 50 % |
 | PR técnicos en el tablero | 7 — todos fusionados y asignados a `lfnavarroj1` |
@@ -37,9 +39,9 @@ pie showData
     "Backlog" : 38
 ```
 
-El 80 % de HU001 y el 50 % de HU003 describen flujo técnico; no equivalen a valor aceptado parcialmente. HU003 fue adelantada al Sprint 1 por su carácter habilitador. Como ninguna historia ha sido aceptada, velocidad, throughput y valor entregado continúan en cero.
+El 80 % de HU001 y el 50 % de HU003 producen al corte **5 PHU equivalentes** y **6,5 puntos de valor desarrollado**. No equivalen a aceptación ni a producción: la velocidad y el valor liberados permanecen en cero hasta cerrar el Sprint 1. HU003 fue adelantada por su carácter habilitador.
 
-**Actualización al 11 de octubre:** el backend integró el alta `FREE` de HU001 por el [PR #7](https://github.com/lfnavarroj1/sport-app-backend/pull/7) y las capacidades de HU003 por el [PR #8](https://github.com/lfnavarroj1/sport-app-backend/pull/8), ambos con CI completa en verde. El frontend integró la navegación por actor por el [PR #7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7), con 167 pruebas y E2E simulado aprobados. HU001 pasa a `En revisión`/80 %; HU003 permanece `En curso`/50 % porque la web aún usa `bff-web` 0.3.0 y la tarea móvil continúa bloqueada. Ninguna suma velocidad ni valor hasta la aceptación completa.
+**Actualización al 11 de octubre:** el backend integró el alta `FREE` de HU001 por el [PR #7](https://github.com/lfnavarroj1/sport-app-backend/pull/7) y las capacidades de HU003 por el [PR #8](https://github.com/lfnavarroj1/sport-app-backend/pull/8), ambos con CI completa en verde. El frontend integró la navegación por actor por el [PR #7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7), con 167 pruebas y E2E simulado aprobados. HU001 pasa a `En revisión`/80 %; HU003 permanece `En curso`/50 % porque la web aún usa `bff-web` 0.3.0 y la tarea móvil continúa bloqueada. El desarrollo semanal sí se refleja mediante equivalentes; la entrega productiva se reconocerá al cerrar la versión del sprint.
 
 Las 40 HU se crearon como issues nuevos y se incorporaron a SportApp Platform. La asignación HU–Sprint vigente al corte está en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint): 33 HU están comprometidas y 7 siguen sin asignar. Los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 

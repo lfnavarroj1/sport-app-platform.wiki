@@ -52,9 +52,11 @@ Esta distribución describe alcance estimado, no avance ejecutado. HU003 es mult
 
 | Indicador | Situación actual | Siguiente evidencia esperada |
 | --- | --- | --- |
-| Velocidad real | 0 PHU aceptados al corte | Primer cierre de sprint |
-| Burndown | 27 PHU pendientes al 10/10 | Registro diario y aceptación de HU |
+| Velocidad de desarrollo | 5 PHU equivalentes desarrollados en la semana 1 | HU001 al 80 % y HU003 al 50 % |
+| Velocidad de entrega | 0 PHU liberados a producción | La versión `v0.1.0` se entrega al cierre del Sprint 1 |
+| Valor desarrollado | 6,5 puntos de los 32 planificados en Sprint 1 | 20,3 % del valor del sprint |
+| Burndown | 27 PHU pendientes al 11/10 | Registro diario y aceptación de HU |
 | Valor entregado | 0 de 100 | Primera HU aceptada |
-| Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
-| CI remota | Backend en verde en los PR #1 (13 checks), #2 y #3 (16 checks cada uno), integrados en `develop` | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
+| Cobertura web | 98,07 % de sentencias y 92,67 % de ramas | CI del PR frontend #7 |
+| CI remota | Backend PR #8 y frontend PR #7 en verde e integrados en `develop` | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
 | MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |
