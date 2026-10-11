@@ -132,6 +132,8 @@ flowchart LR
     A --> S[smoke y evidencia]
 ```
 
+> **Nota — `fmt` y `validate`:** `terraform fmt -check -recursive` comprueba que los archivos `.tf` usan el formato estándar de Terraform; en CI informa un error si requieren formateo, pero no cambia la infraestructura. `terraform validate` comprueba la sintaxis y la coherencia interna de la configuración —por ejemplo, tipos, referencias y argumentos requeridos— después de inicializar los proveedores. Ninguno de los dos comandos crea, modifica o elimina recursos; para conocer los cambios propuestos todavía se debe ejecutar `terraform plan`.
+
 El backend GCS se crea primero mediante un bootstrap controlado. Terraform crea contenedores y referencias de secretos, no sus valores. La release utiliza las imágenes por digest y versiones consignadas en el manifiesto de plataforma.
 
 ## Encendido, apagado y costos
