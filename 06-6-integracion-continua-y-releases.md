@@ -26,7 +26,7 @@ flowchart LR
 | PR hacia `develop` | validación completa, imagen candidata sin publicar y plan local seguro | No |
 | Merge a `develop` | código integrado; el responsable reconstruye y aplica su ambiente local cuando lo necesite | No despliega GCP |
 | PR de release de un componente | valida y publica su versión | No libera todo SportApp |
-| PR de release de plataforma | contratos, integración, E2E y composición; `staging` permanece pendiente | No despliega producción |
+| PR de release de plataforma | contratos, integración, E2E y composición en local; `staging` no existe | No despliega producción |
 | Versión de plataforma aprobada | promueve exactamente los artefactos probados | Producción con aprobación |
 
 Un push nunca realiza merge automático. `main` y `develop` deben estar protegidas.
@@ -60,6 +60,8 @@ sequenceDiagram
     P->>P: aprobar y etiquetar versión de plataforma
     P->>R: promover los mismos artefactos
 ```
+
+> **Nota — digest y checksum:** un checksum es una huella digital del contenido, normalmente calculada con SHA-256. En una imagen OCI esa huella se expresa como un *digest* (`@sha256:...`). La versión o el tag identifica la release de forma legible, mientras que el digest/checksum permite comprobar que se promueven exactamente los mismos bytes que fueron validados y no un artefacto reconstruido o alterado.
 
 La operación se lanzará desde **Actions** de `sport-app-platform` mediante el workflow `prepare-platform-release.yml`, cuando este sea implementado.
 

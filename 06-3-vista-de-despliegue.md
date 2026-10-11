@@ -90,13 +90,16 @@ flowchart LR
     PR[Pull request] --> CI[Calidad, pruebas y seguridad]
     CI --> IMG[Imagen OCI por digest]
     IMG --> AR[Artifact Registry]
-    AR --> DEV[Desarrollo]
-    DEV --> STG[Staging]
-    STG --> PROD[Producción]
-    TF[Terraform de plataforma] --> DEV
-    TF --> STG
+    AR --> INT[Integración local]
+    INT --> PROD[Producción con aprobación]
+    TF[Terraform de plataforma] --> INT
     TF --> PROD
+    STG["Candidato futuro<br/>Staging no creado"]
+    INT -. requiere una decisión nueva .-> STG
+    STG -. promoción futura .-> PROD
 ```
+
+Las líneas continuas muestran el flujo vigente: integración en el ambiente local y promoción manual a producción. Las líneas discontinuas representan una posibilidad futura. **Staging no existe actualmente** y no es un paso obligatorio del flujo; antes de crearlo se deberán aprobar su ubicación, raíz Terraform, proyecto, estado, identidad, presupuesto, política de datos, puerta de promoción y ciclo de apagado.
 
 Terraform está implementado en `sport-app-platform`: el ambiente de desarrollo local se aplicó y verificó, y la raíz de producción (red privada, GKE regional, Cloud SQL HA con PITR, Pub/Sub, WIF e identidades por carga) está validada, pero no aplicada. Continúan pendientes la aplicación en GCP, la capa de borde, RPO/RTO, SLO y la evidencia de despliegue remoto. Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
 

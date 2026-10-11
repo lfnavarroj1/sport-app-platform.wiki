@@ -26,18 +26,20 @@ flowchart TB
     W["Frontend<br/>imagen o paquete"]
     M["Móvil<br/>APK o AAB"]
     L[Desarrollo local<br/>Docker Desktop kubeadm]
-    S[Staging<br/>pendiente por definir]
-    R[Production GCP]
+    S["Candidato futuro<br/>Staging no creado"]
+    R[Producción GCP]
 
     B -. digest .-> P
     W -. digest o checksum .-> P
     M -. versión y checksum .-> P
     P --> L
-    P --> S
     P --> R
+    P -. requiere una decisión nueva .-> S
 ```
 
 > **Nota — significado de checksum:** un checksum es una huella digital calculada sobre el contenido de un artefacto, normalmente con SHA-256. Permite comprobar que el archivo, paquete o imagen recibido es exactamente el que fue validado y que no fue alterado. La versión proporciona un nombre legible —por ejemplo, `v1.2.0`—, mientras que el checksum identifica su contenido exacto. En imágenes OCI se usa el digest `@sha256:...`; en Terraform, `.terraform.lock.hcl` conserva hashes para verificar los proveedores descargados. La plataforma registra versiones, digests o checksums compatibles para reproducir la misma release.
+
+> **Nota — alcance de staging:** las líneas continuas representan los dos ambientes vigentes: desarrollo local y producción GCP. `Staging` es únicamente un candidato futuro y no tiene hoy raíz Terraform, proyecto GCP, estado remoto, identidad, presupuesto, datos ni despliegue. Su creación exigirá una decisión arquitectónica y económica explícita.
 
 ## Estructura implementada
 
@@ -105,11 +107,18 @@ flowchart TB
     AR -. imágenes por digest .-> GKE
 ```
 
+### Ambientes vigentes
+
 | Ambiente | Estado | Control de aplicación |
 | --- | --- | --- |
 | Local (desarrollo) | archivo desechable ignorado | desarrollador o CI seguro |
-| Staging (pendiente) | No creado; ubicación y estado por definir | ambiente protegido |
-| Production | GCS exclusivo y reforzado | aprobación independiente |
+| Producción | GCS exclusivo y reforzado | aprobación independiente |
+
+### Candidato futuro
+
+| Ambiente | Situación actual | Condiciones previas para crearlo |
+| --- | --- | --- |
+| Staging | No es un ambiente vigente y no existe infraestructura asociada | decidir ubicación local o GCP, raíz Terraform, estado, identidad, presupuesto, datos, puerta de promoción y ciclo de apagado |
 
 ## Flujo de validación
 
@@ -142,7 +151,7 @@ Producción se apaga manualmente con Terraform, siempre con plan revisado: **sus
 | `destroy` | eliminación revisada de recursos del ambiente | solo para ambientes recreables; el estado remoto se conserva aparte |
 | deshabilitar facturación | freno de emergencia | puede detener y eliminar recursos; no se usa como interruptor diario |
 
-Desarrollo es local y no genera costos de nube. `Staging` no existe todavía y su ubicación deberá decidirse antes de implementarlo. Producción no admite destrucción programada y tendrá presupuesto, alertas, cuotas y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
+Desarrollo es local y no genera costos de nube. `Staging` no existe, no participa en el flujo vigente y su ubicación deberá decidirse antes de implementarlo. Producción no admite destrucción programada y tendrá presupuesto, alertas, cuotas y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
 
 La estimación económica, sus supuestos y el presupuesto inicial de producción se mantienen en [Costos estimados de producción en GCP](06-8-costos-estimados-gcp).
 
