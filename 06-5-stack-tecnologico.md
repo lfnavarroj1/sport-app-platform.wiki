@@ -39,6 +39,8 @@
 | Rendimiento | Locust para escenarios y k6 para smoke, estrés y umbrales de CI. |
 | Seguridad | Gitleaks, Bandit y pip-audit; pruebas especializadas adicionales pendientes. |
 
+> **Nota — herramientas de seguridad:** **Gitleaks** detecta posibles secretos, tokens y credenciales en archivos o en el historial Git; **Bandit** realiza análisis estático de seguridad del código Python para localizar patrones inseguros; **pip-audit** compara las dependencias Python resueltas con avisos de vulnerabilidades conocidas. Son controles complementarios: no sustituyen revisión humana, pruebas funcionales, pruebas de penetración ni gestión segura de secretos.
+
 Playwright se utiliza para recorridos web E2E y puede preparar o verificar datos por HTTP dentro de esos recorridos; no sustituye las pruebas de integración y contrato del backend. **Postman no forma parte del stack vigente** porque no existe una colección versionada, ejecución Newman ni un check de CI asociado. Una comprobación manual aislada en Postman no se considerará evidencia automatizada de aceptación.
 
 ## Seguridad y operación

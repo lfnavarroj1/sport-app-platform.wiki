@@ -139,6 +139,8 @@ El Grupo 17 tiene un solo integrante, Luis Felipe Navarro Julio; por ello no exi
 
 El backend ejecuta automáticamente Ruff, mypy estricto, Bandit, `pip-audit`, Gitleaks, pruebas y cobertura. La ejecución del [PR #3](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38100735420) terminó sin hallazgos bloqueantes. Esta evidencia complementa, pero no reemplaza, la revisión humana.
 
+> **Nota — controles citados:** **Gitleaks** busca secretos y credenciales expuestos en archivos e historial Git; **Bandit** busca patrones de código Python potencialmente inseguros mediante análisis estático; **pip-audit** identifica dependencias Python con vulnerabilidades conocidas. Un resultado limpio solo confirma que esas herramientas no encontraron hallazgos bajo sus reglas y fuentes disponibles.
+
 ## 4. Evidencias de avance semanal — 15 puntos
 
 ### 4.1 Burndown chart — 5 puntos
