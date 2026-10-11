@@ -1,6 +1,6 @@
 # Integración continua y releases
 
-> **Actualización 2026-10-10:** desarrollo es local, en el Kubernetes kubeadm de Docker Desktop, y GCP se usa solo para producción. Un merge a `develop` no aprovisiona ni despliega infraestructura en GCP. Cada desarrollador actualiza su ambiente mediante la raíz Terraform `environments/local`; las imágenes se publican en Artifact Registry únicamente como parte de una release.
+> **Actualización 2026-10-10:** desarrollo es local, en el Kubernetes kubeadm de Docker Desktop, y GCP se usa solo para producción. Un merge a `develop` no aprovisiona ni despliega infraestructura en GCP. Luis Felipe Navarro Julio, único integrante del Grupo 17, actualiza su ambiente mediante la raíz Terraform `environments/local`; las imágenes se publican en Artifact Registry únicamente como parte de una release.
 
 ## Principio
 
@@ -24,7 +24,7 @@ flowchart LR
 | --- | --- | --- |
 | Push a una rama `feature/**`, `fix/**` o `chore/**` | calidad y pruebas rápidas | No |
 | PR hacia `develop` | validación completa, imagen candidata sin publicar y plan local seguro | No |
-| Merge a `develop` | código integrado; cada desarrollador reconstruye y aplica su ambiente local cuando lo necesite | No despliega GCP |
+| Merge a `develop` | código integrado; el responsable reconstruye y aplica su ambiente local cuando lo necesite | No despliega GCP |
 | PR de release de un componente | valida y publica su versión | No libera todo SportApp |
 | PR de release de plataforma | contratos, integración, E2E y composición; `staging` permanece pendiente | No despliega producción |
 | Versión de plataforma aprobada | promueve exactamente los artefactos probados | Producción con aprobación |

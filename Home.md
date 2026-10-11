@@ -2,6 +2,18 @@
 
 Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, calidad y evidencia de entrega. El detalle operativo del desarrollo permanece en los repositorios de componentes y en la documentación de arquitectura enlazada.
 
+## Identificación académica
+
+| Campo | Valor |
+| --- | --- |
+| Grupo | **Grupo 17** |
+| Integrante y responsable del desarrollo | **Luis Felipe Navarro Julio** |
+| Número de integrantes | **1** |
+| Institución | **Universidad de los Andes** |
+| Programa | **Maestría en Ingeniería de Software** |
+
+SportApp es desarrollado individualmente por Luis Felipe Navarro Julio. Docentes, evaluadores y revisores externos pueden aportar evaluación o retroalimentación, pero no se contabilizan como integrantes del equipo de desarrollo.
+
 ## Navegación
 
 1. [Resumen ejecutivo](01-resumen-ejecutivo)
@@ -23,7 +35,7 @@ Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, c
 | Valor de negocio | 100 puntos distribuidos y sincronizados con el Project 4 |
 | Cronograma vigente | S1: 05–18 oct.; S2: 19 oct.–1 nov.; S3: 2–22 nov.; evaluación: 23–29 nov. de 2026 |
 | Planeación vigente | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU sin asignar |
-| Responsables | 40 de 40 HU asignadas a `lfnavarroj1` |
+| Responsable | 40 de 40 HU asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
 | Incrementos verticales aceptados en el ciclo actual | 0 HU, 0 PHU y 0 puntos de valor |
 | Evidencia funcional actual | HU001 y HU003 al 50 % (`En curso`). HU003 tiene backend/BFF integrados y web autenticada, pero navegación por actor, móvil y E2E permanecen pendientes. |
 | Calidad verificada | Backend: 157 pruebas; 96,9 % de sentencias y 89,2 % de ramas en CI |

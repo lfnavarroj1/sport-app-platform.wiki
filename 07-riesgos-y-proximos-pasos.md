@@ -11,7 +11,10 @@
 | Alcance de release sin ratificar | El release burndown no tiene denominador estable | Seleccionar HU exactas del MVP |
 | Ponderación de valor sin ratificación formal | La distribución inicial puede cambiar durante la planeación | Ratificar los 100 puntos de valor y registrar cualquier cambio sin alterar el total |
 | Producción GCP y WIF pendientes | No se puede demostrar despliegue ni promoción de producción | Preparar proyectos, identidades, registro y destino de producción |
-| Checks de CI aún no obligatorios | Un PR con pruebas fallidas todavía podría integrarse | Marcar los 13 checks del backend como obligatorios y demostrar el bloqueo (AND-06) |
+| Checks de CI aún no obligatorios | Un PR con pruebas fallidas todavía podría integrarse | Marcar los checks del backend como obligatorios y demostrar el bloqueo (AND-06) |
+| Web y `bff-web` en sitios distintos en producción (`*.run.app`) | La cookie `HttpOnly` del refresh token (`SameSite=Strict`) no viajaría y la sesión web no se renovaría; con `SameSite=None` Safari la bloquea | La plataforma publica web y BFF bajo un dominio propio común o un proxy por ruta |
+| Secret de firma de tokens sin crear en la plataforma | `users-management` no arranca en la composición sin `JWT_PRIVATE_KEY` (Secret `sportapp-users-jwt`) | Crear la clave Ed25519 en Terraform (`tls_private_key`) y fijar `FORWARDED_ALLOW_IPS` |
+| Integración en `develop` sin segundo revisor | Los PR se integran con bypass del administrador por la regla de aprobación del último push | Definir revisores y `CODEOWNERS`, o ajustar la regla del ruleset |
 
 ## Próximos pasos recomendados
 
@@ -24,7 +27,9 @@
 7. Completar el andamiaje móvil.
 8. Validar continuamente el ambiente local y preparar un despliegue aprobado de producción en GCP.
 
-## Decisiones requeridas del equipo
+## Decisiones requeridas del responsable del proyecto
+
+Las decisiones de desarrollo corresponden a **Luis Felipe Navarro Julio**, único integrante del **Grupo 17**. La aceptación académica o una revisión externa no convierte al revisor en integrante del proyecto.
 
 - objetivo y compromiso ratificado de cada sprint;
 - HU incluidas en la primera release;

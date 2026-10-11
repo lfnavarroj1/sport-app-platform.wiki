@@ -6,6 +6,11 @@ Plantilla para crear una página fechada dentro de la wiki.
 
 | Campo | Valor |
 | --- | --- |
+| Grupo | `Grupo 17` |
+| Estudiante y único integrante | `Luis Felipe Navarro Julio` |
+| Institución | `Universidad de los Andes` |
+| Programa académico | `Maestría en Ingeniería de Software` |
+| Modalidad | `Desarrollo individual` |
 | Semana | `<NUMERO_DE_SEMANA>` |
 | Periodo | `<FECHA_INICIO> al <FECHA_FIN>` |
 | Fecha de corte | `<AAAA-MM-DD>` |

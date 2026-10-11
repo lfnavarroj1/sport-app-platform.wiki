@@ -4,6 +4,8 @@
 
 Esta sección reúne el corte de avance de cada una de las ocho semanas del proyecto. Cada entrega registra alcance, historias de usuario, métricas, calidad, evidencias, riesgos y próximos pasos.
 
+Todas las entregas corresponden al **Grupo 17** de la **Maestría en Ingeniería de Software de la Universidad de los Andes** y son desarrolladas individualmente por **Luis Felipe Navarro Julio**.
+
 ## Calendario de entregas
 
 | Entrega | Periodo | Sprint o fase | Hito asociado | Estado |

@@ -17,7 +17,7 @@ gantt
     Evaluación — semana 8 :eval, after s3, 7d
 ```
 
-La planeación conserva como referencia una capacidad disponible de 28 PHU para cada sprint de dos semanas y 42 PHU para el sprint de tres semanas. La capacidad total planificada es 98 PHU; todavía debe recalibrarse con la velocidad real.
+La planeación individual de Luis Felipe Navarro Julio conserva como referencia una capacidad disponible de 28 PHU para cada sprint de dos semanas y 42 PHU para el sprint de tres semanas. La capacidad total planificada es 98 PHU; todavía debe recalibrarse con la velocidad real obtenida por el único integrante.
 
 ```mermaid
 xychart-beta
@@ -68,7 +68,7 @@ Antes de iniciar cada sprint se deben registrar:
 - HU comprometidas y sus PHU;
 - valor de negocio de cada HU;
 - dependencias y riesgos;
-- capacidad disponible del equipo;
+- capacidad individual disponible de Luis Felipe Navarro Julio;
 - criterios de aceptación y evidencia de demo.
 
 El compromiso no debe superar la capacidad usando como justificación trabajo parcial de otros sprints. La velocidad real de los dos primeros sprints debe emplearse para ajustar el tercero.
@@ -84,5 +84,5 @@ Los PHU no se recalculan después del sprint para hacer coincidir el plan con el
 
 ## Fuente de seguimiento
 
-El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `Tipo de elemento`, `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Avance verificable (%)`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. Las 40 HU tienen responsable y valor; los PR se incluyen como evidencia técnica, pero no suman PHU ni valor por separado.
+El [Project 4](https://github.com/users/lfnavarroj1/projects/4) conserva los campos `Tipo de elemento`, `HU`, `Sprint`, `Estado`, `PHU`, `Valor`, `Avance verificable (%)`, `Ciclo`, `Repositorios afectados`, `Versión objetivo`, `Versión entregada`, `Fecha de inicio`, `Fecha de aceptación` y `Evidencia`, además de los campos nativos de GitHub. Las 40 HU están asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) y tienen valor; los PR se incluyen como evidencia técnica, pero no suman PHU ni valor por separado.
 

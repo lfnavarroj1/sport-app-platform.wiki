@@ -1,5 +1,15 @@
 # Resumen ejecutivo de SportApp
 
+## Identificación
+
+| Campo | Valor |
+| --- | --- |
+| Grupo | Grupo 17 |
+| Estudiante y único integrante | Luis Felipe Navarro Julio |
+| Institución | Universidad de los Andes |
+| Programa académico | Maestría en Ingeniería de Software |
+| Modalidad de desarrollo | Proyecto individual |
+
 ## Problema y propuesta
 
 SportApp busca integrar en una sola solución el perfil del deportista, planes de entrenamiento y alimentación, servicios profesionales, eventos deportivos, seguimiento de sesiones e integraciones externas. La solución contempla aplicaciones web y móvil, BFF por canal, microservicios por dominio, persistencia PostgreSQL y mensajería Pub/Sub.
@@ -12,7 +22,7 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
 | Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
-| Tablero | 40 HU con responsable y 100 puntos de valor; 2 PR incorporados como evidencia | 2 HU en curso, 38 en backlog y ninguna aceptada |
+| Tablero | 40 HU asignadas a Luis Felipe Navarro Julio y 100 puntos de valor; 2 PR incorporados como evidencia | 2 HU en curso, 38 en backlog y ninguna aceptada |
 | Backend | Andamiaje, HU001 backend/BFF web, CORS para el cliente web y HU003 backend/BFF web y móvil integrados en `develop` (PR #1, #2 y #3, 2026-10-11, con CI en verde). `bff-web` 0.4.0 (refresh token en cookie `HttpOnly`) verificado localmente en rama sin commit | Sin desplegar; producción de la cookie bloqueada hasta que web y BFF compartan sitio |
 | Frontend web | HU001 integrada y autenticación HU003 verificada localmente con `/inicio` provisional | Navegación por actor de ADR-025, refresh integrado, E2E final y aceptación pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
