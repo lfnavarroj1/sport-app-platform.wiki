@@ -76,7 +76,7 @@ flowchart LR
 | Contenedores y Kubernetes local | Imagen OCI, manifiestos base y overlay local presentes; renderizado validado. |
 | Web | Repositorio Angular disponible; integración vertical y E2E de HU001 pendientes. |
 | Móvil | Repositorio creado; andamiaje funcional pendiente. |
-| Plataforma | Repositorio integrador, submódulos, Wiki y Project 4 creados. |
+| Plataforma | Repositorio integrador, submódulos, Wiki y proyecto SportApp Platform creados. |
 | Terraform y GCP | Terraform centralizado en plataforma y arquitectura local/GCP aprobada; módulos, despliegue, WIF y evidencia remota pendientes. |
 
 ## Repositorios y versiones

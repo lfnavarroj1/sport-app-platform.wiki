@@ -19,7 +19,7 @@
 ## Próximos pasos recomendados
 
 1. Formular el objetivo del Sprint 1 y ratificar sus ocho HU en GitHub Projects.
-2. Ratificar la ponderación de 100 puntos de valor y sincronizarla con el Project 4.
+2. Ratificar la ponderación de 100 puntos de valor y sincronizarla con SportApp Platform.
 3. Versionar e integrar el andamiaje backend y web mediante PR.
 4. Cerrar HU001 como incremento web vertical con E2E.
 5. Iniciar el registro diario de burndown.

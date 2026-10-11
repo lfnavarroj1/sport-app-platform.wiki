@@ -17,14 +17,14 @@ Esta página está preparada para publicarse en la wiki de `sport-app-platform`.
 
 ## Velocity chart
 
-La capacidad planificada sirve como referencia, no como velocidad real.
+El compromiso vigente sirve como referencia, no como velocidad real. La capacidad provisional es 28, 28 y 42 PHU; el alcance realmente asignado es 27, 20 y 34 PHU.
 
 ```mermaid
 xychart-beta
-    title "Capacidad planificada por sprint"
+    title "PHU comprometidos por sprint"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3"]
     y-axis "PHU" 0 --> 45
-    bar [28, 28, 42]
+    bar [27, 20, 34]
 ```
 
 Cuando cierre cada sprint, agregue al mismo gráfico una serie con los PHU aceptados. No grafique historias «prácticamente terminadas».
@@ -85,17 +85,17 @@ El release burndown requiere primero aprobar qué HU forman el MVP. No debe usar
 
 ### Referencia contra el backlog completo
 
-La siguiente gráfica reproduce el comportamiento esperado de un release burndown como el del ejemplo: el eje horizontal representa los sprints y el vertical los PHU pendientes al inicio de cada sprint. Usa los 100 PHU del backlog completo y descuenta la capacidad planificada 28/28/42. Es una referencia de planeación; el release real debe recalcularse con las HU del MVP ratificado.
+La siguiente gráfica reproduce el comportamiento esperado de un release burndown como el del ejemplo: el eje horizontal representa los sprints y el vertical los PHU pendientes al inicio de cada sprint. Usa los 100 PHU del backlog completo y descuenta los compromisos vigentes 27/20/34, suponiendo únicamente para esta referencia que todas esas HU son aceptadas en su sprint. El release real debe recalcularse con las HU del MVP ratificado y con los resultados efectivos.
 
 ```mermaid
 xychart-beta
     title "Release burndown de referencia"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Cierre"]
     y-axis "PHU pendientes" 0 --> 100
-    line [100, 72, 44, 2]
+    line [100, 73, 53, 19]
 ```
 
-El saldo final de 2 PHU muestra que la capacidad planificada de 98 PHU no cubre automáticamente un backlog de 100 PHU.
+El saldo final de 19 PHU coincide con HU002, HU007, HU008, HU012, HU013, HU030 y HU040, que todavía no están asignadas. La capacidad teórica no se descuenta en un burndown: solo se descuenta alcance aceptado.
 
 ## Value chart
 

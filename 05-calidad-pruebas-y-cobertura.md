@@ -6,21 +6,21 @@ Esta página está preparada para publicarse en la wiki de `sport-app-platform`.
 
 | Repositorio | Pruebas | Cobertura | CI remota | Estado |
 | --- | ---: | ---: | --- | --- |
-| Backend | 157 | 96,9 % sentencias · 89,2 % ramas | [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) en verde el 2026-10-09 | `VERIFICADO_EN_CI` |
+| Backend | 243 | 97,8 % sentencias | [PR #6](https://github.com/lfnavarroj1/sport-app-backend/pull/6) en verde ([ejecución 38156748958](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38156748958)), integrado en `develop` el 2026-10-11 | `VERIFICADO_EN_CI` |
 | Frontend web | `N/D` | `N/D` | Sin evidencia | Andamiaje y comandos presentes; retorno pendiente |
 | Móvil | `N/D` | `N/D` | Sin evidencia | Andamiaje pendiente |
 
 ## Code coverage chart
 
-La barra representa la cobertura de sentencias del backend medida por CI el 2026-10-09 y la línea el umbral mínimo de 80 %. No se incluyen web ni móvil hasta contar con reportes reproducibles.
+La barra representa la cobertura de sentencias del backend medida por CI en cada PR integrado y la línea el umbral mínimo de 80 %. No se incluyen web ni móvil hasta contar con reportes reproducibles.
 
 ```mermaid
 xychart-beta
     title "Cobertura backend verificada en CI"
-    x-axis ["Backend"]
+    x-axis ["PR #1 (HU001)", "PR #2 (CORS)", "PR #3 (HU003)", "PR #6 (HU003 cookie)"]
     y-axis "Cobertura (%)" 0 --> 100
-    bar [96.9]
-    line [80]
+    bar [96.9, 96.9, 97.8, 97.8]
+    line [80, 80, 80, 80]
 ```
 
 ## Lectura correcta de cobertura
@@ -46,9 +46,9 @@ Por eso cada corte debe presentar junto con cobertura:
 
 | Indicador | Fórmula o unidad | Sprint 1 | Sprint 2 | Sprint 3 |
 | --- | --- | ---: | ---: | ---: |
-| Pruebas ejecutadas | Conteo | 157 | `N/D` | `N/D` |
-| Pruebas aprobadas | Porcentaje | 100 % (157/157) | `N/D` | `N/D` |
-| Cobertura backend | Sentencias y ramas | 96,9 % · 89,2 % | `N/D` | `N/D` |
+| Pruebas ejecutadas | Conteo | 243 (CI del PR #6, job `integration-coverage`) | `N/D` | `N/D` |
+| Pruebas aprobadas | Porcentaje | 100 % (243/243) | `N/D` | `N/D` |
+| Cobertura backend | Sentencias y ramas | 97,8 % · `N/D` (PR #6); línea base PR #1: 96,9 % · 89,2 % | `N/D` | `N/D` |
 | Cobertura web | Sentencias y ramas | `N/D` | `N/D` | `N/D` |
 | Defectos escapados | Conteo posterior a aceptación | `N/D` | `N/D` | `N/D` |
 | Vulnerabilidades bloqueantes | Conteo | 0 en la ejecución registrada | `N/D` | `N/D` |

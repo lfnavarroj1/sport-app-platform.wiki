@@ -107,6 +107,8 @@ sequenceDiagram
     end
 ```
 
+> **Nota — significado de ACK:** `ACK` (*Acknowledgement*) es la confirmación que el consumidor envía a Pub/Sub para indicar que el mensaje fue procesado correctamente. Afiliación debe enviarlo únicamente después del `COMMIT` de su transacción: el `COMMIT` confirma el cambio en PostgreSQL y el `ACK` confirma el procesamiento ante la mensajería. Si no se envía dentro del plazo, Pub/Sub puede entregar nuevamente el evento; por eso el consumidor debe ser idempotente y una reentrega de `usuario.registrado.v1` no puede crear otra suscripción `FREE`.
+
 El registro del deportista garantiza la asignación automática del plan gratuito, pero la coordinación entre dominios es eventual. Mientras afiliación termina el procesamiento, web y móvil muestran `PROVISIONING` y no conceden capacidades antes de tiempo.
 
 ## Habilitación de funciones por plan

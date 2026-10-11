@@ -16,7 +16,7 @@
 | Hito asociado | Versión `v0.1.0` en preparación |
 | Objetivo semanal | Configurar la línea base DevOps, organizar el backlog e iniciar HU001 y HU003 |
 | Repositorio integrador | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
-| Tablero | [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
+| Tablero | [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
 
 ## 2. Resumen de la rúbrica
 
@@ -58,8 +58,8 @@ Evidencia principal:
 | HU del Sprint 1 | 10 | [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint) |
 | PHU comprometidos actuales | 27 | [Métricas y gráficos](04-metricas-y-graficos#sprint-burndown-chart) |
 | HU en curso | 2: HU001 y HU003 | [Avance de historias](03-avance-historias-y-mvp#corte-operativo-del-11-de-octubre-de-2026) |
-| HU aceptadas | 0 | Project 4 y revisión del sprint |
-| Responsable de las HU | Luis Felipe Navarro Julio (`lfnavarroj1`) en las 40 HU | [Project 4](https://github.com/users/lfnavarroj1/projects/4) |
+| HU aceptadas | 0 | SportApp Platform y revisión del sprint |
+| Responsable de las HU | Luis Felipe Navarro Julio (`lfnavarroj1`) en las 40 HU | [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
 
 Backlog vigente del Sprint 1:
 
@@ -84,6 +84,7 @@ Backlog vigente del Sprint 1:
 | Backend | [#1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) | HU001: registro de usuario | CI aprobada e integrado en `develop` |
 | Backend | [#2](https://github.com/lfnavarroj1/sport-app-backend/pull/2) | CORS para BFF web | CI aprobada e integrado en `develop` |
 | Backend | [#3](https://github.com/lfnavarroj1/sport-app-backend/pull/3) | HU003: sesión y renovación en backend/BFF | CI aprobada e integrado en `develop` |
+| Backend | [#6](https://github.com/lfnavarroj1/sport-app-backend/pull/6) | HU003: refresh token web en cookie `HttpOnly` (`bff-web` 0.4.0) | CI aprobada e integrado en `develop` |
 | Plataforma | [#41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) | Terraform local y GCP | Fusionado el 10 de octubre |
 
 Los PR demuestran integración técnica, pero no convierten por sí solos una HU en aceptada. Los commits, la ejecución CI y la evidencia funcional deben conservar trazabilidad con su HU padre.
@@ -120,8 +121,8 @@ Evidencia: [Integración continua y releases](06-6-integracion-continua-y-releas
 
 | Evidencia | Resultado |
 | --- | --- |
-| Última ejecución CI backend | [PR #3, ejecución 38100735420](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38100735420) |
-| Pruebas aprobadas | 235 de 235 en `integration-coverage` |
+| Última ejecución CI backend | [PR #6, ejecución 38156748958](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38156748958) |
+| Pruebas aprobadas | 243 de 243 en `integration-coverage` |
 | Cobertura de sentencias | 97,8 % |
 | Umbral de cobertura | 80 % |
 | Vulnerabilidades bloqueantes | 0 en la ejecución registrada |
@@ -174,7 +175,7 @@ HU001 y HU003 tienen avance técnico, pero sus diez puntos de valor permanecen p
 
 ## 5. Tablero del proyecto — 15 puntos
 
-El seguimiento operativo se realiza en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4).
+El seguimiento operativo se realiza en [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4).
 
 | Evidencia del tablero | Estado |
 | --- | --- |
@@ -200,7 +201,7 @@ Campos mínimos que debe mostrar la grabación del tablero: `HU`, título, respo
 
 ### Guion mínimo del video
 
-1. Mostrar el Project 4 y filtrar el Sprint 1.
+1. Mostrar SportApp Platform y filtrar el Sprint 1.
 2. Evidenciar responsable, PHU, valor y estado de HU001 y HU003.
 3. Abrir los PR #1, #2 y #3 del backend y el PR #41 de plataforma.
 4. Mostrar una ejecución CI y sus resultados de pruebas, cobertura y seguridad.

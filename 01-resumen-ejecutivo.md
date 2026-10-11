@@ -23,7 +23,7 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
 | Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
 | Tablero | 40 HU asignadas a Luis Felipe Navarro Julio y 100 puntos de valor; 2 PR incorporados como evidencia | 2 HU en curso, 38 en backlog y ninguna aceptada |
-| Backend | Andamiaje, HU001 backend/BFF web, CORS para el cliente web y HU003 backend/BFF web y móvil integrados en `develop` (PR #1, #2 y #3, 2026-10-11, con CI en verde). `bff-web` 0.4.0 (refresh token en cookie `HttpOnly`) verificado localmente en rama sin commit | Sin desplegar; producción de la cookie bloqueada hasta que web y BFF compartan sitio |
+| Backend | Andamiaje, HU001 backend/BFF web, CORS para el cliente web y HU003 backend/BFF web y móvil integrados en `develop` (PR #1, #2 y #3, 2026-10-11, con CI en verde). `bff-web` 0.4.0 (refresh token en cookie `HttpOnly`) integrado por el PR #6 | Sin desplegar; producción de la cookie bloqueada hasta que web y BFF compartan sitio |
 | Frontend web | HU001 integrada y autenticación HU003 verificada localmente con `/inicio` provisional | Navegación por actor de ADR-025, refresh integrado, E2E final y aceptación pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
 | Calidad backend | 235 pruebas en el job `integration-coverage` y 97,8 % de sentencias | Evidencia de CI del PR #3 (2026-10-11); la línea base del PR #1 fue 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas |

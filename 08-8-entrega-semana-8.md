@@ -20,7 +20,7 @@ Pendiente de diligenciamiento durante la semana.
 
 | Elemento | Resultado | Evidencia |
 | --- | --- | --- |
-| Alcance total evaluado | `N/D` | [GitHub Project 4](https://github.com/users/lfnavarroj1/projects/4) |
+| Alcance total evaluado | `N/D` | [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
 | HU aceptadas acumuladas | `N/D` | Pull requests y criterios de aceptación |
 | HU pendientes o diferidas | `N/D` | GitHub Project |
 

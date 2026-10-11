@@ -32,7 +32,7 @@ SportApp es desarrollado individualmente por Luis Felipe Navarro Julio. Docentes
 | Control | Valor |
 | --- | --- |
 | Backlog consolidado | 40 HU, 100 PHU |
-| Valor de negocio | 100 puntos distribuidos y sincronizados con el Project 4 |
+| Valor de negocio | 100 puntos distribuidos y sincronizados con SportApp Platform |
 | Cronograma vigente | S1: 05–18 oct.; S2: 19 oct.–1 nov.; S3: 2–22 nov.; evaluación: 23–29 nov. de 2026 |
 | Planeación vigente | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU sin asignar |
 | Responsable | 40 de 40 HU asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |

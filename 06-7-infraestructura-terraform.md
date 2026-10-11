@@ -37,6 +37,8 @@ flowchart TB
     P --> R
 ```
 
+> **Nota — significado de checksum:** un checksum es una huella digital calculada sobre el contenido de un artefacto, normalmente con SHA-256. Permite comprobar que el archivo, paquete o imagen recibido es exactamente el que fue validado y que no fue alterado. La versión proporciona un nombre legible —por ejemplo, `v1.2.0`—, mientras que el checksum identifica su contenido exacto. En imágenes OCI se usa el digest `@sha256:...`; en Terraform, `.terraform.lock.hcl` conserva hashes para verificar los proveedores descargados. La plataforma registra versiones, digests o checksums compatibles para reproducir la misma release.
+
 ## Estructura implementada
 
 ```text
@@ -127,11 +129,12 @@ El backend GCS se crea primero mediante un bootstrap controlado. Terraform crea 
 
 ```mermaid
 flowchart LR
-    OFF[Sin ambiente] -->|env start| ON[Ambiente disponible]
-    ON -->|env suspend| PAUSE[Menos cómputo<br/>costos residuales]
-    PAUSE -->|env start| ON
-    ON -->|destroy plan y aprobación| OFF
+    OFF[Sin ambiente local] -->|terraform apply| ON[Desarrollo en Docker Desktop]
+    ON -->|terraform apply con tag nuevo| ON
+    ON -->|terraform destroy| OFF
 ```
+
+Producción se apaga manualmente con Terraform, siempre con plan revisado: **suspender** (`suspended = true`: Cloud SQL detenido, Cloud Run y nodos GKE en 0; quedan costos como la tarifa del clúster) o **destruir** con confirmación explícita del ID del proyecto (casi sin costo; se pierden datos e imágenes). Procedimiento: [guía de preparación, sección 9](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md#9-apagar-y-volver-a-encender).
 
 | Modo | Alcance | Advertencia |
 | --- | --- | --- |

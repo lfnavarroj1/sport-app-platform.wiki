@@ -98,6 +98,6 @@ flowchart LR
     TF --> PROD
 ```
 
-Terraform está aprobado y centralizado en `sport-app-platform`; continúan pendientes su implementación, WIF, reglas de red, HA de Cloud SQL, backups, RPO/RTO, SLO y evidencia de despliegue remoto. Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
+Terraform está implementado en `sport-app-platform`: el ambiente de desarrollo local se aplicó y verificó, y la raíz de producción (red privada, GKE regional, Cloud SQL HA con PITR, Pub/Sub, WIF e identidades por carga) está validada, pero no aplicada. Continúan pendientes la aplicación en GCP, la capa de borde, RPO/RTO, SLO y la evidencia de despliegue remoto. Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)

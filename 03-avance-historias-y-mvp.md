@@ -12,7 +12,7 @@
 | Gestión de terceros | 1 | 3 | Sin HU aceptadas registradas |
 | **Total** | **40** | **100** | **Ninguna HU tiene todavía evidencia vertical aceptada** |
 
-El detalle operativo se administra en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
+El detalle operativo se administra en el proyecto [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
 
 ## Corte operativo del 11 de octubre de 2026
 
@@ -38,9 +38,9 @@ pie showData
 
 El 50 % de HU001 y HU003 describe flujo técnico según el estado `En curso`; no equivale a historias parcialmente aceptadas. HU003 fue adelantada al Sprint 1 por su carácter habilitador. Por eso velocidad, throughput y valor entregado continúan en cero.
 
-**Actualización al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 está sincronizada en el Project 4 como `In Progress`/`En curso`, 50 %. ADR-025 añadió inicios y menús por actor; siguen pendientes la migración web desde `/inicio`, el cliente móvil, los E2E y la aceptación. Ninguna de las dos HU suma velocidad ni valor hasta su cierre completo.
+**Actualización al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 está sincronizada en SportApp Platform como `In Progress`/`En curso`, 50 %. ADR-025 añadió inicios y menús por actor; siguen pendientes la migración web desde `/inicio`, el cliente móvil, los E2E y la aceptación. Ninguna de las dos HU suma velocidad ni valor hasta su cierre completo.
 
-Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
+Las 40 HU se crearon como issues nuevos y se incorporaron a SportApp Platform. La asignación HU–Sprint vigente al corte está en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint): 33 HU están comprometidas y 7 siguen sin asignar. Los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
 ## Distribución del esfuerzo por dominio
 
@@ -75,7 +75,7 @@ El registro Angular y su recorrido integrado de cuenta están verificados, pero 
 flowchart LR
     W[Cliente Angular]
     M[Cliente Android\nNo iniciado]
-    BW[BFF web 0.4.0\nRefresh en cookie HttpOnly\nVerificado localmente]
+    BW[BFF web 0.4.0\nRefresh en cookie HttpOnly\nIntegrado en develop]
     BM[BFF móvil\nIntegrado en develop]
     U[Usuarios\nJWT EdDSA y refresh rotativo\nIntegrado en develop]
     P[(PostgreSQL\nrefresh_token y\nlogin_failure_window)]
