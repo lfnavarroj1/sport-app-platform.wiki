@@ -51,6 +51,46 @@ Referencias complementarias:
 
 **Brecha declarada:** frontend web y móvil aún no tienen evidencia CI equivalente; la release coordinada y el despliegue de producción siguen pendientes.
 
+#### Evidencias gráficas de integración y despliegue
+
+Las capturas siguientes presentan el estado observado de los workflows durante la semana 1. La presencia histórica de `deliver-development.yml` no autoriza un despliegue a GCP: la política vigente exige desarrollo local, publicación solo durante una release y promoción de producción con aprobación.
+
+![Workflows CI y deliver-development presentes en el backend](assets/entregas/semana-01/figura_1_flujos_trabajo_github_ci_deliber_development.png)
+
+*Figura S1-01. Workflows `ci.yml` y `deliver-development.yml` presentes en la rama `develop` del backend. El segundo se conserva aquí como evidencia histórica del corte y debe retirarse o transformarse para no desplegar desarrollo en GCP.*
+
+![Configuración inicial del workflow CI del backend](assets/entregas/semana-01/figura_2_ci.png)
+
+*Figura S1-02. Configuración de `ci.yml`: ejecución ante pushes de ramas de trabajo y pull requests hacia `develop` o `main`, permisos de solo lectura y control de concurrencia.*
+
+![Vista complementaria de la configuración CI del backend](assets/entregas/semana-01/figura_3_deliver.png)
+
+*Figura S1-03. Captura almacenada como `figura_3_deliver.png`; su contenido muestra nuevamente el encabezado de `ci.yml` y sus disparadores, no la definición de un despliegue.*
+
+![Ejecuciones de GitHub Actions del backend](assets/entregas/semana-01/figura_4_actions_corriendo.png)
+
+*Figura S1-04. Historial de ejecuciones del backend con resultados satisfactorios sobre ramas `feature/*` y sobre `develop` después de fusionar pull requests.*
+
+![Ejecución bloqueada de deliver-development](assets/entregas/semana-01/figura_5_deliver.png)
+
+*Figura S1-05. Ejecución de `deliver-development`: el control `gate` finaliza correctamente, mientras los jobs de publicación y despliegue permanecen omitidos. La evidencia confirma que el merge no produjo un despliegue a GCP.*
+
+![Pipeline CI exitoso del backend](assets/entregas/semana-01/figura_6_ci.png)
+
+*Figura S1-06. Pipeline de CI del pull request backend con calidad, pruebas unitarias, secretos, integración y cobertura, seguridad y construcción de imágenes en estado satisfactorio.*
+
+![Resultado de pruebas unitarias del backend](assets/entregas/semana-01/figura_7_Pruebas%20unitarias.png)
+
+*Figura S1-07. Registro del job de pruebas unitarias del backend ejecutado con `uv run python scripts/task.py test unit`, con los casos mostrados en estado correcto.*
+
+![Historial de pipelines del frontend](assets/entregas/semana-01/figura_9_ci_frontend.png)
+
+*Figura S1-09. Historial de GitHub Actions del frontend con ejecuciones satisfactorias de `ci-web` para cambios y pull requests de HU001, HU003 y estilo visual.*
+
+![Workflows CI y release del frontend](assets/entregas/semana-01/figura_10_pipelines_frontend.png)
+
+*Figura S1-10. Workflows `ci-web.yml` y `release-web.yml` versionados en la rama `develop` del frontend.*
+
 ### 3.2 Sprint Backlog y asignación por integrante — 10 puntos
 
 | Elemento | Resultado al corte | Evidencia |
