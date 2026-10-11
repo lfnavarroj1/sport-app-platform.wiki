@@ -116,7 +116,9 @@ Las flechas punteadas son **referencias o contratos entre dominios**, no claves 
 | Inbox/outbox | evento, correlación, procesamiento o publicación | Deduplica el alta gratuita y publica cambios confiablemente. |
 | Estado de cuenta | estado aprobado para la experiencia | Pago y conciliación no se asumen como propiedad. |
 
-La migración inicial precarga `FREE`, `INTERMEDIATE` y `PREMIUM` y sus capacidades. `FREE` tiene precio cero y queda seleccionable; los planes pagos conservan precio y publicación comercial pendientes. Los códigos y versiones se actualizan por migración idempotente, no desde condicionales de interfaz.
+El despliegue ejecuta una migración idempotente que precarga `FREE`, `INTERMEDIATE` y `PREMIUM` con código, nombre, descripción, nivel, orden, estado, indicador predeterminado, indicador seleccionable, versión, vigencia, precio, moneda, ciclo de cobro, textos, capacidades y límites. `FREE` tiene precio cero y ciclo `NONE`; los planes pagos solo se publican como seleccionables cuando sus valores comerciales hayan sido aprobados e incluidos en esa misma migración. Las réplicas no reescriben estos datos al arrancar: verifican la versión esperada y su `readiness` falla si el catálogo está ausente o incompleto.
+
+No existe una HU, pantalla ni API CRUD para administrar planes. Los clientes solo consultan el catálogo y las capacidades, y HU016 cambia la suscripción. Cualquier modificación futura se realiza mediante una migración revisada en código y, cuando altera condiciones aceptadas, crea una nueva versión del plan para conservar la trazabilidad de las suscripciones existentes.
 
 ### Servicios complementarios
 

@@ -89,7 +89,7 @@ El backend cubre los criterios 1 a 5 y la parte de servidor del 6. Faltan los cl
 
 | Grupo de alcance | Situación | Próxima evidencia |
 | --- | --- | --- |
-| Registro y afiliación inicial | HU001 técnica avanzada; ADR-024 aceptado; consumidor de afiliación pendiente | Registro `athlete` E2E con plan `FREE` y capacidades observables |
+| Registro y afiliación inicial | HU001 técnica avanzada; ADR-024 aceptado; consumidor y precarga completa de afiliación pendientes | Migración idempotente del catálogo, `readiness` verificada y registro `athlete` E2E con plan `FREE` y capacidades observables |
 | Servicios de terceros | Diseñado | Dos servicios creados, publicados y consultables |
 | Plan y calendario | Diseñado | Plan creado y visible en web y móvil |
 | Sesión deportiva móvil | Diseñado | Inicio/fin idempotente desde móvil |

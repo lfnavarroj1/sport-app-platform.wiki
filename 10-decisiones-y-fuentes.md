@@ -51,6 +51,7 @@ El MVP debe demostrar, como mínimo:
 
 - registro y gestión básica de usuarios;
 - plan gratuito automático para nuevos deportistas y cambio explícito de plan;
+- catálogo completo de planes y capacidades precargado por migraciones versionadas, sin CRUD administrativo;
 - habilitación coherente de capacidades por plan en web, móvil y backend;
 - creación, publicación y consulta de servicios;
 - plan de entrenamiento y calendario;

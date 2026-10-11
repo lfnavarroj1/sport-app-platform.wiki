@@ -65,7 +65,7 @@ flowchart TB
 | Dominio | Responsabilidad | HU principales | Persistencia |
 | --- | --- | --- | --- |
 | Usuarios | Identidad, autenticación, perfiles y hábitos. | HU001–HU006, HU008–HU009 | Escritura y lectura separadas. |
-| Afiliación | Planes versionados, capacidades, alta `FREE`, cambios de suscripción y estado de cuenta. | HU001, HU007, HU016 | Base única. |
+| Afiliación | Catálogo maestro precargado, capacidades, alta `FREE`, cambios de suscripción y estado de cuenta. | HU001, HU007, HU016 | Base única; sin CRUD administrativo de planes. |
 | Servicios | Catálogo, proveedores, disponibilidad y contratación. | HU015, HU017, HU019, HU020, HU029, HU040 | Base única. |
 | Entrenamientos | Planes, alimentación, sesiones, sensores, indicadores e historial. | HU010–HU014, HU026, HU028, HU030, HU032–HU034, HU036–HU038 | Escritura y lectura separadas. |
 | Eventos | Creación, publicación, tarifas, inscritos, calendario y alertas. | HU018, HU021–HU025, HU027, HU035, HU039 | Escritura y lectura separadas. |
@@ -124,6 +124,8 @@ flowchart LR
 ```
 
 Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan nombres de plan. Ocultar o deshabilitar mejora la experiencia, pero la autorización efectiva siempre se repite en backend.
+
+La aplicación no administra la definición de los planes. El despliegue carga `FREE`, `INTERMEDIATE` y `PREMIUM`, sus versiones, textos, precios aprobados, capacidades y límites mediante una migración idempotente antes de habilitar Afiliación. Si el catálogo está incompleto o no corresponde a la versión esperada, el servicio no se declara listo. HU016 consume este catálogo para comparar o cambiar una suscripción; no crea, edita ni elimina planes.
 
 ## Límites obligatorios
 
