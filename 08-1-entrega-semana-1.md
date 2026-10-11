@@ -36,7 +36,7 @@ Esta página organiza la evidencia en el mismo orden de los criterios de revisi�
 
 | Evidencia esperada | Resultado verificable | Estado | Referencias documentales y técnicas |
 | --- | --- | --- | --- |
-| CI activada por `push` y `pull_request` | El backend ejecuta calidad, pruebas, cobertura, seguridad y construcción de imágenes en GitHub Actions | Demostrado en backend | [Qué ocurre con un push](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [PR backend #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) |
+| CI activada por `push` y `pull_request` | Backend y frontend ejecutan calidad, pruebas, cobertura, seguridad y construcción de artefactos/imágenes en GitHub Actions | Demostrado en ambos repositorios | [Qué ocurre con un push](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [PR backend #8](https://github.com/lfnavarroj1/sport-app-backend/pull/8) · [PR frontend #7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7) |
 | Política de despliegue | Un push o merge a `develop` no despliega GCP; desarrollo se ejecuta localmente | Documentada | [Eventos de integración y despliegue](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [Vista de despliegue](06-3-vista-de-despliegue#flujo-de-entrega-previsto) · [Arquitectura local](06-7-infraestructura-terraform#arquitectura-local) |
 | Release por componente | Backend, frontend y móvil conservan versiones independientes | Documentada; automatización pendiente | [Flujo Git por repositorio](06-6-integracion-continua-y-releases#flujo-git-por-repositorio) · [Desde dónde se libera](06-6-integracion-continua-y-releases#desde-dónde-se-libera) · [Repositorios y versiones](06-arquitectura-de-la-solucion#repositorios-y-versiones) |
 | Release integrada | `sport-app-platform` debe seleccionar tags, commits y digests compatibles | Diseño terminado; workflow pendiente | [Release completa](06-6-integracion-continua-y-releases#release-completa) · [Versiones visibles y verificables](06-6-integracion-continua-y-releases#versiones-visibles-y-verificables) · [Infraestructura Terraform: ubicación y alcance](06-7-infraestructura-terraform#ubicación-y-alcance) |
@@ -49,7 +49,7 @@ Referencias complementarias:
 - [PR plataforma #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41), Terraform fusionado el 10 de octubre.
 - [Vista de infraestructura Terraform](06-7-infraestructura-terraform).
 
-**Brecha declarada:** frontend web y móvil aún no tienen evidencia CI equivalente; la release coordinada y el despliegue de producción siguen pendientes.
+**Brecha declarada:** backend y frontend web ya tienen evidencia CI; móvil aún no. La release coordinada y el despliegue de producción siguen pendientes.
 
 #### Evidencias gráficas de integración y despliegue
 
@@ -97,7 +97,7 @@ Las capturas siguientes presentan el estado observado de los workflows durante l
 | --- | ---: | --- |
 | HU del Sprint 1 | 10 | [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint) |
 | PHU comprometidos actuales | 27 | [Métricas y gráficos](04-metricas-y-graficos#sprint-burndown-chart) |
-| HU en curso | 2: HU001 y HU003 | [Avance de historias](03-avance-historias-y-mvp#corte-operativo-del-11-de-octubre-de-2026) |
+| HU activas | 2: HU001 en revisión y HU003 en curso | [Avance de historias](03-avance-historias-y-mvp#corte-operativo-del-11-de-octubre-de-2026) |
 | HU aceptadas | 0 | SportApp Platform y revisión del sprint |
 | Responsable de las HU | Luis Felipe Navarro Julio (`lfnavarroj1`) en las 40 HU | [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
 
@@ -105,7 +105,7 @@ Backlog vigente del Sprint 1:
 
 | HU | Descripción resumida | PHU | Valor | Estado |
 | --- | --- | ---: | ---: | --- |
-| HU001 | Registrar usuario | 5 | 5 | En curso, 50 % verificable |
+| HU001 | Registrar usuario | 5 | 5 | En revisión, 80 % verificable |
 | HU003 | Iniciar sesión web y móvil | 2 | 5 | En curso, 50 % verificable |
 | HU010 | Crear plan de entrenamiento | 5 | 5 | Backlog |
 | HU011 | Ver historial de entrenamiento | 2 | 2 | Backlog |
@@ -125,6 +125,10 @@ Backlog vigente del Sprint 1:
 | Backend | [#2](https://github.com/lfnavarroj1/sport-app-backend/pull/2) | CORS para BFF web | CI aprobada e integrado en `develop` |
 | Backend | [#3](https://github.com/lfnavarroj1/sport-app-backend/pull/3) | HU003: sesión y renovación en backend/BFF | CI aprobada e integrado en `develop` |
 | Backend | [#6](https://github.com/lfnavarroj1/sport-app-backend/pull/6) | HU003: refresh token web en cookie `HttpOnly` (`bff-web` 0.4.0) | CI aprobada e integrado en `develop` |
+| Backend | [#7](https://github.com/lfnavarroj1/sport-app-backend/pull/7) | HU001: catálogo, afiliación automática `FREE` y evento | CI aprobada e integrado en `develop` |
+| Backend | [#8](https://github.com/lfnavarroj1/sport-app-backend/pull/8) | HU003: capacidades por actor y plan en ambos BFF | CI aprobada e integrado en `develop` |
+| Frontend | [#3](https://github.com/lfnavarroj1/sport-app-frontend/pull/3) | HU001: registro integrado con BFF web | CI aprobada e integrado en `develop` |
+| Frontend | [#7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7) | HU003: inicio y menú lateral por actor | CI aprobada e integrado en `develop` |
 | Plataforma | [#41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) | Terraform local y GCP | Fusionado el 10 de octubre |
 
 Los PR demuestran integración técnica, pero no convierten por sí solos una HU en aceptada. Los commits, la ejecución CI y la evidencia funcional deben conservar trazabilidad con su HU padre.
@@ -161,13 +165,16 @@ Evidencia: [Integración continua y releases](06-6-integracion-continua-y-releas
 
 | Evidencia | Resultado |
 | --- | --- |
-| Última ejecución CI backend | [PR #6, ejecución 38156748958](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38156748958) |
-| Pruebas aprobadas | 243 de 243 en `integration-coverage` |
-| Cobertura de sentencias | 97,8 % |
+| Última ejecución CI backend | [PR #8, ejecución 38177070246](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38177070246) |
+| Pruebas backend aprobadas | 328 de 328 en `integration-coverage` |
+| Cobertura backend | 96 % combinado |
+| Última ejecución CI frontend | [PR #7, ejecución 38175510224](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/38175510224) |
+| Pruebas frontend aprobadas | 167 de 167 |
+| Cobertura frontend | 98,07 % sentencias; 92,67 % ramas |
 | Umbral de cobertura | 80 % |
 | Vulnerabilidades bloqueantes | 0 en la ejecución registrada |
 | E2E vertical de HU001 | Pendiente; 0 de 1 recorrido crítico aceptado |
-| Evidencia web y móvil | Pendiente |
+| Evidencia web y móvil | Web verificada en CI; móvil pendiente |
 
 La evidencia ampliada y el gráfico de cobertura están en [Calidad, pruebas y cobertura](05-calidad-pruebas-y-cobertura).
 
@@ -177,7 +184,7 @@ El Grupo 17 tiene un solo integrante, Luis Felipe Navarro Julio; por ello no exi
 
 ### 3.7 Revisión automática de código — opcional
 
-El backend ejecuta automáticamente Ruff, mypy estricto, Bandit, `pip-audit`, Gitleaks, pruebas y cobertura. La ejecución del [PR #3](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38100735420) terminó sin hallazgos bloqueantes. Esta evidencia complementa, pero no reemplaza, la revisión humana.
+El backend ejecuta automáticamente Ruff, mypy estricto, Bandit, `pip-audit`, Gitleaks, pruebas y cobertura. La ejecución del [PR #8](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38177070246) terminó sin hallazgos bloqueantes. El frontend ejecuta formato, lint, tipos, auditoría, pruebas, E2E y contenedor en el [PR #7](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/38175510224). Esta evidencia complementa, pero no reemplaza, la revisión humana.
 
 > **Nota — controles citados:** **Gitleaks** busca secretos y credenciales expuestos en archivos e historial Git; **Bandit** busca patrones de código Python potencialmente inseguros mediante análisis estático; **pip-audit** identifica dependencias Python con vulnerabilidades conocidas. Un resultado limpio solo confirma que esas herramientas no encontraron hallazgos bajo sus reglas y fuentes disponibles.
 
@@ -226,7 +233,7 @@ El seguimiento operativo se realiza en [SportApp Platform](https://github.com/us
 | Sprint | 33 HU asignadas; 7 pendientes de planeación |
 | PHU | 100 puntos distribuidos |
 | Valor de negocio | 100 puntos distribuidos |
-| Estado y avance verificable | HU001 y HU003 en curso al 50 %; las demás en backlog |
+| Estado y avance verificable | HU001 en revisión al 80 %; HU003 en curso al 50 %; las demás en backlog |
 | Evidencia técnica | PR vinculados sin sumar PHU ni valor adicional |
 | Estado del Sprint 1 | `AT_RISK`: 27 PHU pendientes y ninguna HU aceptada |
 
@@ -245,7 +252,7 @@ Campos mínimos que debe mostrar la grabación del tablero: `HU`, título, respo
 
 1. Mostrar SportApp Platform y filtrar el Sprint 1.
 2. Evidenciar responsable, PHU, valor y estado de HU001 y HU003.
-3. Abrir los PR #1, #2 y #3 del backend y el PR #41 de plataforma.
+3. Abrir los PR backend #7 y #8, frontend #3 y #7, y el PR #41 de plataforma.
 4. Mostrar una ejecución CI y sus resultados de pruebas, cobertura y seguridad.
 5. Explicar el flujo de ramas y la estrategia de versionamiento independiente.
 6. Presentar burndown, velocity chart y value chart.
@@ -259,21 +266,23 @@ No debe marcarse este criterio como entregado hasta comprobar que el enlace func
 | Métrica | Resultado |
 | --- | ---: |
 | HU comprometidas en Sprint 1 | 10 |
-| HU en curso | 2: HU001 y HU003 |
+| HU activas | 2: HU001 en revisión y HU003 en curso |
 | HU aceptadas | 0 |
 | PHU comprometidos vigentes | 27 |
 | PHU aceptados | 0 |
 | Valor aceptado | 0 de 100 |
-| Pruebas backend de la última CI | 235 aprobadas |
-| Cobertura backend | 97,8 % de sentencias |
+| Pruebas backend de la última CI | 328 aprobadas |
+| Cobertura backend | 96 % combinado |
+| Pruebas frontend de la última CI | 167 aprobadas |
+| Cobertura frontend | 98,07 % sentencias; 92,67 % ramas |
 | Versión objetivo | `v0.1.0`, todavía sin tag |
 
 ## 8. Riesgos, decisiones y pendientes de cierre
 
-- HU001 aún no entrega valor aceptado: falta completar afiliación gratuita, E2E y aceptación.
-- HU003 tiene backend y BFF integrados, pero faltan navegación web final, cliente móvil, E2E y aceptación.
+- HU001 tiene el backend de afiliación gratuita integrado; faltan plataforma, estado web `PROVISIONING`/`FREE`, E2E y aceptación.
+- HU003 tiene backend y navegación web integrados; faltan adoptar `bff-web` 0.5.0 en Angular, cliente móvil, E2E y aceptación.
 - La cookie web de producción requiere que web y BFF compartan sitio.
-- Frontend y móvil todavía no presentan evidencia CI equivalente al backend.
+- Frontend ya presenta evidencia CI; móvil todavía no.
 - El workflow de release integrada de plataforma sigue pendiente.
 - El video debe grabarse, publicarse y verificarse antes de cerrar la entrega.
 

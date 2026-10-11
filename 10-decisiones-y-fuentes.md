@@ -39,8 +39,8 @@ Los documentos académicos de entrada y la arquitectura detallada conservan la h
 | ADR-021 | Terraform centralizado en sport-app-platform | Aceptada; modificada por ADR-022 |
 | ADR-022 | Desarrollo local en Kubernetes kubeadm de Docker Desktop y producción en GCP | Aceptada; ambiente local verificado |
 | ADR-023 | Una instancia PostgreSQL con bases y usuarios por dominio | Aceptada |
-| ADR-024 | Plan gratuito automático para deportistas y autorización por capacidades | Aceptada; implementación pendiente |
-| ADR-025 | Inicio y navegación diferenciados por tipo de usuario | Aceptada; implementación pendiente |
+| ADR-024 | Plan gratuito automático para deportistas y autorización por capacidades | Aceptada; backend integrado por PR #7 y #8; adopción web/plataforma pendiente |
+| ADR-025 | Inicio y navegación diferenciados por tipo de usuario | Aceptada; backend y navegación web integrados; capacidades web y móvil pendientes |
 
 ## Flujo Git acordado
 

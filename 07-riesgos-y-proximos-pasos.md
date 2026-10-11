@@ -5,8 +5,8 @@
 | Riesgo | Impacto en la presentación | Respuesta inmediata |
 | --- | --- | --- |
 | Burndown con mediciones discontinuas | La línea real solo tiene puntos verificables del 05, 09 y 10 de octubre | Registrar diariamente el saldo desde el siguiente día hábil sin inventar datos pasados |
-| Andamiajes web y móvil sin commit ni PR | No existe evidencia reproducible de integración de los clientes | Crear ramas, PR y ejecutar checks remotos; el backend ya lo hizo (PR #1) |
-| HU001 sin cliente Angular | No existe un incremento vertical aceptable | Implementar formulario, contrato y E2E |
+| Aplicación móvil sin commit ni CI | HU003 no puede cerrarse como historia multicanal | Consolidar el andamiaje, crear rama y ejecutar checks remotos |
+| HU001 sin estado web de afiliación | El registro existe, pero el usuario no observa `PROVISIONING` ni `FREE` | Adoptar capacidades del BFF, completar plataforma y ejecutar el E2E vertical |
 | Aplicación móvil sin andamiaje | Bloquea HU026–HU040 y varios requisitos MVP | Completar stack, comandos y CI móvil |
 | Alcance de release sin ratificar | El release burndown no tiene denominador estable | Seleccionar HU exactas del MVP |
 | Ponderación de valor sin ratificación formal | La distribución inicial puede cambiar durante la planeación | Ratificar los 100 puntos de valor y registrar cualquier cambio sin alterar el total |
@@ -20,8 +20,8 @@
 
 1. Formular el objetivo del Sprint 1 y ratificar sus ocho HU en GitHub Projects.
 2. Ratificar la ponderación de 100 puntos de valor y sincronizarla con SportApp Platform.
-3. Versionar e integrar el andamiaje backend y web mediante PR.
-4. Cerrar HU001 como incremento web vertical con E2E.
+3. Adoptar en Angular `bff-web` 0.5.0, la cookie `HttpOnly` y `GET /v1/me/capabilities`.
+4. Cerrar HU001 como incremento web vertical con plataforma, `PROVISIONING`/`FREE` y E2E.
 5. Iniciar el registro diario de burndown.
 6. Establecer el alcance exacto de la release académica.
 7. Completar el andamiaje móvil.

@@ -4,7 +4,7 @@
 
 | Dominio | HU | PHU | Avance verificable al corte |
 | --- | ---: | ---: | --- |
-| Gestión de usuarios | 8 | 20 | HU001 y HU003 parciales: backend y BFF integrados en `develop` del backend (PR #1, #2 y #3, 2026-10-11); clientes, E2E de HU003 y aceptación pendientes |
+| Gestión de usuarios | 8 | 20 | HU001 backend terminado; HU003 backend terminado y navegación web integrada. Persisten adopción web de capacidades/cookie, plataforma, móvil, E2E y aceptación |
 | Gestión de afiliación | 2 | 7 | Sin HU aceptadas registradas |
 | Servicios complementarios | 6 | 14 | Sin HU aceptadas registradas |
 | Gestión de entrenamientos | 14 | 36 | Sin HU aceptadas registradas |
@@ -19,26 +19,27 @@ El detalle operativo se administra en el proyecto [SportApp Platform](https://gi
 | Indicador | Resultado actual |
 | --- | ---: |
 | HU del backlog | 40 |
-| HU en curso | 2 — HU001 y HU003 |
+| HU activas | 2 — HU001 en revisión y HU003 en curso |
 | HU aceptadas | 0 |
 | PHU aceptados | 0 de 100 |
 | Valor aceptado | 0 de 100 |
-| Avance verificable de HU001 | 50 % |
+| Avance verificable de HU001 | 80 % |
 | Avance verificable de HU003 | 50 % |
-| PR técnicos en el tablero | 2 — uno en revisión y uno fusionado |
+| PR técnicos en el tablero | 7 — todos fusionados y asignados a `lfnavarroj1` |
 | HU con responsable | 40 de 40, asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
 | Estado del Sprint 1 | `AT_RISK` — 27 PHU pendientes al corte |
 
 ```mermaid
 pie showData
     title Estado actual de las historias
-    "En curso" : 2
+    "En revisión" : 1
+    "En curso" : 1
     "Backlog" : 38
 ```
 
-El 50 % de HU001 y HU003 describe flujo técnico según el estado `En curso`; no equivale a historias parcialmente aceptadas. HU003 fue adelantada al Sprint 1 por su carácter habilitador. Por eso velocidad, throughput y valor entregado continúan en cero.
+El 80 % de HU001 y el 50 % de HU003 describen flujo técnico; no equivalen a valor aceptado parcialmente. HU003 fue adelantada al Sprint 1 por su carácter habilitador. Como ninguna historia ha sido aceptada, velocidad, throughput y valor entregado continúan en cero.
 
-**Actualización al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 está sincronizada en SportApp Platform como `In Progress`/`En curso`, 50 %. ADR-025 añadió inicios y menús por actor; siguen pendientes la migración web desde `/inicio`, el cliente móvil, los E2E y la aceptación. Ninguna de las dos HU suma velocidad ni valor hasta su cierre completo.
+**Actualización al 11 de octubre:** el backend integró el alta `FREE` de HU001 por el [PR #7](https://github.com/lfnavarroj1/sport-app-backend/pull/7) y las capacidades de HU003 por el [PR #8](https://github.com/lfnavarroj1/sport-app-backend/pull/8), ambos con CI completa en verde. El frontend integró la navegación por actor por el [PR #7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7), con 167 pruebas y E2E simulado aprobados. HU001 pasa a `En revisión`/80 %; HU003 permanece `En curso`/50 % porque la web aún usa `bff-web` 0.3.0 y la tarea móvil continúa bloqueada. Ninguna suma velocidad ni valor hasta la aceptación completa.
 
 Las 40 HU se crearon como issues nuevos y se incorporaron a SportApp Platform. La asignación HU–Sprint vigente al corte está en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint): 33 HU están comprometidas y 7 siguen sin asignar. Los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
@@ -63,20 +64,23 @@ flowchart LR
     U[Usuarios\nIntegrado en develop]
     P[(PostgreSQL y outbox)\nIntegrado en develop]
     E[Pub/Sub emulado\nIntegrado en develop]
+    A[Afiliación: catálogo, consumidor\ny suscripción FREE\nIntegrado por PR #7]
+    O[suscripcion.activada.v1\nIntegrado en develop]
+    R[Web: PROVISIONING y FREE\nPendiente]
 
-    W --> B --> U --> P --> E
+    W --> B --> U --> P --> E --> A --> O --> R
 ```
 
-El registro Angular y su recorrido integrado de cuenta están verificados, pero HU001 no suma velocidad ni valor hasta completar el aprovisionamiento `FREE` de ADR-024, el E2E ampliado y la aceptación del sprint. El estado detallado lo registra `tareas-hu/HU001-registrar-usuario.md`.
+El registro Angular y el aprovisionamiento backend `FREE` de ADR-024 están integrados. El PR backend #7 incorporó el catálogo `plans-2026-10-11.v1`, consumidor idempotente, outbox, evento y contrato interno de capacidades. HU001 queda en revisión y no suma velocidad ni valor hasta completar `T-HU001-PLAT`, mostrar `PROVISIONING`/`FREE` en el cliente, ejecutar el E2E ampliado y obtener la aceptación del sprint. El estado detallado lo registra `tareas-hu/HU001-registrar-usuario.md`.
 
 ## Estado de HU003
 
 ```mermaid
 flowchart LR
-    W[Cliente Angular]
+    W[Cliente Angular\nLogin y navegación por actor integrados\nContrato 0.3.0]
     M[Cliente Android\nNo iniciado]
-    BW[BFF web 0.4.0\nRefresh en cookie HttpOnly\nIntegrado en develop]
-    BM[BFF móvil\nIntegrado en develop]
+    BW[BFF web 0.5.0\nCookie HttpOnly y capacidades\nIntegrado por PR #8]
+    BM[BFF móvil 0.3.0\nSesión y capacidades\nIntegrado por PR #8]
     U[Usuarios\nJWT EdDSA y refresh rotativo\nIntegrado en develop]
     P[(PostgreSQL\nrefresh_token y\nlogin_failure_window)]
 
@@ -84,17 +88,17 @@ flowchart LR
     M --> BM --> U
 ```
 
-El backend cubre los criterios 1 a 5 y la parte de servidor del 6. La web autentica, pero todavía usa `/inicio`; debe implementar los destinos de ADR-025 para deportista, organizador y profesional. Faltan además la integración final del refresh web, el cliente móvil, sus E2E, la aceptación y, para producción, que web y BFF compartan sitio (la cookie usa `SameSite=Strict`). Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
+El backend de HU003 está terminado: sesión, renovación y `GET /v1/me/capabilities` funcionan en ambos BFF. La web ya redirige y construye el menú por actor, pero todavía consume `bff-web` 0.3.0; debe adoptar 0.5.0, usar la cookie `HttpOnly`, recuperar la sesión y materializar las capacidades del deportista. Faltan además el cliente móvil, los E2E multicanal, la aceptación y, para producción, que web y BFF compartan sitio. Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
 
 ## Avance del MVP
 
 | Grupo de alcance | Situación | Próxima evidencia |
 | --- | --- | --- |
-| Registro y afiliación inicial | HU001 técnica avanzada; ADR-024 aceptado; consumidor y precarga completa de afiliación pendientes | Migración idempotente del catálogo, `readiness` verificada y registro `athlete` E2E con plan `FREE` y capacidades observables |
+| Registro y afiliación inicial | Backend integrado: catálogo, `readiness`, consumidor, suscripción `FREE` y capacidades | Plataforma local/GCP, estado web `PROVISIONING`/`FREE`, E2E vertical y aceptación |
 | Servicios de terceros | Diseñado | Dos servicios creados, publicados y consultables |
 | Plan y calendario | Diseñado | Plan creado y visible en web y móvil |
 | Sesión deportiva móvil | Diseñado | Inicio/fin idempotente desde móvil |
-| Plan gratuito, intermedio y premium | Matriz ratificada en ADR-024; implementación pendiente | Precarga versionada, autorización backend y estados de interfaz probados |
+| Plan gratuito, intermedio y premium | Precarga y autorización backend integradas; interfaz aún no consume capacidades | Estados de interfaz y E2E probados contra `GET /v1/me/capabilities` |
 | Backend y persistencia en nube | Arquitectura documentada | Inventario desplegado, migraciones y smoke |
 | Atributos de calidad | Evidencia histórica parcial | Cinco tácticas medidas en ambiente representativo |
 

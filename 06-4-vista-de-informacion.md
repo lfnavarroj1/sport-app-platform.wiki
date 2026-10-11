@@ -81,7 +81,7 @@ Las flechas punteadas son **referencias o contratos entre dominios**, no claves 
 | Dominio | Fuente de verdad | Lectura separada | Agregados o datos principales | Referencias externas | Estado |
 | --- | --- | --- | --- | --- | --- |
 | Usuarios | PostgreSQL de escritura | Sí | cuenta, credencial protegida, perfil, hábitos, versión y auditoría | catálogos geográficos | HU001 implementada localmente; resto conceptual |
-| Afiliación | PostgreSQL único | No | plan, versión, capacidades, suscripción, inbox/outbox y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | ADR-024 aceptado; migración e implementación pendientes |
+| Afiliación | PostgreSQL único | No | plan, versión, capacidades, suscripción, inbox/outbox y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | Migración, catálogo, alta `FREE`, inbox/outbox y consulta interna integrados en backend por PR #7; despliegue y aceptación pendientes |
 | Servicios complementarios | PostgreSQL único | No | servicio, disponibilidad, contratación y cita | `profesional_id`, `usuario_id`, plan/capacidad | Diseñado; implementación pendiente |
 | Entrenamientos y alimentación | PostgreSQL de escritura | Sí | planes, sesiones, registros, mediciones, alimentación, indicadores e historiales | deportista, profesional, servicio y actividad externa | Diseñado; contratos físicos pendientes |
 | Eventos | PostgreSQL de escritura | Sí | evento, capacidad, tarifa, inscripción, estado y solicitud de alerta | `organizador_id`, `usuario_id`, beneficio de plan | Diseñado; contratos físicos pendientes |

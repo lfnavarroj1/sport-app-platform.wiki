@@ -22,17 +22,17 @@ El alcance académico exige un prototipo demostrable, backend y persistencia en 
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
 | Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
-| Tablero | 40 HU asignadas a Luis Felipe Navarro Julio y 100 puntos de valor; 2 PR incorporados como evidencia | 2 HU en curso, 38 en backlog y ninguna aceptada |
-| Backend | Andamiaje, HU001 backend/BFF web, CORS para el cliente web y HU003 backend/BFF web y móvil integrados en `develop` (PR #1, #2 y #3, 2026-10-11, con CI en verde). `bff-web` 0.4.0 (refresh token en cookie `HttpOnly`) integrado por el PR #6 | Sin desplegar; producción de la cookie bloqueada hasta que web y BFF compartan sitio |
-| Frontend web | HU001 integrada y autenticación HU003 verificada localmente con `/inicio` provisional | Navegación por actor de ADR-025, refresh integrado, E2E final y aceptación pendientes |
+| Tablero | 40 HU asignadas a Luis Felipe Navarro Julio y 100 puntos de valor; tareas técnicas trazadas por repositorio | HU001 en revisión (80 %), HU003 en curso (50 %), 38 HU en backlog y ninguna aceptada |
+| Backend | HU001 completa en backend: registro y afiliación `FREE` integrados por los PR #1 y #7. HU003 completa en backend/BFF: sesión, cookie `HttpOnly` y capacidades por actor/plan integradas por los PR #3, #6 y #8 | PR #8: 328 pruebas, 96 % de cobertura consolidada y todos los checks en verde; sin despliegue productivo |
+| Frontend web | Registro HU001 integrado. Autenticación y navegación por actor de HU003 integradas por los PR #3 y #7; 167 pruebas, 98,07 % de sentencias y 92,67 % de ramas | Falta adoptar `bff-web` 0.5.0, renovación por cookie y capacidades; HU001 aún requiere `PROVISIONING`/`FREE` observable |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
-| Calidad backend | 235 pruebas en el job `integration-coverage` y 97,8 % de sentencias | Evidencia de CI del PR #3 (2026-10-11); la línea base del PR #1 fue 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas |
-| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por afiliación `FREE`; HU003 por navegación según actor, móvil y E2E multicanal |
+| Calidad automatizada | Backend: 328 pruebas y 96 % combinado; frontend: 167 pruebas, 98,07 % de sentencias y 92,67 % de ramas | Evidencia CI de los PR backend #8 y frontend #7 (2026-10-11) |
+| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por plataforma, estado web y E2E; HU003 por adopción web del contrato vigente, móvil y E2E multicanal |
 | Infraestructura | Terraform local y base de producción fusionados en el PR #41 | Producción GCP validada sin aplicar; despliegue y evidencia pendientes |
 
 ## Lectura del avance
 
-El proyecto ya redujo riesgo técnico en backend y autenticación web: fijó stack, estructura, contratos, comandos reproducibles, pruebas, imagen OCI y Kubernetes local. Los siguientes resultados que cambian el estado del producto son cerrar la afiliación `FREE` de HU001 y completar HU003 con navegación por actor, cliente móvil y E2E multicanal.
+El proyecto ya completó las responsabilidades backend de HU001 y HU003 y la navegación web por actor. Los siguientes resultados que cambian el estado del producto son hacer observable `PROVISIONING`/`FREE` en web y plataforma, adoptar `bff-web` 0.5.0 en Angular, implementar el cliente móvil y ejecutar los E2E de cierre.
 
 La presentación no debe confundir andamiaje con valor funcional. El andamiaje habilita el desarrollo; una HU aceptada demuestra valor entregado.
 

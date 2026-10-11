@@ -27,7 +27,8 @@ Una HU solo suma velocidad, throughput y valor cuando está **aceptada**. El ava
 | Sprint burndown | PHU pendientes dentro del sprint | Diario | 27 PHU pendientes |
 | Release burndown | PHU pendientes del alcance aprobado de la release | Cierre de cada sprint | `N/D`; alcance del MVP por ratificar |
 | Valor entregado | Valor de negocio de HU aceptadas | Cada corte | 0 de 100 puntos |
-| Cobertura backend | Sentencias y ramas ejecutadas por pruebas | Cada ejecución de CI | 97,8 % sentencias; ramas `N/D` en la ejecución más reciente |
+| Cobertura backend | Sentencias y ramas ejecutadas por pruebas | Cada ejecución de CI | 96 % combinado, incluidas ramas; PR #8, 328 pruebas |
+| Cobertura frontend | Sentencias y ramas ejecutadas por pruebas | Cada ejecución de CI | 98,07 % sentencias y 92,67 % ramas; PR #7, 167 pruebas |
 
 ## Velocity chart
 
@@ -186,17 +187,17 @@ No se asigna valor proporcional al trabajo parcial. HU003 reúne el inicio de se
 
 ## Code coverage chart
 
-La cobertura no mide velocidad ni valor, pero sí aporta evidencia de calidad técnica. La ejecución más reciente reporta 97,8 % de sentencias y el umbral mínimo vigente del backend es 80 %. Esa ejecución no publicó cobertura de ramas; por eso se conserva como `N/D` y no se completa con un dato histórico.
+La cobertura no mide velocidad ni valor, pero sí aporta evidencia de calidad técnica. La ejecución backend del PR #8 reporta 96 % combinado sobre 3.005 sentencias y 290 ramas; la ejecución frontend del PR #7 reporta 98,07 % de sentencias y 92,67 % de ramas. El umbral mínimo vigente del backend es 80 %; el umbral web continúa pendiente de ratificación.
 
 ```mermaid
 xychart-beta
-    title "Backend CI: cobertura de sentencias y umbral"
-    x-axis ["Sentencias PR #6", "Umbral mínimo"]
+    title "Cobertura CI vigente frente al umbral backend"
+    x-axis ["Backend PR #8", "Frontend PR #7", "Umbral backend"]
     y-axis "Porcentaje" 0 --> 100
-    bar [97.8, 80]
+    bar [96, 98.07, 80]
 ```
 
-El detalle de pruebas, ejecución y limitaciones se mantiene en [Calidad, pruebas y cobertura](05-calidad-pruebas-y-cobertura).
+El backend reporta cobertura combinada de sentencias y ramas; el frontend reporta por separado 98,07 % de sentencias y 92,67 % de ramas. El detalle de pruebas, ejecución y limitaciones se mantiene en [Calidad, pruebas y cobertura](05-calidad-pruebas-y-cobertura).
 
 ## Avance verificable del flujo
 
@@ -210,7 +211,7 @@ El campo `Avance verificable (%)` permite observar ejecución sin alterar las m�
 | En revisión | 80 % |
 | Aceptada | 100 % |
 
-Al corte, HU001 y HU003 están `En curso`, con 50 % de avance verificable cada una. Este porcentaje es un indicador de flujo y no se convierte en PHU o valor parcial.
+Al corte, HU001 está `En revisión` con 80 % y HU003 está `En curso` con 50 %. Estos porcentajes son indicadores de flujo y no se convierten en PHU o valor parcial.
 
 ## Métricas que no se usarán como velocidad
 
