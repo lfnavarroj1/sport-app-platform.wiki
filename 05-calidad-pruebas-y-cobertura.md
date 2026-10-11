@@ -10,6 +10,19 @@ Esta página está preparada para publicarse en la wiki de `sport-app-platform`.
 | Frontend web | `N/D` | `N/D` | Sin evidencia | Andamiaje y comandos presentes; retorno pendiente |
 | Móvil | `N/D` | `N/D` | Sin evidencia | Andamiaje pendiente |
 
+## Estrategia de pruebas vigente
+
+| Alcance | Herramientas adoptadas | Función |
+| --- | --- | --- |
+| Backend: unidad, componente y API | `unittest`, TestClient/HTTPX | Validar dominio, rutas ASGI, respuestas, errores y autorización. |
+| Backend: integración y contratos | PostgreSQL efímero, emulador de Pub/Sub, OpenAPI y suites de contrato | Validar persistencia, mensajería y compatibilidad de contratos. |
+| Web: unidad y componentes | Jasmine y TestBed | Validar lógica, formularios, estados y componentes Angular. |
+| Web: recorridos integrados E2E | Playwright | Validar flujos del usuario en navegador contra simuladores controlados o la composición local. |
+| Móvil | Pruebas unitarias y Espresso | Validar lógica, navegación e interfaz Android nativa. |
+| Rendimiento | Locust y k6 | Ejecutar carga, smoke, estrés y umbrales automatizados. |
+
+**Postman no está adoptado como herramienta del proyecto:** no existe una colección versionada, ejecución Newman ni integración con CI. Playwright sí está adoptado y cuenta con evidencia para recorridos web, pero no se usa como sustituto de las pruebas de integración y contrato del backend ni de Espresso en Android.
+
 ## Code coverage chart
 
 La barra representa la cobertura de sentencias del backend medida por CI en cada PR integrado y la línea el umbral mínimo de 80 %. No se incluyen web ni móvil hasta contar con reportes reproducibles.

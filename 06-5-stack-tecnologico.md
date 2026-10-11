@@ -35,9 +35,11 @@
 | Unitarias e integración backend | `unittest`, TestClient, PostgreSQL efímero y pruebas de contrato. |
 | Web y E2E | Jasmine y Playwright. |
 | Móvil | Espresso. |
-| API | Postman y Playwright. |
+| API y contratos | `unittest`, TestClient/HTTPX, OpenAPI, PostgreSQL efímero y emuladores aprobados. |
 | Rendimiento | Locust para escenarios y k6 para smoke, estrés y umbrales de CI. |
 | Seguridad | Gitleaks, Bandit y pip-audit; pruebas especializadas adicionales pendientes. |
+
+Playwright se utiliza para recorridos web E2E y puede preparar o verificar datos por HTTP dentro de esos recorridos; no sustituye las pruebas de integración y contrato del backend. **Postman no forma parte del stack vigente** porque no existe una colección versionada, ejecución Newman ni un check de CI asociado. Una comprobación manual aislada en Postman no se considerará evidencia automatizada de aceptación.
 
 ## Seguridad y operación
 
