@@ -18,6 +18,76 @@ flowchart LR
     V --> PROD[Promoción aprobada]
 ```
 
+## Flujo Git por repositorio
+
+El flujo siguiente se aplica de manera independiente en `sport-app-backend`, `sport-app-frontend`, `sport-app-movil` y `sport-app-platform`. Cada repositorio conserva su historial, ramas, pull requests, CI y versión. Compartir el identificador `HUxxx` permite relacionar el trabajo, pero no mezcla los repositorios ni autoriza a publicar cambios de uno desde otro.
+
+### Responsabilidad de cada rama
+
+| Rama | Nace desde | Se integra en | Responsabilidad |
+| --- | --- | --- | --- |
+| `main` | releases y hotfix aprobados | no aplica | conservar el estado estable, liberable y etiquetado; no recibe desarrollo directo |
+| `develop` | `main` al iniciar el flujo | `release/*` | integrar el siguiente sprint y recibir features y retornos de release/hotfix |
+| `feature/HUxxx-descripcion` | `develop` | `develop`, mediante PR | implementar la parte de una HU que pertenece a ese repositorio |
+| `release/vX.Y.Z` | `develop` | `main` y retorno a `develop` | congelar y estabilizar la versión; no acepta funcionalidades nuevas |
+| `hotfix/vX.Y.Z-descripcion` | `main` o el tag vigente | `main`, `develop` y una release activa | corregir urgentemente una versión liberada y evitar que el defecto reaparezca |
+
+### Flujo normal de una HU y una release
+
+```mermaid
+flowchart TB
+    D["1. Actualizar develop"] --> F["2. Crear feature/HUxxx-descripcion"]
+    F --> W["3. Implementar, probar y hacer push"]
+    W --> CI["4. Ejecutar CI"]
+    CI --> PRD["5. Abrir PR hacia develop"]
+    PRD --> MD["6. Revisar y fusionar en develop"]
+    MD --> R["7. Crear release/vX.Y.Z"]
+    R --> E["8. Estabilizar y publicar componente"]
+    E --> PP["9. Actualizar manifiesto y submódulo en plataforma"]
+    PP --> PRM["10. PR de release hacia main"]
+    PRM --> TAG["11. Crear tag y promover los mismos artefactos"]
+    TAG --> RET["12. Retornar correcciones a develop"]
+```
+
+1. Se selecciona la HU en GitHub Projects, se determinan los repositorios afectados y se actualiza `develop` en cada uno.
+2. En cada repositorio afectado se crea una rama propia `feature/HUxxx-descripcion` desde `develop`.
+3. Cada rama implementa y prueba únicamente la responsabilidad de su componente; los commits conservan trazabilidad con la misma HU.
+4. El push ejecuta la CI correspondiente y nunca fusiona automáticamente.
+5. Cada feature abre su propio PR hacia `develop`.
+6. El PR se revisa y se fusiona únicamente cuando los checks y criterios aplicables están aprobados.
+7. Cuando el alcance del sprint está completo se crea `release/vX.Y.Z` en los repositorios que deban publicar versión.
+8. La release se congela, se estabiliza y publica el artefacto del componente una sola vez; su digest o checksum queda inmutable.
+9. `sport-app-platform` actualiza los punteros de submódulos y `release-manifest.yaml` con esas versiones exactas.
+10. La release de plataforma abre su PR hacia `main` y ejecuta la validación integrada.
+11. Después de aprobarla se crea el tag de plataforma y se promueven los mismos artefactos validados.
+12. Toda corrección realizada durante la estabilización regresa mediante PR a `develop`.
+
+### Flujo de hotfix
+
+```mermaid
+flowchart TB
+    I["1. Confirmar incidente y versión afectada"] --> H["2. Crear hotfix desde main o tag"]
+    H --> T["3. Corregir y probar regresión"]
+    T --> PM["4. PR hacia main"]
+    PM --> PT["5. Publicar nuevo tag PATCH"]
+    PT --> UP["6. Actualizar release de plataforma si cambia la composición"]
+    UP --> RD["7. Retornar a develop y release activa"]
+```
+
+Un hotfix no nace desde `develop`. La corrección mínima se publica primero desde `main`, incrementa `PATCH` y después se retorna a `develop` y a cualquier `release/*` activa. Así la urgencia no elimina CI, revisión, trazabilidad ni sincronización.
+
+### Una HU distribuida entre repositorios
+
+Por ejemplo, HU003 puede requerir tres ramas y tres PR independientes:
+
+```text
+sport-app-backend:  feature/HU003-iniciar-sesion
+sport-app-frontend: feature/HU003-iniciar-sesion
+sport-app-movil:    feature/HU003-iniciar-sesion
+```
+
+La HU sigue siendo una sola en el backlog. Sus tareas técnicas se distribuyen por componente y la historia se considera aceptada únicamente cuando el incremento vertical requerido está integrado y verificado. La plataforma no desarrolla el código de esos componentes: fija sus releases compatibles y conserva la evidencia conjunta.
+
 ## ¿Qué ocurre con un push?
 
 | Evento | Resultado | ¿Despliega? |

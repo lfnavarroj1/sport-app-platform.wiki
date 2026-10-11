@@ -15,7 +15,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Vista de despliegue](06-3-vista-de-despliegue) | ¿Dónde se ejecutan los componentes? | Entorno local, topología objetivo en GCP, comunicaciones y capacidad. |
 | [Vista de datos e información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato, cómo se relaciona y cómo se protege? | Entidades, propiedad por dominio, referencias lógicas, PostgreSQL, CQRS, eventos, seguridad y ciclo de vida. |
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
-| [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | Pipelines por repositorio, release coordinada y comprobación de versiones. |
+| [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | GitFlow con `main`, `develop`, `feature/*`, `release/*` y `hotfix/*`; pipelines por repositorio, release coordinada y comprobación de versiones. |
 | [Infraestructura Terraform](06-7-infraestructura-terraform) | ¿Dónde vive la infraestructura, cómo se clona y cómo se controla su costo? | Propiedad, raíces por ambiente, topologías, encendido, suspensión y destrucción segura. |
 | [Costos estimados de producción en GCP](06-8-costos-estimados-gcp) | ¿Cuánto cuesta operar la arquitectura objetivo? | Escenarios, supuestos, desglose por servicio, sensibilidad de capacidad y presupuesto recomendado. |
 | [Planes y capacidades](06-9-planes-y-capacidades) | ¿Qué incluye cada plan y cómo se habilitan sus funciones? | Gratuito, Intermedio y Premium; herencia, capacidades, precarga y autorización. |
@@ -66,6 +66,34 @@ flowchart LR
 6. Los cambios de escritura y sus eventos se confirman mediante outbox transaccional.
 7. Strava y futuros terceros se aíslan detrás de adaptadores.
 8. Backend, web, móvil y plataforma conservan versiones independientes; la plataforma fija una composición reproducible por sprint.
+
+## Flujo de trabajo de los repositorios
+
+Backend, frontend web, móvil y plataforma aplican el mismo GitFlow, pero cada repositorio conserva sus propias ramas, commits, pull requests, CI y versión. Una rama de plataforma nunca contiene ni publica el código interno de otro componente.
+
+```mermaid
+flowchart TB
+    subgraph NORMAL[Flujo normal]
+      direction LR
+      D["1. develop actualizado"] --> F["2. feature/HUxxx-descripcion"]
+      F --> CI["3. push y CI"]
+      CI --> PD["4. PR hacia develop"]
+      PD --> RL["5. release/vX.Y.Z"]
+      RL --> PM["6. PR hacia main"]
+      PM --> TAG["7. tag vX.Y.Z"]
+      RL -. correcciones .-> D
+    end
+
+    subgraph URGENTE[Flujo de hotfix]
+      direction LR
+      INC["Incidente en main o tag"] --> HF["1. hotfix/vX.Y.Z-descripcion"]
+      HF --> HPR["2. PR hacia main"]
+      HPR --> HT["3. nuevo tag PATCH"]
+      HT --> RET["4. retorno a develop y release activa"]
+    end
+```
+
+`main` contiene versiones liberadas; `develop` integra el siguiente sprint; `feature/*` implementa una HU; `release/*` estabiliza una versión sin agregar funcionalidades; y `hotfix/*` corrige urgentemente una versión publicada. Todas las integraciones a `develop` o `main` se realizan mediante pull request, CI y revisión. El flujo detallado, las responsabilidades y el manejo de una HU en varios repositorios están en [Integración continua y releases](06-6-integracion-continua-y-releases).
 
 ## Estado verificable
 
