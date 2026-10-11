@@ -34,15 +34,15 @@ Esta página organiza la evidencia en el mismo orden de los criterios de revisi�
 
 ### 3.1 Parametrización de integración y despliegue continuo — 10 puntos
 
-| Evidencia esperada | Resultado verificable | Estado |
-| --- | --- | --- |
-| CI activada por `push` y `pull_request` | El backend ejecuta calidad, pruebas, cobertura, seguridad y construcción de imágenes en GitHub Actions | Demostrado en backend |
-| Política de despliegue | Un push o merge a `develop` no despliega GCP; desarrollo se ejecuta localmente | Documentada |
-| Release por componente | Backend, frontend y móvil conservan versiones independientes | Documentada; automatización pendiente |
-| Release integrada | `sport-app-platform` debe seleccionar tags, commits y digests compatibles | Diseño terminado; workflow pendiente |
-| Infraestructura como código | Terraform local y GCP validado en el PR de plataforma | Demostrada sin aplicar producción |
+| Evidencia esperada | Resultado verificable | Estado | Referencias documentales y técnicas |
+| --- | --- | --- | --- |
+| CI activada por `push` y `pull_request` | El backend ejecuta calidad, pruebas, cobertura, seguridad y construcción de imágenes en GitHub Actions | Demostrado en backend | [Qué ocurre con un push](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [PR backend #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) |
+| Política de despliegue | Un push o merge a `develop` no despliega GCP; desarrollo se ejecuta localmente | Documentada | [Eventos de integración y despliegue](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [Vista de despliegue](06-3-vista-de-despliegue#flujo-de-entrega-previsto) · [Arquitectura local](06-7-infraestructura-terraform#arquitectura-local) |
+| Release por componente | Backend, frontend y móvil conservan versiones independientes | Documentada; automatización pendiente | [Flujo Git por repositorio](06-6-integracion-continua-y-releases#flujo-git-por-repositorio) · [Desde dónde se libera](06-6-integracion-continua-y-releases#desde-dónde-se-libera) · [Repositorios y versiones](06-arquitectura-de-la-solucion#repositorios-y-versiones) |
+| Release integrada | `sport-app-platform` debe seleccionar tags, commits y digests compatibles | Diseño terminado; workflow pendiente | [Release completa](06-6-integracion-continua-y-releases#release-completa) · [Versiones visibles y verificables](06-6-integracion-continua-y-releases#versiones-visibles-y-verificables) · [Infraestructura Terraform: ubicación y alcance](06-7-infraestructura-terraform#ubicación-y-alcance) |
+| Infraestructura como código | Terraform local y GCP validado en el PR de plataforma | Demostrada sin aplicar producción | [Flujo de validación Terraform](06-7-infraestructura-terraform#flujo-de-validación) · [Ambientes vigentes](06-7-infraestructura-terraform#ambientes-vigentes) · [PR plataforma #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) |
 
-Evidencia principal:
+Referencias complementarias:
 
 - [Integración continua y releases](06-6-integracion-continua-y-releases).
 - [PR backend #1 y ejecución CI](https://github.com/lfnavarroj1/sport-app-backend/pull/1).
