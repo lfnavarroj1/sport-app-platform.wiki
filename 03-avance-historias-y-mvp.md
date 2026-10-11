@@ -4,7 +4,7 @@
 
 | Dominio | HU | PHU | Avance verificable al corte |
 | --- | ---: | ---: | --- |
-| Gestión de usuarios | 8 | 20 | HU001 parcial: backend y BFF web verificados en CI (PR #1 abierto); cliente y E2E pendientes |
+| Gestión de usuarios | 8 | 20 | HU001 y HU003 parciales: backend y BFF integrados en `develop` del backend (PR #1, #2 y #3, 2026-10-11); clientes, E2E de HU003 y aceptación pendientes |
 | Gestión de afiliación | 2 | 7 | Sin HU aceptadas registradas |
 | Servicios complementarios | 6 | 14 | Sin HU aceptadas registradas |
 | Gestión de entrenamientos | 14 | 36 | Sin HU aceptadas registradas |
@@ -35,7 +35,9 @@ pie showData
     "Backlog" : 39
 ```
 
-El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. HU003 fue adelantada al Sprint 1 por su carácter habilitador, pero permanece en `Backlog` con 0 %. Por eso velocidad, throughput y valor entregado continúan en cero.
+El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. HU003 fue adelantada al Sprint 1 por su carácter habilitador; al corte del 10 de octubre figuraba en `Backlog`. Por eso velocidad, throughput y valor entregado continúan en cero.
+
+**Actualización del backend al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 tiene así avance técnico de backend, aunque el Project 4 todavía la muestra en `Todo`. Ninguna de las dos HU suma velocidad ni valor hasta completar clientes, E2E y aceptación.
 
 Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
@@ -56,25 +58,42 @@ Gestión de entrenamientos concentra 36 PHU y constituye el mayor bloque funcion
 ```mermaid
 flowchart LR
     W[Cliente Angular\nPendiente]
-    B[BFF web\nVerificado en CI]
-    U[Usuarios\nVerificado en CI]
-    P[(PostgreSQL y outbox)\nVerificado en CI]
-    E[Pub/Sub emulado\nVerificado en CI]
+    B[BFF web\nIntegrado en develop]
+    U[Usuarios\nIntegrado en develop]
+    P[(PostgreSQL y outbox)\nIntegrado en develop]
+    E[Pub/Sub emulado\nIntegrado en develop]
 
     W --> B --> U --> P --> E
 ```
 
-HU001 no suma velocidad ni valor entregado hasta completar el cliente Angular, el recorrido E2E, la integración y la aceptación del sprint. El avance parcial sí reduce riesgo y debe mostrarse en la explicación técnica.
+HU001 no suma velocidad ni valor entregado hasta completar el cliente Angular, el recorrido E2E, la integración y la aceptación del sprint. El avance parcial sí reduce riesgo y debe mostrarse en la explicación técnica. El estado del cliente Angular lo registra el frontend en `tareas-hu/HU001-registrar-usuario.md`.
+
+## Estado de HU003 (backend)
+
+```mermaid
+flowchart LR
+    W[Cliente Angular]
+    M[Cliente Android\nNo iniciado]
+    BW[BFF web 0.4.0\nRefresh en cookie HttpOnly\nVerificado localmente]
+    BM[BFF móvil\nIntegrado en develop]
+    U[Usuarios\nJWT EdDSA y refresh rotativo\nIntegrado en develop]
+    P[(PostgreSQL\nrefresh_token y\nlogin_failure_window)]
+
+    W --> BW --> U --> P
+    M --> BM --> U
+```
+
+El backend cubre los criterios 1 a 5 y la parte de servidor del 6. Faltan los clientes web y móvil, sus E2E, la aceptación y, para producción, que web y BFF compartan sitio (la cookie usa `SameSite=Strict`). Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
 
 ## Avance del MVP
 
 | Grupo de alcance | Situación | Próxima evidencia |
 | --- | --- | --- |
-| Registro y selección de plan | HU001 backend parcial; HU016 pendiente | Registro web E2E y selección de plan demostrable |
+| Registro y afiliación inicial | HU001 técnica avanzada; ADR-024 aceptado; consumidor de afiliación pendiente | Registro `athlete` E2E con plan `FREE` y capacidades observables |
 | Servicios de terceros | Diseñado | Dos servicios creados, publicados y consultables |
 | Plan y calendario | Diseñado | Plan creado y visible en web y móvil |
 | Sesión deportiva móvil | Diseñado | Inicio/fin idempotente desde móvil |
-| Plan gratuito, intermedio y premium | Backlog trazado; selección pendiente | Capacidades elegidas y aceptadas por plan |
+| Plan gratuito, intermedio y premium | Matriz ratificada en ADR-024; implementación pendiente | Precarga versionada, autorización backend y estados de interfaz probados |
 | Backend y persistencia en nube | Arquitectura documentada | Inventario desplegado, migraciones y smoke |
 | Atributos de calidad | Evidencia histórica parcial | Cinco tácticas medidas en ambiente representativo |
 

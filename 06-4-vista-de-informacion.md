@@ -18,6 +18,7 @@ La vista reúne el modelo conceptual completo y el estado conocido de implementa
 8. Las integraciones intercambian el mínimo dato necesario; no replican perfiles completos por conveniencia.
 9. Contraseñas, tokens y secretos nunca forman parte de proyecciones, eventos públicos, logs o respuestas no autorizadas.
 10. Toda decisión sobre retención, eliminación, consentimiento o datos clínicos debe quedar explícita y auditable.
+11. Las capacidades de un plan son datos maestros versionados; los clientes no autorizan comparando el nombre del plan.
 
 ## Panorama de propiedad y relaciones
 
@@ -31,6 +32,7 @@ flowchart LR
 
     subgraph A[Afiliación]
       AP[Planes]
+      AC[Versiones y capacidades]
       AS[Suscripciones]
     end
 
@@ -64,8 +66,9 @@ flowchart LR
     UA -. deportista_id .-> TP
     UA -. usuario_id y organizador_id .-> EE
     UA -. usuario_id .-> XC
-    AP -. capacidades del plan .-> SR
-    AP -. capacidades del plan .-> TP
+    AP --> AC --> AS
+    AC -. capacidades vigentes .-> SR
+    AC -. capacidades vigentes .-> TP
     XA -. actividad normalizada .-> TS
     SR -. referencia de calendario .-> EC
     TP -. referencia de calendario .-> EC
@@ -78,7 +81,7 @@ Las flechas punteadas son **referencias o contratos entre dominios**, no claves 
 | Dominio | Fuente de verdad | Lectura separada | Agregados o datos principales | Referencias externas | Estado |
 | --- | --- | --- | --- | --- | --- |
 | Usuarios | PostgreSQL de escritura | Sí | cuenta, credencial protegida, perfil, hábitos, versión y auditoría | catálogos geográficos | HU001 implementada localmente; resto conceptual |
-| Afiliación | PostgreSQL único | No | plan, capacidades, suscripción y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | Diseñado; implementación pendiente |
+| Afiliación | PostgreSQL único | No | plan, versión, capacidades, suscripción, inbox/outbox y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | ADR-024 aceptado; migración e implementación pendientes |
 | Servicios complementarios | PostgreSQL único | No | servicio, disponibilidad, contratación y cita | `profesional_id`, `usuario_id`, plan/capacidad | Diseñado; implementación pendiente |
 | Entrenamientos y alimentación | PostgreSQL de escritura | Sí | planes, sesiones, registros, mediciones, alimentación, indicadores e historiales | deportista, profesional, servicio y actividad externa | Diseñado; contratos físicos pendientes |
 | Eventos | PostgreSQL de escritura | Sí | evento, capacidad, tarifa, inscripción, estado y solicitud de alerta | `organizador_id`, `usuario_id`, beneficio de plan | Diseñado; contratos físicos pendientes |
@@ -105,10 +108,15 @@ Las flechas punteadas son **referencias o contratos entre dominios**, no claves 
 
 | Entidad o agregado | Información principal | Reglas relevantes |
 | --- | --- | --- |
-| Plan de afiliación | nombre, descripción, costo informativo, vigencia y capacidades | Un cambio debe conservar historial aplicable. |
-| Capacidad o servicio incluido | identificador estable y condiciones del beneficio | Referencia lógica; no copia el catálogo operativo. |
-| Suscripción | `usuario_id`, plan, inicio, estado y versión | Solo una combinación activa compatible por usuario. |
+| Plan de afiliación | código estable, nombre, nivel, estado, seleccionable y predeterminado | `FREE` es el predeterminado exclusivo de `athlete`. |
+| Versión de plan | plan, versión, vigencia, precio informativo y moneda | Un cambio conserva la versión aplicada a suscripciones existentes. |
+| Capacidad | código estable, nombre, dominio y estado | Referencia lógica; no copia el catálogo operativo. |
+| Capacidad de versión | versión de plan, capacidad y límites configurables | Los niveles superiores heredan los inferiores según ADR-024. |
+| Suscripción | `usuario_id`, versión de plan, origen, inicio, estado y versión de concurrencia | Solo una combinación activa compatible por usuario. |
+| Inbox/outbox | evento, correlación, procesamiento o publicación | Deduplica el alta gratuita y publica cambios confiablemente. |
 | Estado de cuenta | estado aprobado para la experiencia | Pago y conciliación no se asumen como propiedad. |
+
+La migración inicial precarga `FREE`, `INTERMEDIATE` y `PREMIUM` y sus capacidades. `FREE` tiene precio cero y queda seleccionable; los planes pagos conservan precio y publicación comercial pendientes. Los códigos y versiones se actualizan por migración idempotente, no desde condicionales de interfaz.
 
 ### Servicios complementarios
 
@@ -256,7 +264,7 @@ Los nombres siguientes orientan el diseño; no son contratos definitivos hasta a
 | Usuarios | `usuario.registrado.v1`, `usuario.actualizado.v1`, perfiles y hábitos actualizados, usuario desactivado | perfil autorizado, hábitos y estado de cuenta visible |
 | Entrenamientos | plan creado, entrenamiento iniciado/finalizado, medición recibida, indicador calculado, riesgo detectado | planes, sesión activa, historiales, tablero e indicadores |
 | Eventos | evento creado/publicado/actualizado, usuario inscrito, inscripción actualizada, alerta solicitada | catálogo, detalle, calendario, inscripción y conteos reconciliables |
-| Afiliación | afiliación seleccionada, suscripción activada/cambiada/cancelada | pendientes de contrato; no habilitan CQRS por sí solos |
+| Afiliación | `suscripcion.activada.v1`; suscripción cambiada/cancelada | alta gratuita aprobada por ADR-024; cambios sujetos al contrato de HU016; no habilitan CQRS por sí solos |
 | Servicios | servicio creado/publicado, disponibilidad actualizada, servicio contratado, sesión programada | pendientes de contrato; base única en la línea base |
 | Terceros | tercero vinculado, actividad importada, sincronización fallida, autorización revocada | estado de conexión y actividad normalizada |
 
@@ -321,7 +329,8 @@ Una eliminación en la fuente de verdad debe propagarse de manera autorizada a p
 | Patrón outbox/proyector independiente | Aceptado en ADR-016 |
 | Registro HU001 | Cuenta, Argon2id, idempotencia y outbox verificados localmente |
 | Proyección de usuarios | Modelo de lectura aún vacío; implementación pendiente |
-| Afiliación, servicios, entrenamientos y eventos | Diseño conceptual; esquema/migraciones completos pendientes |
+| Afiliación | ADR-024 y catálogo conceptual aceptados; migración, consumidor y autorización por capacidades pendientes |
+| Servicios, entrenamientos y eventos | Diseño conceptual; esquema/migraciones completos pendientes |
 | Integración Strava | Contrato y persistencia protegida pendientes |
 | Cloud SQL en GCP | Objetivo documentado; despliegue y evidencia remota pendientes |
 | Retención, anonimización y clasificación final | Pendiente de decisión y validación regulatoria |

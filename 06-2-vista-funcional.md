@@ -65,7 +65,7 @@ flowchart TB
 | Dominio | Responsabilidad | HU principales | Persistencia |
 | --- | --- | --- | --- |
 | Usuarios | Identidad, autenticación, perfiles y hábitos. | HU001–HU006, HU008–HU009 | Escritura y lectura separadas. |
-| Afiliación | Planes, suscripción y estado de cuenta. | HU007, HU016 | Base única. |
+| Afiliación | Planes versionados, capacidades, alta `FREE`, cambios de suscripción y estado de cuenta. | HU001, HU007, HU016 | Base única. |
 | Servicios | Catálogo, proveedores, disponibilidad y contratación. | HU015, HU017, HU019, HU020, HU029, HU040 | Base única. |
 | Entrenamientos | Planes, alimentación, sesiones, sensores, indicadores e historial. | HU010–HU014, HU026, HU028, HU030, HU032–HU034, HU036–HU038 | Escritura y lectura separadas. |
 | Eventos | Creación, publicación, tarifas, inscritos, calendario y alertas. | HU018, HU021–HU025, HU027, HU035, HU039 | Escritura y lectura separadas. |
@@ -84,6 +84,8 @@ sequenceDiagram
     participant P as Pub/Sub
     participant R as Proyector usuarios
     participant Q as PostgreSQL lectura
+    participant A as Afiliación
+    participant D as PostgreSQL afiliación
 
     U->>W: Completar registro
     W->>B: Enviar datos
@@ -95,7 +97,33 @@ sequenceDiagram
     O->>P: Publicar usuario.registrado.v1
     P->>R: Entregar evento
     R->>Q: Actualizar proyección idempotente
+    P->>A: usuario.registrado.v1
+    alt actor_type = athlete
+      A->>D: Crear suscripción FREE idempotente
+      A-->>P: ACK después del COMMIT
+    else otro tipo de actor
+      A->>D: Registrar evento procesado
+      A-->>P: ACK
+    end
 ```
+
+El registro del deportista garantiza la asignación automática del plan gratuito, pero la coordinación entre dominios es eventual. Mientras afiliación termina el procesamiento, web y móvil muestran `PROVISIONING` y no conceden capacidades antes de tiempo.
+
+## Habilitación de funciones por plan
+
+```mermaid
+flowchart LR
+    A[Afiliación<br/>plan y capacidades vigentes] --> B[BFF web o móvil]
+    B --> C[Instantánea versionada<br/>de capacidades]
+    C --> UI[Guardas y componentes de interfaz]
+    C --> API[Autorización en BFF y microservicio]
+    UI -->|capacidad incluida| ON[Control habilitado]
+    UI -->|requiere plan superior| OFF[Control deshabilitado<br/>con opción de mejora]
+    UI -->|rol o seguridad| H[Control oculto]
+    API -->|capacidad ausente| F[403 capability_required]
+```
+
+Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan nombres de plan. Ocultar o deshabilitar mejora la experiencia, pero la autorización efectiva siempre se repite en backend.
 
 ## Límites obligatorios
 
@@ -105,5 +133,6 @@ sequenceDiagram
 - los contratos externos se aíslan mediante adaptadores;
 - un evento se confirma después de persistir el agregado y la outbox atómicamente;
 - la proyección de lectura debe ser idempotente y observable.
+- las capacidades se consultan en afiliación y se validan nuevamente en el backend; la interfaz no es una frontera de seguridad.
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)
