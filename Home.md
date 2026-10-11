@@ -15,7 +15,7 @@ Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, c
 9. [Plantilla de informe](09-plantilla-informe-avance)
 10. [Decisiones, fuentes y alcance](10-decisiones-y-fuentes)
 
-## Estado al 10 de octubre de 2026
+## Estado al 11 de octubre de 2026
 
 | Control | Valor |
 | --- | --- |
@@ -25,7 +25,7 @@ Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, c
 | Planeación vigente | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU sin asignar |
 | Responsables | 40 de 40 HU asignadas a `lfnavarroj1` |
 | Incrementos verticales aceptados en el ciclo actual | 0 HU, 0 PHU y 0 puntos de valor |
-| Evidencia funcional actual | HU001 al 50 %: backend y BFF web verificados en CI; cliente Angular y E2E pendientes |
+| Evidencia funcional actual | HU001 y HU003 al 50 % (`En curso`). HU003 tiene backend/BFF integrados y web autenticada, pero navegación por actor, móvil y E2E permanecen pendientes. |
 | Calidad verificada | Backend: 157 pruebas; 96,9 % de sentencias y 89,2 % de ramas en CI |
 
 `N/D` significa que la medición no ha ocurrido o no tiene evidencia suficiente; no significa cero.

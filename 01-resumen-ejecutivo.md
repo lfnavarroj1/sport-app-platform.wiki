@@ -6,23 +6,23 @@ SportApp busca integrar en una sola solución el perfil del deportista, planes d
 
 El alcance académico exige un prototipo demostrable, backend y persistencia en la nube y evidencia de tácticas para atributos de calidad. La [síntesis de alcance y decisiones](10-decisiones-y-fuentes#alcance-mínimo) es la fuente de la wiki para decidir qué se presenta como cumplido.
 
-## Estado al 2026-10-10
+## Estado al 2026-10-11
 
 | Dimensión | Estado resumido | Evidencia o limitación |
 | --- | --- | --- |
 | Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
 | Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
-| Tablero | 40 HU con responsable y 100 puntos de valor; 2 PR incorporados como evidencia | 1 HU en curso, 39 en backlog y ninguna aceptada |
-| Backend | Andamiaje y HU001 backend/BFF web versionados en `feature/HU001-registrar-usuario`, con CI remota en verde en el PR #1 | Sin integrar en `develop` ni desplegar |
-| Frontend web | Andamiaje Angular presente en el repositorio local | Retorno documental, contrato integrado y HU aceptadas pendientes |
+| Tablero | 40 HU con responsable y 100 puntos de valor; 2 PR incorporados como evidencia | 2 HU en curso, 38 en backlog y ninguna aceptada |
+| Backend | Andamiaje, HU001 backend/BFF web, CORS para el cliente web y HU003 backend/BFF web y móvil integrados en `develop` (PR #1, #2 y #3, 2026-10-11, con CI en verde). `bff-web` 0.4.0 (refresh token en cookie `HttpOnly`) verificado localmente en rama sin commit | Sin desplegar; producción de la cookie bloqueada hasta que web y BFF compartan sitio |
+| Frontend web | HU001 integrada y autenticación HU003 verificada localmente con `/inicio` provisional | Navegación por actor de ADR-025, refresh integrado, E2E final y aceptación pendientes |
 | Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
-| Calidad backend | 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas | Evidencia de CI del 2026-10-09 (PR #1) |
-| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por cliente web y E2E |
+| Calidad backend | 235 pruebas en el job `integration-coverage` y 97,8 % de sentencias | Evidencia de CI del PR #3 (2026-10-11); la línea base del PR #1 fue 157 pruebas, 96,9 % de sentencias y 89,2 % de ramas |
+| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por afiliación `FREE`; HU003 por navegación según actor, móvil y E2E multicanal |
 | Infraestructura | Terraform local y base de producción fusionados en el PR #41 | Producción GCP validada sin aplicar; despliegue y evidencia pendientes |
 
 ## Lectura del avance
 
-El proyecto ya redujo riesgo técnico en el backend: fijó stack, estructura, contratos, comandos reproducibles, pruebas, imagen OCI y Kubernetes local. El siguiente resultado que cambia el estado del producto es cerrar un incremento vertical: cliente Angular → BFF web → usuarios → persistencia/evento, con CI remota y demo de HU001.
+El proyecto ya redujo riesgo técnico en backend y autenticación web: fijó stack, estructura, contratos, comandos reproducibles, pruebas, imagen OCI y Kubernetes local. Los siguientes resultados que cambian el estado del producto son cerrar la afiliación `FREE` de HU001 y completar HU003 con navegación por actor, cliente móvil y E2E multicanal.
 
 La presentación no debe confundir andamiaje con valor funcional. El andamiaje habilita el desarrollo; una HU aceptada demuestra valor entregado.
 
@@ -46,5 +46,5 @@ Esta distribución describe alcance estimado, no avance ejecutado. HU003 es mult
 | Burndown | 27 PHU pendientes al 10/10 | Registro diario y aceptación de HU |
 | Valor entregado | 0 de 100 | Primera HU aceptada |
 | Cobertura web | `N/D` | Reporte `npm run test:ci` registrado en CI |
-| CI remota | Backend en verde en el PR #1 (13 checks) | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
+| CI remota | Backend en verde en los PR #1 (13 checks), #2 y #3 (16 checks cada uno), integrados en `develop` | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
 | MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |

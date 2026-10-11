@@ -14,16 +14,17 @@
 
 El detalle operativo se administra en el [Project 4: SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
 
-## Corte operativo del 10 de octubre de 2026
+## Corte operativo del 11 de octubre de 2026
 
 | Indicador | Resultado actual |
 | --- | ---: |
 | HU del backlog | 40 |
-| HU en curso | 1 — HU001 |
+| HU en curso | 2 — HU001 y HU003 |
 | HU aceptadas | 0 |
 | PHU aceptados | 0 de 100 |
 | Valor aceptado | 0 de 100 |
 | Avance verificable de HU001 | 50 % |
+| Avance verificable de HU003 | 50 % |
 | PR técnicos en el tablero | 2 — uno en revisión y uno fusionado |
 | HU con responsable | 40 de 40 |
 | Estado del Sprint 1 | `AT_RISK` — 27 PHU pendientes al corte |
@@ -31,13 +32,13 @@ El detalle operativo se administra en el [Project 4: SportApp Platform](https://
 ```mermaid
 pie showData
     title Estado actual de las historias
-    "En curso" : 1
-    "Backlog" : 39
+    "En curso" : 2
+    "Backlog" : 38
 ```
 
-El 50 % de HU001 describe avance técnico según el estado `En curso`; no equivale a media historia aceptada. HU003 fue adelantada al Sprint 1 por su carácter habilitador; al corte del 10 de octubre figuraba en `Backlog`. Por eso velocidad, throughput y valor entregado continúan en cero.
+El 50 % de HU001 y HU003 describe flujo técnico según el estado `En curso`; no equivale a historias parcialmente aceptadas. HU003 fue adelantada al Sprint 1 por su carácter habilitador. Por eso velocidad, throughput y valor entregado continúan en cero.
 
-**Actualización del backend al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 tiene así avance técnico de backend, aunque el Project 4 todavía la muestra en `Todo`. Ninguna de las dos HU suma velocidad ni valor hasta completar clientes, E2E y aceptación.
+**Actualización al 11 de octubre:** los PR #1 (HU001), #2 (CORS para el cliente web) y #3 (HU003: inicio y renovación de sesión en `users-management`, `bff-web` y `bff-mobile`) quedaron integrados en `develop` con CI en verde. HU003 está sincronizada en el Project 4 como `In Progress`/`En curso`, 50 %. ADR-025 añadió inicios y menús por actor; siguen pendientes la migración web desde `/inicio`, el cliente móvil, los E2E y la aceptación. Ninguna de las dos HU suma velocidad ni valor hasta su cierre completo.
 
 Las 40 HU se crearon como issues nuevos y se incorporaron al Project 4. La asignación HU–Sprint histórica se conservó únicamente como punto de partida en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint); los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
 
@@ -68,7 +69,7 @@ flowchart LR
 
 El registro Angular y su recorrido integrado de cuenta están verificados, pero HU001 no suma velocidad ni valor hasta completar el aprovisionamiento `FREE` de ADR-024, el E2E ampliado y la aceptación del sprint. El estado detallado lo registra `tareas-hu/HU001-registrar-usuario.md`.
 
-## Estado de HU003 (backend)
+## Estado de HU003
 
 ```mermaid
 flowchart LR
@@ -83,7 +84,7 @@ flowchart LR
     M --> BM --> U
 ```
 
-El backend cubre los criterios 1 a 5 y la parte de servidor del 6. Faltan los clientes web y móvil, sus E2E, la aceptación y, para producción, que web y BFF compartan sitio (la cookie usa `SameSite=Strict`). Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
+El backend cubre los criterios 1 a 5 y la parte de servidor del 6. La web autentica, pero todavía usa `/inicio`; debe implementar los destinos de ADR-025 para deportista, organizador y profesional. Faltan además la integración final del refresh web, el cliente móvil, sus E2E, la aceptación y, para producción, que web y BFF compartan sitio (la cookie usa `SameSite=Strict`). Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
 
 ## Avance del MVP
 
