@@ -33,11 +33,12 @@ Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, v
 | PHU aceptados | 0 | HU001 conserva sus 5 PHU pendientes |
 | Throughput | 0 | Ninguna HU aceptada |
 | Valor entregado | 0 | Ninguna HU aceptada; 5 puntos de HU001 siguen pendientes |
-| Cobertura y pruebas | Backend: 157 pruebas; 96,9 % sentencias; 89,2 % ramas | CI del PR #1 el 2026-10-09 |
+| Cobertura y pruebas | Backend: 235 pruebas; 97,8 % sentencias | CI del PR #3 el 2026-10-11 (línea base del PR #1: 157 pruebas; 96,9 % sentencias; 89,2 % ramas) |
 
 ## Calidad, demo y evidencias
 
-- Ejecución de CI: backend, [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) hacia `develop` con 13 checks en verde el 2026-10-09 ([ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38017064718)).
+- Ejecución de CI: backend, [PR #1](https://github.com/lfnavarroj1/sport-app-backend/pull/1) (HU001, 13 checks, [ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38017064718)), [PR #2](https://github.com/lfnavarroj1/sport-app-backend/pull/2) (CORS, [ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38084452904)) y [PR #3](https://github.com/lfnavarroj1/sport-app-backend/pull/3) (HU003 backend/BFF, [ejecución](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/38100735420)), todos en verde e integrados en `develop` el 2026-10-11.
+- Backend sin integrar al corte: `bff-web` 0.4.0 (refresh token de HU003 en cookie `HttpOnly`, a pedido del frontend), verificado localmente con `ci-full` (251 pruebas, 97 %).
 - Infraestructura como código: [PR #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) fusionado el 2026-10-10; Terraform validado y probado, todavía sin aplicación en GCP.
 - Demo realizada: `N/D`.
 - Artefactos o versiones: 8 imágenes del backend construidas en CI sin publicar; sin versión etiquetada.
@@ -45,7 +46,9 @@ Entrega en elaboración. Al 10 de octubre el tablero ya contiene responsables, v
 
 ## Riesgos, decisiones y bloqueos
 
-- HU001 aún no constituye valor aceptado porque faltan Angular y E2E.
+- HU001 aún no constituye valor aceptado: falta la revisión del sprint.
+- HU003 tiene backend y BFF integrados y está sincronizada en el Project 4 como `In Progress`/`En curso`, 50 %. La web autentica con `/inicio` provisional; faltan los inicios y menús de ADR-025, la integración final del refresh, móvil, E2E y aceptación. Producción de la cookie web sigue bloqueada hasta que web y BFF compartan sitio.
+- Decisiones aprobadas el 2026-10-10 y 2026-10-11 para HU003: JWT EdDSA con refresh rotativo, control de abuso por correo + IP, PyJWT y refresh web en cookie `HttpOnly` con `SameSite` configurable (`bff-web` 0.4.0, cambio incompatible pre-1.0).
 - El incremento de alcance de 20 a 27 PHU se registra sin modificar la línea base histórica: HU001 aporta 5 PHU y HU003 aporta 2 PHU.
 - El Project registra el Sprint 1 como `AT_RISK`: al corte siguen pendientes los 27 PHU comprometidos.
 
