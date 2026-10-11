@@ -15,6 +15,7 @@
   - [Integración continua y releases](06-6-integracion-continua-y-releases)
   - [Infraestructura Terraform](06-7-infraestructura-terraform)
   - [Costos estimados de producción en GCP](06-8-costos-estimados-gcp)
+  - [Planes y capacidades](06-9-planes-y-capacidades)
 - [Riesgos y próximos pasos](07-riesgos-y-proximos-pasos)
 - [Entregas semanales](08-entregas)
   - [Semana 1](08-1-entrega-semana-1)
