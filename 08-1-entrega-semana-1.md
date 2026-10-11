@@ -30,30 +30,6 @@ Esta página organiza la evidencia en el mismo orden de los criterios de revisi�
 | Video con evidencias | 15 | Pendiente de adjuntar | [Sección 6](#6-video-con-evidencias--15-puntos) |
 | **Total** | **100** | **Entrega en curso** | — |
 
-## Inventario de evidencias gráficas
-
-Las capturas de esta entrega se almacenarán en `assets/entregas/semana-01/`. La tabla prepara los nombres y el propósito de cada archivo sin insertar enlaces rotos; la figura se incorporará a su sección cuando exista la imagen real y se haya comprobado que no expone información sensible.
-
-| Archivo previsto | Criterio que respalda | Contenido mínimo | Estado |
-| --- | --- | --- | --- |
-| `01-tablero-sprint-1.png` | Sprint Backlog y tablero | vista del Sprint 1 con HU, responsable, estado, PHU y valor | Pendiente de captura |
-| `02-pull-requests.png` | Commits y pull requests | PR relevantes de backend y plataforma con estado verificable | Pendiente de captura |
-| `03-ejecucion-ci-backend.png` | Parametrización CI/CD | ejecución de GitHub Actions y jobs aprobados | Pendiente de captura |
-| `04-pruebas-cobertura-seguridad.png` | Ejecución de pruebas y revisión automática | pruebas, cobertura y controles de seguridad del corte | Pendiente de captura |
-| `05-flujo-gitflow.png` | Flujo de trabajo y versionamiento | ramas `main`, `develop`, `feature/*`, `release/*` y `hotfix/*` | Pendiente de captura |
-| `06-burndown-sprint-1.png` | Burndown chart | alcance ideal, real y cambios del Sprint 1 | Pendiente de captura |
-| `07-velocity-sprint-1.png` | Velocity chart | PHU comprometidos y aceptados al corte | Pendiente de captura |
-| `08-value-sprint-1.png` | Value chart | valor planificado y aceptado al corte | Pendiente de captura |
-| `09-terraform-pr-41.png` | Infraestructura como código | PR de plataforma con validación de Terraform | Pendiente de captura |
-
-Convención para cada figura:
-
-```markdown
-![Descripción accesible de la evidencia](assets/entregas/semana-01/NN-nombre-descriptivo.png)
-
-*Figura S1-NN. Descripción, fecha del corte y resultado que demuestra.*
-```
-
 ## 3. Configuración del ambiente de trabajo DevOps — 55 puntos
 
 ### 3.1 Parametrización de integración y despliegue continuo — 10 puntos
@@ -263,7 +239,7 @@ No debe marcarse este criterio como entregado hasta comprobar que el enlace func
 
 ## 9. Lista de cierre
 
-- [ ] Capturar, revisar e incorporar las imágenes del inventario de evidencias gráficas.
+- [ ] Incorporar en cada criterio las imágenes seleccionadas por el responsable de la entrega.
 - [ ] Verificar que ninguna captura exponga secretos, tokens o información personal innecesaria.
 - [ ] Registrar el corte final del burndown del 11 de octubre.
 - [ ] Confirmar que todos los enlaces de PR y CI sean accesibles.
