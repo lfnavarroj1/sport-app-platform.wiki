@@ -13,15 +13,16 @@ Para evitar que una proyección se interprete como resultado real, todos los dat
 | **Proyectado** | Escenario hipotético; no representa avance conseguido |
 | **N/D** | Aún no existe una medición válida |
 
-Se administran dos planos complementarios. El **desarrollo** se mide semanalmente mediante PHU y valor equivalentes ponderados por el avance verificable; la **entrega a producción** solo contabiliza HU aceptadas y liberadas al cierre del sprint. Los equivalentes de desarrollo muestran trabajo construido, pero no descuentan el burndown ni sustituyen los PHU y el valor efectivamente entregados.
+Se administran dos perfiles complementarios. El **desarrollo** se observa semanalmente mediante PHU y valor equivalentes ponderados por evidencia verificable. La **producción** solo contabiliza HU aceptadas y liberadas. Los equivalentes de desarrollo son un indicador interno de avance; no son velocidad Scrum, no prueban aceptación y no sustituyen el valor entregado.
 
 ## Cuadro de mando
 
 | Métrica | Definición | Momento de medición | Resultado al corte |
 | --- | --- | --- | --- |
-| Velocidad de desarrollo semanal | Incremento semanal de PHU equivalentes, calculados como `PHU × avance verificable` | Cada cierre semanal | 5 PHU equivalentes en la semana 1 |
-| Avance de desarrollo acumulado | PHU equivalentes desarrollados / PHU comprometidos | Cada cierre semanal | 5 de 27 PHU equivalentes; 18,5 % |
-| Velocidad de entrega a producción | PHU de HU aceptadas y liberadas en la versión del sprint | Cierre del sprint | 0 PHU; Sprint 1 continúa abierto |
+| Avance técnico semanal | Incremento semanal de PHU equivalentes, calculados como `PHU × avance verificable` | Cada cierre semanal | 5 PHU equivalentes en la semana 1 |
+| Burndown de desarrollo | PHU comprometidos menos PHU equivalentes desarrollados | Cada cierre semanal | 22 de 27 PHU equivalentes restantes |
+| Velocidad oficial del sprint | PHU de HU que cumplen la definición de terminado | Cierre del sprint | 0 PHU; resultado provisional |
+| Burndown de producción | PHU comprometidos menos PHU aceptados y liberados | Cada cierre semanal y cierre de sprint | 27 de 27 PHU restantes |
 | Predictibilidad de entrega | PHU liberados / PHU comprometidos | Cierre del sprint | `N/D` hasta el 18 de octubre |
 | Throughput | Número de HU aceptadas | Cierre del sprint | 0 HU |
 | Tiempo de ciclo | Días desde `En curso` hasta `Aceptada` | Por HU aceptada | `N/D` |
@@ -34,15 +35,12 @@ Se administran dos planos complementarios. El **desarrollo** se mide semanalment
 
 ## Velocity chart
 
-La velocidad se observa desde dos perspectivas:
-
-- **velocidad de desarrollo:** progreso construido durante cada semana, expresado en PHU equivalentes;
-- **velocidad de entrega:** PHU aceptados y liberados a producción con la versión del sprint.
+La velocidad se calcula con PHU de historias terminadas conforme a la definición de terminado. Durante un sprint abierto es un resultado **provisional**. Para mostrar actividad semanal sin inflar esa velocidad se publica aparte el avance técnico equivalente.
 
 ```text
-PHU equivalentes acumulados = suma(PHU de la HU × avance verificable de la HU)
-Velocidad de desarrollo semanal = PHU equivalentes del corte - PHU equivalentes del corte anterior
-Velocidad de entrega del sprint = suma(PHU de las HU aceptadas y liberadas)
+PHU equivalentes desarrollados = suma(PHU de la HU × avance verificable de la HU)
+Velocidad oficial del sprint = suma(PHU de las HU terminadas)
+Velocidad liberada a producción = suma(PHU de las HU aceptadas y liberadas)
 ```
 
 ### Cálculo de desarrollo de la semana 1
@@ -53,20 +51,31 @@ Velocidad de entrega del sprint = suma(PHU de las HU aceptadas y liberadas)
 | HU003 | 2 | 50 % | 1,0 |
 | **Total** | **7** | — | **5,0** |
 
-Los otros 20 PHU comprometidos en el Sprint 1 permanecen en backlog y aportan cero al corte.
+Los otros 20 PHU comprometidos en el Sprint 1 permanecen en backlog y aportan cero al indicador interno.
+
+### Perfil de desarrollo — indicador interno, no velocidad oficial
 
 ```mermaid
 xychart-beta
-    title "Sprint 1: velocidad acumulada por corte semanal"
+    title "Sprint 1: PHU equivalentes desarrollados"
     x-axis ["Inicio", "Semana 1"]
-    y-axis "PHU equivalentes" 0 --> 6
+    y-axis "PHU equivalentes acumulados" 0 --> 27
     line [0, 5]
+```
+
+### Perfil de producción — velocidad liberada
+
+```mermaid
+xychart-beta
+    title "Sprint 1: PHU liberados a producción"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "PHU liberados acumulados" 0 --> 27
     line [0, 0]
 ```
 
-En la gráfica, la primera línea representa el desarrollo acumulado y la segunda la entrega acumulada a producción. Al terminar la semana 1 se han desarrollado **5 PHU equivalentes**; todavía se han liberado **0 PHU** porque la versión `v0.1.0` se entrega al cierre del sprint.
+Al terminar la semana 1 se observan **5 PHU equivalentes de desarrollo**, pero la velocidad oficial y la liberada permanecen en **0 PHU** porque ninguna HU cumple todavía la definición de terminado ni se ha publicado `v0.1.0`.
 
-| Corte | Velocidad de desarrollo semanal | Desarrollo acumulado | Entrega acumulada a producción |
+| Corte | Avance técnico semanal | Desarrollo equivalente acumulado | Velocidad liberada a producción |
 | --- | ---: | ---: | ---: |
 | Inicio del Sprint 1 | 0 PHU-eq | 0 PHU-eq | 0 PHU |
 | Fin de la semana 1 | 5 PHU-eq | 5 PHU-eq | 0 PHU |
@@ -82,46 +91,45 @@ xychart-beta
     bar [27, 20, 34]
 ```
 
-Cada semana se agrega un punto a la curva de desarrollo. Al cerrar el sprint se registra además el punto de entrega productiva; los PHU equivalentes no se confunden con PHU aceptados.
+Cada semana se agrega un punto al indicador interno de desarrollo. La velocidad oficial se consolida al cierre con elementos terminados; la curva productiva cambia cuando esos elementos son liberados.
 
 ## Sprint burndown chart
 
-El Sprint 1 va del 5 al 18 de octubre y contiene **diez jornadas hábiles**. La línea ideal avanza únicamente en días hábiles; el sábado 10 y el domingo 11 no consumen una jornada ideal. Los cambios de alcance sí se registran el día en que ocurren.
+Un burndown muestra **trabajo restante** a través del tiempo. Para este corte se toma la planeación vigente y verificable del Project 4: diez HU que suman **27 PHU**. La cifra de 20 PHU pertenecía al Project 2 histórico y se retira de esta medición.
 
-### Línea ideal original
+El Sprint 1 tiene diez jornadas hábiles. Al finalizar la primera semana han transcurrido cinco; por eso el saldo ideal lineal es `27 × (1 - 5/10) = 13,5 PHU`. Solo existen mediciones fiables para el inicio y el cierre semanal; no se inventan valores diarios intermedios.
 
-La línea base original fue de 20 PHU. Cada jornada hábil reduce idealmente 2 PHU y llega a cero al cierre.
-
-```mermaid
-xychart-beta
-    title "Sprint 1: línea ideal original de 20 PHU"
-    x-axis ["05", "06", "07", "08", "09", "12", "13", "14", "15", "16", "18"]
-    y-axis "PHU pendientes" 0 --> 20
-    line [20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 0]
-```
+| Corte verificable | Alcance vigente | Ideal restante | Desarrollo equivalente restante | Producción restante |
+| --- | ---: | ---: | ---: | ---: |
+| Inicio del Sprint 1 | 27 | 27 | 27 | 27 |
+| Fin de la semana 1 | 27 | 13,5 | 22 | 27 |
 
 ```text
-Pendiente ideal del control d = compromiso inicial × (1 - d / 10)
+Burndown de desarrollo = 27 PHU - 5 PHU equivalentes = 22 PHU-eq restantes
+Burndown de producción = 27 PHU - 0 PHU liberados = 27 PHU restantes
 ```
 
-### Saldo real observado
+### Perfil de desarrollo — trabajo técnico equivalente restante
 
 ```mermaid
 xychart-beta
-    title "Sprint 1: PHU pendientes en cortes observados"
-    x-axis ["05/10", "09/10", "10/10", "11/10"]
-    y-axis "PHU pendientes" 0 --> 30
-    bar [20, 25, 27, 27]
+    title "Sprint 1: burndown de desarrollo"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "PHU equivalentes restantes" 0 --> 27
+    line [27, 22]
 ```
 
-| Fecha de corte | Línea ideal original | PHU reales pendientes | Cambio de alcance acumulado | Explicación |
-| --- | ---: | ---: | ---: | --- |
-| 05/10 | 20 | 20 | 0 | Línea base original |
-| 09/10 | 12 | 25 | +5 | HU001 se incorpora al Sprint 1 |
-| 10/10 | 12 | 27 | +7 | HU003 se adelanta al Sprint 1; es sábado y la línea ideal no avanza |
-| 11/10 | 12 | 27 | +7 | Ninguna HU ha sido aceptada; es domingo y la línea ideal no avanza |
+### Perfil de producción — trabajo pendiente de liberar
 
-El crecimiento de 20 a 27 PHU no significa retroceso de ejecución: muestra un **aumento de alcance**. La línea base original se conserva y el cambio se registra por separado para mantener trazabilidad.
+```mermaid
+xychart-beta
+    title "Sprint 1: burndown de producción"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "PHU pendientes de liberar" 0 --> 27
+    line [27, 27]
+```
+
+El primer perfil usa el avance verificable como aproximación interna mientras no exista un campo diario de trabajo restante por tarea. El segundo es el burndown estricto de entrega: no disminuye hasta que una HU esté terminada, aceptada y liberada. Ninguno de los dos modifica el alcance vigente de 27 PHU.
 
 ## Release burndown chart
 
@@ -178,16 +186,27 @@ Valor entregado a producción = suma(valor de las HU aceptadas y liberadas)
 | HU003 | 5 | 50 % | 2,5 |
 | **Total** | **10** | — | **6,5** |
 
+### Perfil de desarrollo — valor equivalente construido
+
 ```mermaid
 xychart-beta
-    title "Sprint 1: valor acumulado por corte semanal"
+    title "Sprint 1: valor desarrollado"
     x-axis ["Inicio", "Semana 1"]
-    y-axis "Puntos de valor" 0 --> 10
+    y-axis "Puntos de valor acumulados" 0 --> 32
     line [0, 6.5]
+```
+
+### Perfil de producción — valor liberado
+
+```mermaid
+xychart-beta
+    title "Sprint 1: valor liberado a producción"
+    x-axis ["Inicio", "Semana 1"]
+    y-axis "Puntos de valor liberados" 0 --> 32
     line [0, 0]
 ```
 
-La primera línea representa el valor desarrollado acumulado y la segunda el valor entregado a producción. Al corte se han desarrollado **6,5 puntos**, equivalentes al **20,3 %** de los 32 puntos planificados para el Sprint 1; la entrega productiva permanece en **0 puntos** hasta liberar la versión del sprint.
+Al corte se observan **6,5 puntos equivalentes desarrollados**, equivalentes al **20,3 %** de los 32 puntos planificados para el Sprint 1; el valor productivo permanece en **0 puntos** hasta aceptar y liberar las HU.
 
 | Corte | Valor desarrollado semanal | Desarrollo acumulado | Valor acumulado en producción |
 | --- | ---: | ---: | ---: |
@@ -268,4 +287,11 @@ Estas cifras pueden ayudar a investigar un problema, pero no representan por sí
 
 ## Regla de actualización
 
-En cada corte semanal se actualizan PHU equivalentes, velocidad de desarrollo y valor desarrollado. Al cierre de cada sprint se registran por separado PHU y valor aceptados/liberados, predictibilidad y throughput. Las proyecciones permanecen separadas y rotuladas para que nunca se confundan con resultados obtenidos.
+En cada corte semanal se actualizan PHU equivalentes, burndown de desarrollo y valor desarrollado. Al cierre de cada sprint se registran por separado velocidad oficial, PHU y valor aceptados/liberados, predictibilidad y throughput. Las proyecciones permanecen separadas y rotuladas para que nunca se confundan con resultados obtenidos.
+
+## Referencias metodológicas
+
+- [Burndown and burnup guidance — Microsoft Learn](https://learn.microsoft.com/en-us/azure/devops/report/dashboards/burndown-guidance?view=azure-devops): el burndown se construye con trabajo restante y requiere una definición consistente del alcance.
+- [Agile burndown chart tutorial — Atlassian](https://www.atlassian.com/agile/tutorials/burndown-charts): el eje vertical representa esfuerzo restante; un burnup es más apropiado cuando se desea destacar cambios de alcance.
+- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html): solo el trabajo que satisface la definición de terminado forma parte del incremento.
+- [Moving Beyond Velocity — Scrum.org](https://www.scrum.org/resources/blog/moving-beyond-velocity): la velocidad sirve para previsión y no debe confundirse con valor o productividad individual.

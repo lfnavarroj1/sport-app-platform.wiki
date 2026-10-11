@@ -65,7 +65,7 @@ xychart-beta
     bar [27, 20, 34, 19]
 ```
 
-HU001 se trasladó de Sprint 2 a Sprint 1 porque comenzó el 9 de octubre y produjo evidencia CI durante esa ventana. HU003 se trasladó de Sprint 3 a Sprint 1 el 10 de octubre porque la autenticación web y móvil habilita los recorridos protegidos de las demás HU. En conjunto, los movimientos agregaron 7 PHU a la línea base de 20 PHU del Sprint 1: 5 retirados de Sprint 2 y 2 de Sprint 3. El backlog total no cambió. Al corte del 11 de octubre, HU001 está `En revisión` con 80 % de avance verificable y HU003 está `En curso` con 50 %; ninguna está aceptada. Ningún estado `Done` del tablero anterior fue copiado.
+HU001 se trasladó de Sprint 2 a Sprint 1 porque comenzó el 9 de octubre y produjo evidencia CI durante esa ventana. HU003 se trasladó de Sprint 3 a Sprint 1 el 10 de octubre porque la autenticación web y móvil habilita los recorridos protegidos de las demás HU. La planeación vigente del Project 4 quedó congelada para este corte con **27 PHU** en Sprint 1. La cifra de 20 PHU pertenecía a la distribución histórica del Project 2 y no se utiliza como línea inicial del burndown de la reimplementación. Al corte del 11 de octubre, HU001 está `En revisión` con 80 % de avance verificable y HU003 está `En curso` con 50 %; ninguna está aceptada.
 
 ## Planeación operativa
 
