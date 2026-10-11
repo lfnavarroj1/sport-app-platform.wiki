@@ -104,6 +104,11 @@ El Sprint 1 tiene diez jornadas hábiles. Al finalizar la primera semana han tra
 | Inicio del Sprint 1 | 27 | 27 | 27 | 27 |
 | Fin de la semana 1 | 27 | 13,5 | 22 | 27 |
 
+| Perfil | Esperado al corte | Real al corte | Desviación `real - esperado` | Estado |
+| --- | ---: | ---: | ---: | --- |
+| Desarrollo | 13,5 PHU restantes | 22 PHU-eq restantes | +8,5 | **Atrasado**: queda más trabajo que el esperado |
+| Producción | 27 PHU pendientes | 27 PHU pendientes | 0 | **En fecha**: la liberación está programada para el cierre del sprint |
+
 ```text
 Burndown de desarrollo = 27 PHU - 5 PHU equivalentes = 22 PHU-eq restantes
 Burndown de producción = 27 PHU - 0 PHU liberados = 27 PHU restantes
@@ -116,8 +121,11 @@ xychart-beta
     title "Sprint 1: burndown de desarrollo"
     x-axis ["Inicio", "Semana 1"]
     y-axis "PHU equivalentes restantes" 0 --> 27
+    line [27, 13.5]
     line [27, 22]
 ```
+
+**Lectura de curvas:** primera línea, saldo esperado; segunda línea, saldo real. En la semana 1 la curva real termina 8,5 PHU-eq por encima de la esperada, por lo que el desarrollo está **atrasado** frente al ritmo lineal.
 
 ### Perfil de producción — trabajo pendiente de liberar
 
@@ -127,9 +135,12 @@ xychart-beta
     x-axis ["Inicio", "Semana 1"]
     y-axis "PHU pendientes de liberar" 0 --> 27
     line [27, 27]
+    line [27, 27]
 ```
 
-El primer perfil usa el avance verificable como aproximación interna mientras no exista un campo diario de trabajo restante por tarea. El segundo es el burndown estricto de entrega: no disminuye hasta que una HU esté terminada, aceptada y liberada. Ninguno de los dos modifica el alcance vigente de 27 PHU.
+**Lectura de curvas:** primera línea, saldo esperado; segunda línea, saldo real. Ambas coinciden porque la política programa una única liberación al final del sprint; al corte, producción está **en fecha**, no adelantada ni atrasada.
+
+El primer perfil usa el avance verificable como aproximación interna mientras no exista un campo diario de trabajo restante por tarea. El segundo sigue el calendario real de entrega: permanece plano durante el sprint y debe bajar de 27 a 0 al liberar la versión `v0.1.0` al cierre. Ninguno de los dos modifica el alcance vigente de 27 PHU.
 
 ## Release burndown chart
 

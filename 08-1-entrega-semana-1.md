@@ -40,7 +40,7 @@ Estados utilizados:
 | Ejecución de pruebas | 10 | **Parcial:** pruebas verificadas en backend y frontend; recorrido móvil y aceptación E2E vertical pendientes | [3.5](#35-ejecución-de-pruebas--10-puntos) |
 | Peer review | Opcional | **No demostrado:** no hay revisión registrada por una persona distinta del autor | [3.6](#36-peer-review--opcional) |
 | Revisión automática de código | Opcional | **Verificado:** controles automáticos verdes en backend y frontend | [3.7](#37-revisión-automática-de-código--opcional) |
-| Burndown chart | 5 | **Derivado:** desarrollo con 22 PHU-eq restantes; producción con 27 PHU pendientes | [4.1](#41-burndown-chart--5-puntos) |
+| Burndown chart | 5 | **Derivado:** desarrollo atrasado 8,5 PHU-eq frente al ideal; producción en fecha para la liberación al cierre | [4.1](#41-burndown-chart--5-puntos) |
 | Velocity chart | 5 | **Derivado:** 5 PHU equivalentes como avance interno; velocidad oficial provisional de 0 PHU terminados | [4.2](#42-velocity-chart--5-puntos) |
 | Value chart | 5 | **Derivado:** 6,5 puntos de valor desarrollados; 0 entregados a producción | [4.3](#43-value-chart--5-puntos) |
 | Tablero del Proyecto | 15 | **Verificado:** 52 elementos, incluidos 40 HU con responsable, PHU, valor y planeación | [5](#5-tablero-del-proyecto--15-puntos) |
@@ -220,6 +220,11 @@ El Sprint 1 tiene diez jornadas hábiles. Al cierre de la primera semana han tra
 | Inicio del Sprint 1 | 27 | 27 | 27 | 27 |
 | Fin de la semana 1 | 27 | 13,5 | 22 | 27 |
 
+| Perfil | Esperado al corte | Real al corte | Desviación `real - esperado` | Estado |
+| --- | ---: | ---: | ---: | --- |
+| Desarrollo | 13,5 PHU restantes | 22 PHU-eq restantes | +8,5 | **Atrasado** |
+| Producción | 27 PHU pendientes | 27 PHU pendientes | 0 | **En fecha**; la liberación ocurre al cerrar el sprint |
+
 No existe un registro diario confiable para reconstruir los días intermedios; por tanto, no se inventan puntos para el 6, 7, 8, 9 o 10 de octubre.
 
 #### Perfil de desarrollo
@@ -229,10 +234,11 @@ xychart-beta
     title "Sprint 1: burndown de desarrollo"
     x-axis ["Inicio", "Semana 1"]
     y-axis "PHU equivalentes restantes" 0 --> 27
+    line [27, 13.5]
     line [27, 22]
 ```
 
-Los 22 PHU equivalentes restantes resultan de `27 - 5`. Los 5 PHU desarrollados son una aproximación interna basada en evidencia verificable; no significan que las HU estén aceptadas.
+La primera curva es la esperada (`27 → 13,5`) y la segunda es la real (`27 → 22`). Los 22 PHU equivalentes restantes resultan de `27 - 5`. La curva real queda **8,5 PHU-eq por encima** de la esperada; por tanto, el desarrollo está **atrasado** frente al ritmo lineal. Los 5 PHU desarrollados son una aproximación interna basada en evidencia verificable; no significan que las HU estén aceptadas.
 
 #### Perfil de producción
 
@@ -242,9 +248,10 @@ xychart-beta
     x-axis ["Inicio", "Semana 1"]
     y-axis "PHU pendientes de liberar" 0 --> 27
     line [27, 27]
+    line [27, 27]
 ```
 
-El saldo productivo continúa en 27 PHU porque ninguna HU ha sido aceptada y liberada. Consulte la explicación completa en [Métricas y gráficos — Sprint burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#sprint-burndown-chart).
+La primera curva es la esperada y la segunda es la real. Ambas coinciden en 27 PHU porque la política programa la liberación al final del sprint; por ello producción está **en fecha al corte**. La curva esperada deberá bajar a cero al publicar `v0.1.0` el 18 de octubre. Consulte la explicación completa en [Métricas y gráficos — Sprint burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#sprint-burndown-chart).
 
 ### 4.2 Velocity chart — 5 puntos
 
