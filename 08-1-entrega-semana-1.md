@@ -18,17 +18,36 @@
 | Repositorio integrador | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
 | Tablero | [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4) |
 
-## 2. Resumen de la rúbrica
+## 2. Trazabilidad de la rúbrica
 
-Esta página organiza la evidencia en el mismo orden de los criterios de revisión. El estado documental no constituye una calificación; los puntos los asigna el evaluador.
+Esta página sigue exactamente el orden de los criterios de revisión. Los puntos de la segunda columna son el valor máximo definido por la rúbrica, **no una autoevaluación ni una calificación obtenida**.
 
-| Grupo evaluado | Puntos de la rúbrica | Estado al corte | Sección |
+Estados utilizados:
+
+- **Verificado:** existe evidencia directa consultable en GitHub Project, un pull request o una ejecución de GitHub Actions.
+- **Derivado:** el resultado se calcula con datos verificados y se muestra la fórmula.
+- **Documentado:** existe una política o diseño, pero todavía no se ha ejecutado el recorrido completo.
+- **Parcial:** existe evidencia para una parte del alcance y se declaran las brechas.
+- **Pendiente:** no existe aún una evidencia entregable; no se afirma cumplimiento.
+- **No demostrado:** no existe la evidencia independiente requerida y no se reclama el criterio opcional.
+
+| Criterio de revisión | Puntos máximos | Estado al corte | Evidencia en esta entrega |
 | --- | ---: | --- | --- |
-| Configuración del ambiente de trabajo DevOps | 55 | Parcialmente demostrada: backend en CI; automatización de plataforma, web y móvil todavía incompleta | [Sección 3](#3-configuración-del-ambiente-de-trabajo-devops--55-puntos) |
-| Evidencias de avance semanal | 15 | Gráficos disponibles; ninguna HU aceptada todavía | [Sección 4](#4-evidencias-de-avance-semanal--15-puntos) |
-| Tablero del proyecto | 15 | Configurado y poblado en GitHub Projects | [Sección 5](#5-tablero-del-proyecto--15-puntos) |
-| Video con evidencias | 15 | Pendiente de adjuntar | [Sección 6](#6-video-con-evidencias--15-puntos) |
-| **Total** | **100** | **Entrega en curso** | — |
+| Parametrización de integración continua / despliegue continuo | 10 | **Parcial:** CI verificada en backend y frontend; móvil, release integrada y despliegue productivo pendientes | [3.1](#31-parametrización-de-integración-y-despliegue-continuo--10-puntos) |
+| Sprint Backlog y asignación por integrante | 10 | **Verificado:** 10 HU, 27 PHU y 32 puntos de valor en Sprint 1; las 40 HU tienen responsable | [3.2](#32-sprint-backlog-y-asignación-por-integrante--10-puntos) |
+| Commits / pull requests | 15 | **Verificado:** PR fusionados y trazables en backend, frontend y plataforma | [3.3](#33-commits-y-pull-requests--15-puntos) |
+| Flujo de trabajo y estrategia de versionamiento | 10 | **Parcial:** flujo `feature/*` → `develop` demostrado; cierre `release/*` → `main` → tag aún no ejecutado | [3.4](#34-flujo-de-trabajo-y-estrategia-de-versionamiento--10-puntos) |
+| Ejecución de pruebas | 10 | **Parcial:** pruebas verificadas en backend y frontend; recorrido móvil y aceptación E2E vertical pendientes | [3.5](#35-ejecución-de-pruebas--10-puntos) |
+| Peer review | Opcional | **No demostrado:** no hay revisión registrada por una persona distinta del autor | [3.6](#36-peer-review--opcional) |
+| Revisión automática de código | Opcional | **Verificado:** controles automáticos verdes en backend y frontend | [3.7](#37-revisión-automática-de-código--opcional) |
+| Burndown chart | 5 | **Documentado:** corte semanal consistente con el registro de alcance; no equivale a HU aceptadas | [4.1](#41-burndown-chart--5-puntos) |
+| Velocity chart | 5 | **Derivado:** 5 PHU equivalentes desarrollados; 0 PHU entregados a producción | [4.2](#42-velocity-chart--5-puntos) |
+| Value chart | 5 | **Derivado:** 6,5 puntos de valor desarrollados; 0 entregados a producción | [4.3](#43-value-chart--5-puntos) |
+| Tablero del Proyecto | 15 | **Verificado:** 52 elementos, incluidos 40 HU con responsable, PHU, valor y planeación | [5](#5-tablero-del-proyecto--15-puntos) |
+| Video con evidencias | 15 | **Pendiente:** no existe enlace publicado ni acceso comprobado | [6](#6-video-con-evidencias--15-puntos) |
+| **Total obligatorio** | **100** | **Entrega en curso; no se calcula una nota propia** | — |
+
+> **Regla de veracidad:** una política documentada no se presenta como ejecución; un PR fusionado no implica por sí mismo que la HU esté aceptada; el avance ponderado no se presenta como entrega productiva; y todo elemento pendiente permanece visible.
 
 ## 3. Configuración del ambiente de trabajo DevOps — 55 puntos
 
@@ -40,7 +59,7 @@ Esta página organiza la evidencia en el mismo orden de los criterios de revisi�
 | Política de despliegue | Un push o merge a `develop` no despliega GCP; desarrollo se ejecuta localmente | Documentada | [Eventos de integración y despliegue](06-6-integracion-continua-y-releases#qué-ocurre-con-un-push) · [Vista de despliegue](06-3-vista-de-despliegue#flujo-de-entrega-previsto) · [Arquitectura local](06-7-infraestructura-terraform#arquitectura-local) |
 | Release por componente | Backend, frontend y móvil conservan versiones independientes | Documentada; automatización pendiente | [Flujo Git por repositorio](06-6-integracion-continua-y-releases#flujo-git-por-repositorio) · [Desde dónde se libera](06-6-integracion-continua-y-releases#desde-dónde-se-libera) · [Repositorios y versiones](06-arquitectura-de-la-solucion#repositorios-y-versiones) |
 | Release integrada | `sport-app-platform` debe seleccionar tags, commits y digests compatibles | Diseño terminado; workflow pendiente | [Release completa](06-6-integracion-continua-y-releases#release-completa) · [Versiones visibles y verificables](06-6-integracion-continua-y-releases#versiones-visibles-y-verificables) · [Infraestructura Terraform: ubicación y alcance](06-7-infraestructura-terraform#ubicación-y-alcance) |
-| Infraestructura como código | Terraform local y GCP validado en el PR de plataforma | Demostrada sin aplicar producción | [Flujo de validación Terraform](06-7-infraestructura-terraform#flujo-de-validación) · [Ambientes vigentes](06-7-infraestructura-terraform#ambientes-vigentes) · [PR plataforma #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) |
+| Infraestructura como código | El PR de plataforma declara ejecución local de `terraform validate` y `terraform test`; GitHub no registra checks automáticos asociados a ese PR | Evidencia manual declarada; automatización y aplicación productiva pendientes | [Flujo de validación Terraform](06-7-infraestructura-terraform#flujo-de-validación) · [Ambientes vigentes](06-7-infraestructura-terraform#ambientes-vigentes) · [PR plataforma #41](https://github.com/lfnavarroj1/sport-app-platform/pull/41) |
 
 Referencias complementarias:
 
@@ -150,7 +169,7 @@ flowchart LR
     M --> H[hotfix si aplica]
 ```
 
-Reglas demostrables:
+Reglas acordadas:
 
 - `main` representa versiones liberadas; `develop`, integración del siguiente incremento.
 - Cada HU se implementa mediante tareas técnicas por repositorio sin duplicar sus PHU o valor.
@@ -159,7 +178,7 @@ Reglas demostrables:
 - Cada componente conserva su SemVer; la plataforma registra la combinación compatible.
 - El tag se crea desde `main` después de aceptar la release, no desde una rama de trabajo.
 
-Evidencia: [Integración continua y releases](06-6-integracion-continua-y-releases) y los PR de la sección anterior.
+Evidencia: [Integración continua y releases](06-6-integracion-continua-y-releases) y los PR de la sección anterior. Los PR demuestran el recorrido de ramas de trabajo hacia `develop`; al 11 de octubre todavía no existe evidencia de una rama `release/*`, un merge de release a `main` ni el tag `v0.1.0`.
 
 ### 3.5 Ejecución de pruebas — 10 puntos
 
@@ -171,8 +190,8 @@ Evidencia: [Integración continua y releases](06-6-integracion-continua-y-releas
 | Última ejecución CI frontend | [PR #7, ejecución 38175510224](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/38175510224) |
 | Pruebas frontend aprobadas | 167 de 167 |
 | Cobertura frontend | 98,07 % sentencias; 92,67 % ramas |
-| Umbral de cobertura | 80 % |
-| Vulnerabilidades bloqueantes | 0 en la ejecución registrada |
+| Umbral de cobertura | Backend: 80 % ratificado; frontend: umbral formal pendiente de ratificar |
+| Controles de seguridad | Jobs `security` y `secrets` del backend, y `security` del frontend, terminados correctamente en las ejecuciones enlazadas |
 | E2E vertical de HU001 | Pendiente; 0 de 1 recorrido crítico aceptado |
 | Evidencia web y móvil | Web verificada en CI; móvil pendiente |
 
@@ -192,13 +211,14 @@ El backend ejecuta automáticamente Ruff, mypy estricto, Bandit, `pip-audit`, Gi
 
 ### 4.1 Burndown chart — 5 puntos
 
-| Corte | Ideal pendiente | Real pendiente | Cambio de alcance | Lectura |
+| Corte | Ideal pendiente | Real pendiente | Cambio acumulado de alcance | Lectura |
 | --- | ---: | ---: | ---: | --- |
 | 05/10 | 20 | 20 | 0 | Línea base |
 | 09/10 | 12 | 25 | +5 | Se incorporó HU001 |
-| 10/10 | 10 | 27 | +2 | Se adelantó HU003 |
+| 10/10 | 12 | 27 | +7 | Se adelantó HU003; no se reduce la línea ideal durante el fin de semana |
+| 11/10 | 12 | 27 | +7 | Corte de la semana 1 sin HU aceptadas |
 
-La gráfica canónica está en [Sprint burndown chart](04-metricas-y-graficos#sprint-burndown-chart). El trabajo parcial no reduce PHU: una HU descuenta puntos únicamente cuando es aceptada.
+La gráfica canónica está en [Sprint burndown chart](04-metricas-y-graficos#sprint-burndown-chart). Estos cortes proceden del registro documental semanal; no se presentan como un historial reconstruido automáticamente por GitHub. El trabajo parcial no reduce PHU: una HU descuenta puntos únicamente cuando es aceptada.
 
 ### 4.2 Velocity chart — 5 puntos
 
@@ -261,7 +281,7 @@ El seguimiento operativo se realiza en [SportApp Platform](https://github.com/us
 | Valor de negocio | 100 puntos distribuidos |
 | Estado y avance verificable | HU001 en revisión al 80 %; HU003 en curso al 50 %; las demás en backlog |
 | Evidencia técnica | PR vinculados sin crear PHU ni valor adicionales; los equivalentes se calculan únicamente desde las HU padre |
-| Estado del Sprint 1 | `AT_RISK`: 27 PHU pendientes y ninguna HU aceptada |
+| Lectura del Sprint 1 | 27 PHU pendientes y ninguna HU aceptada; es un cálculo del corte, no un campo denominado `AT_RISK` en Project |
 
 Campos mínimos que debe mostrar la grabación del tablero: `HU`, título, responsable, estado, sprint, PHU, valor, avance verificable, fechas, repositorios afectados y evidencia.
 
@@ -316,9 +336,9 @@ No debe marcarse este criterio como entregado hasta comprobar que el enlace func
 
 ## 9. Lista de cierre
 
-- [ ] Incorporar en cada criterio las imágenes seleccionadas por el responsable de la entrega.
+- [ ] Incorporar las imágenes adicionales que el responsable de la entrega seleccione para los criterios que requieran demostración visual.
 - [ ] Verificar que ninguna captura exponga secretos, tokens o información personal innecesaria.
-- [ ] Registrar el corte final del burndown del 11 de octubre.
+- [x] Registrar el corte semanal del burndown del 11 de octubre.
 - [ ] Confirmar que todos los enlaces de PR y CI sean accesibles.
 - [ ] Grabar y publicar el video siguiendo el guion de la sección 6.
 - [ ] Sustituir `Pendiente de adjuntar` por el enlace verificable del video.

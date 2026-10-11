@@ -37,7 +37,7 @@ SportApp es desarrollado individualmente por Luis Felipe Navarro Julio. Docentes
 | Planeación vigente | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU sin asignar |
 | Responsable | 40 de 40 HU asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
 | Incrementos verticales aceptados en el ciclo actual | 0 HU, 0 PHU y 0 puntos de valor |
-| Evidencia funcional actual | HU001 y HU003 al 50 % (`En curso`). HU003 tiene backend/BFF integrados y web autenticada, pero navegación por actor, móvil y E2E permanecen pendientes. |
+| Evidencia funcional actual | HU001 en revisión al 80 % y HU003 en curso al 50 %. Backend y navegación web por actor están integrados; permanecen pendientes la adopción web del contrato vigente, móvil, E2E vertical y aceptación. |
 | Calidad verificada | Backend: 157 pruebas; 96,9 % de sentencias y 89,2 % de ramas en CI |
 
 `N/D` significa que la medición no ha ocurrido o no tiene evidencia suficiente; no significa cero.

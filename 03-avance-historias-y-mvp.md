@@ -29,7 +29,7 @@ El detalle operativo se administra en el proyecto [SportApp Platform](https://gi
 | Avance verificable de HU003 | 50 % |
 | PR técnicos en el tablero | 7 — todos fusionados y asignados a `lfnavarroj1` |
 | HU con responsable | 40 de 40, asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
-| Estado del Sprint 1 | `AT_RISK` — 27 PHU pendientes al corte |
+| Lectura del Sprint 1 | 27 PHU pendientes al corte y ninguna HU aceptada; es una lectura calculada, no un estado del Project |
 
 ```mermaid
 pie showData
