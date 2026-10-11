@@ -223,40 +223,13 @@ El alcance verificable es de **27 PHU**. La trayectoria esperada para las dos se
 | Fin semana 1 | 13,5 | 22 | +8,5 | **Atrasado** |
 | Fin semana 2 | 0 | `N/D` | `N/D` | Corte futuro |
 
-**Trayectoria esperada para las dos semanas**
+**Trayectoria esperada y avance real**
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb"
----
-xychart-beta
-    title "Burndown desarrollo: plan completo del Sprint 1"
-    x-axis ["Inicio", "Fin semana 1", "Fin semana 2"]
-    y-axis "PHU equivalentes restantes" 0 --> 27
-    line "Avance esperado" [27, 13.5, 0]
-```
+![Burndown de desarrollo del Sprint 1 con avance esperado y real](assets/entregas/semana-01/burndown-desarrollo-sprint1.svg)
 
-**Comparación esperada–real al corte**
+*Figura. La curva azul muestra el avance esperado de las dos semanas (`27 → 13,5 → 0`) y la curva roja el avance real disponible (`27 → 22`). La curva real termina en semana 1 porque todavía no existe un resultado de semana 2.*
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb, #dc2626"
----
-xychart-beta
-    title "Burndown desarrollo: cierre de semana 1"
-    x-axis ["Inicio", "Fin semana 1"]
-    y-axis "PHU equivalentes restantes" 0 --> 27
-    line "Avance esperado" [27, 13.5]
-    line "Avance real" [27, 22]
-```
-
-La leyenda sobre la gráfica identifica **Avance esperado** y **Avance real**. Como la curva real conserva 8,5 PHU-eq más que la esperada, el desarrollo está **atrasado**. No se inventa el valor real de la semana 2.
+Como la curva real conserva 8,5 PHU-eq más que la esperada, el desarrollo está **atrasado**. Se conserva una sola gráfica y no se inventa el valor real futuro.
 
 #### Producción — proyecto completo, entrega por sprint
 

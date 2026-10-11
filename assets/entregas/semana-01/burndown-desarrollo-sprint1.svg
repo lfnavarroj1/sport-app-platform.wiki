@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Burndown de desarrollo del Sprint 1</title>
+  <desc id="desc">La curva azul muestra el avance esperado de 27 a 0 PHU durante dos semanas. La curva roja muestra el avance real desde 27 hasta 22 PHU equivalentes al finalizar la semana 1.</desc>
+  <rect width="960" height="560" fill="#ffffff" rx="12"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Burndown de desarrollo — Sprint 1</text>
+  <text x="480" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">Trabajo restante durante las dos semanas del sprint</text>
+
+  <line x1="260" y1="94" x2="315" y2="94" stroke="#2563eb" stroke-width="4"/>
+  <text x="325" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance esperado</text>
+  <line x1="510" y1="94" x2="565" y2="94" stroke="#dc2626" stroke-width="4"/>
+  <text x="575" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance real al corte</text>
+
+  <line x1="105" y1="130" x2="105" y2="455" stroke="#374151" stroke-width="2"/>
+  <line x1="105" y1="455" x2="850" y2="455" stroke="#374151" stroke-width="2"/>
+
+  <line x1="105" y1="135" x2="850" y2="135" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="105" y1="295" x2="850" y2="295" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="105" y1="455" x2="850" y2="455" stroke="#d1d5db" stroke-width="1"/>
+  <line x1="105" y1="130" x2="105" y2="455" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="477" y1="130" x2="477" y2="455" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="850" y1="130" x2="850" y2="455" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="88" y="140" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">27</text>
+  <text x="88" y="300" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">13,5</text>
+  <text x="88" y="460" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">0</text>
+  <text x="28" y="295" transform="rotate(-90 28 295)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">PHU equivalentes restantes</text>
+
+  <text x="105" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#374151">Inicio</text>
+  <text x="477" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#374151">Fin semana 1</text>
+  <text x="850" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#374151">Fin semana 2</text>
+
+  <polyline points="105,135 477,295 850,455" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="105" cy="135" r="7" fill="#2563eb"/>
+  <circle cx="477" cy="295" r="7" fill="#2563eb"/>
+  <circle cx="850" cy="455" r="7" fill="#2563eb"/>
+  <text x="490" y="282" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">13,5 esperado</text>
+
+  <polyline points="105,135 477,194" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="105" cy="135" r="7" fill="#dc2626"/>
+  <circle cx="477" cy="194" r="8" fill="#dc2626"/>
+  <text x="493" y="188" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">22 real</text>
+
+  <rect x="285" y="510" width="390" height="34" rx="7" fill="#fee2e2" stroke="#fecaca"/>
+  <text x="480" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#991b1b">Estado al corte: atrasado en 8,5 PHU-eq</text>
+</svg>

@@ -103,40 +103,13 @@ El burndown de desarrollo usa el alcance vigente del Sprint 1: diez HU que suman
 | Fin de la semana 1 | 13,5 | 22 | +8,5 | **Atrasado** |
 | Fin de la semana 2 | 0 | `N/D` | `N/D` | Corte futuro |
 
-### Desarrollo — trayectoria esperada de las dos semanas
+### Desarrollo — trayectoria esperada y avance real
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb"
----
-xychart-beta
-    title "Burndown desarrollo: plan completo del Sprint 1"
-    x-axis ["Inicio", "Fin semana 1", "Fin semana 2"]
-    y-axis "PHU equivalentes restantes" 0 --> 27
-    line "Avance esperado" [27, 13.5, 0]
-```
+![Burndown de desarrollo del Sprint 1 con avance esperado y real](assets/entregas/semana-01/burndown-desarrollo-sprint1.svg)
 
-### Desarrollo — avance esperado frente al real al corte
+*Figura. La curva azul representa el avance esperado completo de las dos semanas (`27 → 13,5 → 0`). La curva roja representa el avance real disponible (`27 → 22`) y termina en el corte de la semana 1; no se prolonga hacia la semana 2 porque ese dato aún no existe.*
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb, #dc2626"
----
-xychart-beta
-    title "Burndown desarrollo: comparación al cierre de semana 1"
-    x-axis ["Inicio", "Fin semana 1"]
-    y-axis "PHU equivalentes restantes" 0 --> 27
-    line "Avance esperado" [27, 13.5]
-    line "Avance real" [27, 22]
-```
-
-La leyenda aparece sobre la gráfica: azul representa **Avance esperado** y rojo **Avance real**. Como la curva real conserva 8,5 PHU-eq más que la esperada, el desarrollo está **atrasado**. El dato real usa avance verificable como aproximación interna mientras no exista trabajo restante diario por tarea; no equivale a HU aceptadas.
+Como la curva real conserva 8,5 PHU-eq más que la esperada al cierre de la semana 1, el desarrollo está **atrasado**. El avance real usa evidencia verificable como aproximación interna mientras no exista trabajo restante diario por tarea; no equivale a HU aceptadas.
 
 ## Release burndown chart
 
