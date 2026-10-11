@@ -40,7 +40,7 @@ Estados utilizados:
 | Ejecución de pruebas | 10 | **Parcial:** pruebas verificadas en backend y frontend; recorrido móvil y aceptación E2E vertical pendientes | [3.5](#35-ejecución-de-pruebas--10-puntos) |
 | Peer review | Opcional | **No demostrado:** no hay revisión registrada por una persona distinta del autor | [3.6](#36-peer-review--opcional) |
 | Revisión automática de código | Opcional | **Verificado:** controles automáticos verdes en backend y frontend | [3.7](#37-revisión-automática-de-código--opcional) |
-| Burndown chart | 5 | **Derivado:** desarrollo atrasado 8,5 PHU-eq frente al ideal; producción en fecha para la liberación al cierre | [4.1](#41-burndown-chart--5-puntos) |
+| Burndown chart | 5 | **Derivado:** desarrollo atrasado 8,5 PHU-eq; producción en fecha sobre el backlog completo de 100 PHU | [4.1](#41-burndown-chart--5-puntos) |
 | Velocity chart | 5 | **Derivado:** 5 PHU equivalentes como avance interno; velocidad oficial provisional de 0 PHU terminados | [4.2](#42-velocity-chart--5-puntos) |
 | Value chart | 5 | **Derivado:** 6,5 puntos de valor desarrollados; 0 entregados a producción | [4.3](#43-value-chart--5-puntos) |
 | Tablero del Proyecto | 15 | **Verificado:** 52 elementos, incluidos 40 HU con responsable, PHU, valor y planeación | [5](#5-tablero-del-proyecto--15-puntos) |
@@ -211,47 +211,99 @@ El backend ejecuta automáticamente Ruff, mypy estricto, Bandit, `pip-audit`, Gi
 
 ### 4.1 Burndown chart — 5 puntos
 
-El burndown representa trabajo restante. La base verificable es la planeación vigente del Project 4: diez HU que suman **27 PHU**. Los 20 PHU que aparecían antes pertenecían al Project 2 histórico y no corresponden a la línea inicial de esta reimplementación.
+Se presentan dos alcances distintos: desarrollo mide el Sprint 1 completo, mientras producción mide las entregas acumuladas de todo el proyecto.
 
-El Sprint 1 tiene diez jornadas hábiles. Al cierre de la primera semana han transcurrido cinco, por lo que la referencia ideal es `27 × (1 - 5/10) = 13,5 PHU`.
+#### Desarrollo — Sprint 1 completo, dos semanas
 
-| Corte verificable | Alcance vigente | Ideal restante | Desarrollo equivalente restante | Producción restante |
-| --- | ---: | ---: | ---: | ---: |
-| Inicio del Sprint 1 | 27 | 27 | 27 | 27 |
-| Fin de la semana 1 | 27 | 13,5 | 22 | 27 |
+El alcance verificable es de **27 PHU**. La trayectoria esperada para las dos semanas es `27 → 13,5 → 0`. Al cierre de la semana 1 quedan realmente 22 PHU-eq.
 
-| Perfil | Esperado al corte | Real al corte | Desviación `real - esperado` | Estado |
+| Corte | Esperado restante | Real restante | Desviación | Estado |
 | --- | ---: | ---: | ---: | --- |
-| Desarrollo | 13,5 PHU restantes | 22 PHU-eq restantes | +8,5 | **Atrasado** |
-| Producción | 27 PHU pendientes | 27 PHU pendientes | 0 | **En fecha**; la liberación ocurre al cerrar el sprint |
+| Inicio | 27 | 27 | 0 | En fecha |
+| Fin semana 1 | 13,5 | 22 | +8,5 | **Atrasado** |
+| Fin semana 2 | 0 | `N/D` | `N/D` | Corte futuro |
 
-No existe un registro diario confiable para reconstruir los días intermedios; por tanto, no se inventan puntos para el 6, 7, 8, 9 o 10 de octubre.
-
-#### Perfil de desarrollo
+**Trayectoria esperada para las dos semanas**
 
 ```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
 xychart-beta
-    title "Sprint 1: burndown de desarrollo"
-    x-axis ["Inicio", "Semana 1"]
+    title "Burndown desarrollo: plan completo del Sprint 1"
+    x-axis ["Inicio", "Fin semana 1", "Fin semana 2"]
     y-axis "PHU equivalentes restantes" 0 --> 27
-    line [27, 13.5]
-    line [27, 22]
+    line "Avance esperado" [27, 13.5, 0]
 ```
 
-La primera curva es la esperada (`27 → 13,5`) y la segunda es la real (`27 → 22`). Los 22 PHU equivalentes restantes resultan de `27 - 5`. La curva real queda **8,5 PHU-eq por encima** de la esperada; por tanto, el desarrollo está **atrasado** frente al ritmo lineal. Los 5 PHU desarrollados son una aproximación interna basada en evidencia verificable; no significan que las HU estén aceptadas.
-
-#### Perfil de producción
+**Comparación esperada–real al corte**
 
 ```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb, #dc2626"
+---
 xychart-beta
-    title "Sprint 1: burndown de producción"
-    x-axis ["Inicio", "Semana 1"]
-    y-axis "PHU pendientes de liberar" 0 --> 27
-    line [27, 27]
-    line [27, 27]
+    title "Burndown desarrollo: cierre de semana 1"
+    x-axis ["Inicio", "Fin semana 1"]
+    y-axis "PHU equivalentes restantes" 0 --> 27
+    line "Avance esperado" [27, 13.5]
+    line "Avance real" [27, 22]
 ```
 
-La primera curva es la esperada y la segunda es la real. Ambas coinciden en 27 PHU porque la política programa la liberación al final del sprint; por ello producción está **en fecha al corte**. La curva esperada deberá bajar a cero al publicar `v0.1.0` el 18 de octubre. Consulte la explicación completa en [Métricas y gráficos — Sprint burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#sprint-burndown-chart).
+La leyenda sobre la gráfica identifica **Avance esperado** y **Avance real**. Como la curva real conserva 8,5 PHU-eq más que la esperada, el desarrollo está **atrasado**. No se inventa el valor real de la semana 2.
+
+#### Producción — proyecto completo, entrega por sprint
+
+Producción parte del backlog completo de **100 PHU**. El saldo permanece plano durante cada sprint y disminuye al liberar su versión; por eso la curva esperada tiene forma de escalera.
+
+| Hito | Entrega prevista | Esperado restante | Real restante |
+| --- | ---: | ---: | ---: |
+| Inicio | 0 | 100 | 100 |
+| Corte semana 1 | 0 | 100 | 100 |
+| Fin Sprint 1 · `v0.1.0` | 27 | 73 | `N/D` |
+| Fin Sprint 2 · `v0.2.0` | 20 | 53 | `N/D` |
+| Fin Sprint 3 · `v0.3.0` | 34 | 19 | `N/D` |
+
+**Escalera esperada de producción**
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
+xychart-beta
+    title "Burndown producción: entregas previstas por sprint"
+    x-axis ["Inicio", "S1 antes", "S1 cierre", "S2 antes", "S2 cierre", "S3 antes", "S3 cierre"]
+    y-axis "PHU pendientes de liberar" 0 --> 100
+    line "Avance esperado" [100, 100, 73, 73, 53, 53, 19]
+```
+
+**Comparación esperada–real al corte**
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb, #dc2626"
+---
+xychart-beta
+    title "Burndown producción: cierre de semana 1"
+    x-axis ["Inicio", "Fin semana 1"]
+    y-axis "PHU pendientes de liberar" 0 --> 100
+    line "Avance esperado" [100, 100]
+    line "Avance real" [100, 100]
+```
+
+Las dos curvas se superponen en 100 PHU porque todavía no correspondía liberar una versión; producción está **en fecha al corte**. La primera reducción esperada ocurre al terminar el Sprint 1. Los 19 PHU posteriores al Sprint 3 siguen sin sprint y no se eliminan artificialmente. Consulte [Métricas y gráficos — burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#sprint-burndown-chart).
 
 ### 4.2 Velocity chart — 5 puntos
 
