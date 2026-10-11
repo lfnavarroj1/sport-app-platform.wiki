@@ -19,6 +19,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Infraestructura Terraform](06-7-infraestructura-terraform) | ¿Dónde vive la infraestructura, cómo se clona y cómo se controla su costo? | Propiedad, raíces por ambiente, topologías, encendido, suspensión y destrucción segura. |
 | [Costos estimados de producción en GCP](06-8-costos-estimados-gcp) | ¿Cuánto cuesta operar la arquitectura objetivo? | Escenarios, supuestos, desglose por servicio, sensibilidad de capacidad y presupuesto recomendado. |
 | [Planes y capacidades](06-9-planes-y-capacidades) | ¿Qué incluye cada plan y cómo se habilitan sus funciones? | Gratuito, Intermedio y Premium; herencia, capacidades, precarga y autorización. |
+| [Inicio y navegación por tipo de usuario](06-10-navegacion-por-tipo-de-usuario) | ¿A qué pantalla entra cada actor y qué opciones puede ver? | Deportista, organizador y profesional; rutas iniciales, menús, canales y guardas. |
 
 ## Arquitectura general
 

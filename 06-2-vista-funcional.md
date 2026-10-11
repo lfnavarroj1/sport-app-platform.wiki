@@ -127,6 +127,18 @@ Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan 
 
 La aplicación no administra la definición de los planes. El despliegue carga `FREE`, `INTERMEDIATE` y `PREMIUM`, sus versiones, textos, precios aprobados, capacidades y límites mediante una migración idempotente antes de habilitar Afiliación. Si el catálogo está incompleto o no corresponde a la versión esperada, el servicio no se declara listo. HU016 consume este catálogo para comparar o cambiar una suscripción; no crea, edita ni elimina planes.
 
+## Inicio y menú por tipo de usuario
+
+```mermaid
+flowchart LR
+    S[Sesión autenticada] --> R{actor_type}
+    R -->|athlete| A[Inicio deportista<br/>menú según plan]
+    R -->|organizer| O[Inicio organizador<br/>gestión de eventos]
+    R -->|service_provider| P[Inicio profesional<br/>servicios y atención]
+```
+
+El tipo de actor determina primero el área de entrada y las operaciones posibles. Los planes solo amplían el menú de `athlete`; nunca conceden funciones de organizador o profesional. El detalle se encuentra en [Inicio y navegación por tipo de usuario](06-10-navegacion-por-tipo-de-usuario).
+
 ## Límites obligatorios
 
 - ningún cliente accede directamente a bases de datos o pods internos;

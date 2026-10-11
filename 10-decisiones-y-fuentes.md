@@ -40,6 +40,7 @@ Los documentos académicos de entrada y la arquitectura detallada conservan la h
 | ADR-022 | Desarrollo local en Kubernetes kubeadm de Docker Desktop y producción en GCP | Aceptada; ambiente local verificado |
 | ADR-023 | Una instancia PostgreSQL con bases y usuarios por dominio | Aceptada |
 | ADR-024 | Plan gratuito automático para deportistas y autorización por capacidades | Aceptada; implementación pendiente |
+| ADR-025 | Inicio y navegación diferenciados por tipo de usuario | Aceptada; implementación pendiente |
 
 ## Flujo Git acordado
 
@@ -52,6 +53,7 @@ El MVP debe demostrar, como mínimo:
 - registro y gestión básica de usuarios;
 - plan gratuito automático para nuevos deportistas y cambio explícito de plan;
 - catálogo completo de planes y capacidades precargado por migraciones versionadas, sin CRUD administrativo;
+- inicios y menús separados para deportista, organizador y profesional; los planes solo modifican la navegación del deportista;
 - habilitación coherente de capacidades por plan en web, móvil y backend;
 - creación, publicación y consulta de servicios;
 - plan de entrenamiento y calendario;
