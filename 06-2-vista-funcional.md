@@ -118,12 +118,12 @@ flowchart LR
     C --> UI[Guardas y componentes de interfaz]
     C --> API[Autorización en BFF y microservicio]
     UI -->|capacidad incluida| ON[Control habilitado]
-    UI -->|requiere plan superior| OFF[Control deshabilitado<br/>con opción de mejora]
+    UI -->|requiere plan superior| OFF[Visible en Comparar planes<br/>no como opción operativa]
     UI -->|rol o seguridad| H[Control oculto]
     API -->|capacidad ausente| F[403 capability_required]
 ```
 
-Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan nombres de plan. Ocultar o deshabilitar mejora la experiencia, pero la autorización efectiva siempre se repite en backend.
+Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan nombres de plan. Cada capacidad vigente del deportista genera una opción en el menú lateral izquierdo. Las capacidades de niveles superiores se explican en **Comparar planes**, pero no aparecen como opciones operativas. Esta navegación mejora la experiencia, pero la autorización efectiva siempre se repite en backend.
 
 La aplicación no administra la definición de los planes. El despliegue carga `FREE`, `INTERMEDIATE` y `PREMIUM`, sus versiones, textos, precios aprobados, capacidades y límites mediante una migración idempotente antes de habilitar Afiliación. Si el catálogo está incompleto o no corresponde a la versión esperada, el servicio no se declara listo. HU016 consume este catálogo para comparar o cambiar una suscripción; no crea, edita ni elimina planes.
 

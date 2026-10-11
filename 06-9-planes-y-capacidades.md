@@ -82,10 +82,32 @@ HU039 pertenece al organizador y no es un beneficio de la suscripción del depor
 ## Presentación y autorización
 
 - Los clientes consultan códigos de capacidad; no comparan nombres de plan.
-- Una función de un nivel superior puede mostrarse deshabilitada con una opción para comparar planes.
+- Cada capacidad vigente del deportista aparece como una opción navegable en el menú lateral izquierdo.
+- Una función de un nivel superior se explica en **Comparar planes**, pero no aparece como opción operativa del menú.
 - Una función ajena al rol o sensible se oculta.
 - La autorización efectiva se repite en BFF y microservicio.
 - La ausencia de capacidad produce `403 capability_required`.
+
+## Menú lateral acumulativo
+
+```mermaid
+flowchart TB
+    B["Opciones base<br/>Inicio · Mi perfil · Mi plan · Cerrar sesión"]
+    F["FREE<br/>11 opciones funcionales"]
+    I["INTERMEDIATE<br/>+ 3 opciones"]
+    P["PREMIUM<br/>+ 2 opciones"]
+    B --> F --> I --> P
+```
+
+| Nivel | Opciones funcionales visibles en el menú lateral |
+| --- | --- |
+| `FREE` | Planes de entrenamiento; Rutas sugeridas; Eventos sugeridos; Entrenamientos sugeridos; Acompañamiento y logística; Rutinas de alimentación; Strava; Registrar entrenamiento; Tablero de entrenamiento; FTP y VO₂max; Calendario deportivo. |
+| `INTERMEDIATE` | Todas las opciones `FREE`, más Monitoreo en tiempo real, Dispositivos de medición y Recordatorios durante sesión. |
+| `PREMIUM` | Todas las opciones `INTERMEDIATE`, más Servicios médicos y deportivos y Sesiones virtuales. |
+
+El menú se reconstruye al iniciar sesión, al completar el aprovisionamiento y después de un cambio de plan. Si el usuario baja de nivel se retiran las opciones no autorizadas, se invalidan sus rutas abiertas y se navega a una pantalla permitida. El botón Atrás o una URL directa no evitan las guardas.
+
+El BFF entrega rol, estado de suscripción, versión y códigos de capacidad. El cliente conserva un único registro de navegación con etiqueta, icono, orden, ruta y capacidad requerida; el backend no entrega rutas ni componentes ejecutables.
 
 ## Precarga y evolución
 
@@ -99,4 +121,5 @@ Cualquier cambio futuro se realiza mediante una migración revisada. Cuando camb
 - HU001: registro y afiliación gratuita automática.
 - HU016: selección o cambio explícito de plan.
 - Documentación técnica detallada: `arquitectura/planes/`.
+- Especificación del menú: `arquitectura/planes/05-menu-lateral-por-plan.md`.
 
