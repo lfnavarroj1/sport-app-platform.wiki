@@ -240,43 +240,19 @@ Producción parte del backlog completo de **100 PHU**. El saldo permanece plano 
 | Inicio | 0 | 100 | 100 |
 | Corte semana 1 | 0 | 100 | 100 |
 | Fin Sprint 1 · `v0.1.0` | 27 | 73 | `N/D` |
+| Corte semana 3 · Sprint 2 | 0 | 73 | `N/D` |
 | Fin Sprint 2 · `v0.2.0` | 20 | 53 | `N/D` |
+| Corte semana 5 · Sprint 3 | 0 | 53 | `N/D` |
+| Corte semana 6 · Sprint 3 | 0 | 53 | `N/D` |
 | Fin Sprint 3 · `v0.3.0` | 34 | 19 | `N/D` |
 
-**Escalera esperada de producción**
+**Escalera esperada y avance real**
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb"
----
-xychart-beta
-    title "Burndown producción: entregas previstas por sprint"
-    x-axis ["Inicio", "S1 antes", "S1 cierre", "S2 antes", "S2 cierre", "S3 antes", "S3 cierre"]
-    y-axis "PHU pendientes de liberar" 0 --> 100
-    line "Avance esperado" [100, 100, 73, 73, 53, 53, 19]
-```
+![Burndown de producción del proyecto con escalera esperada y avance real](assets/entregas/semana-01/burndown-produccion-proyecto.svg)
 
-**Comparación esperada–real al corte**
+*Figura. La curva azul representa el plan de producción durante las siete semanas: Sprint 1 tiene dos cortes, Sprint 2 tiene dos y Sprint 3 tiene tres. La curva roja discontinua representa el avance real y termina en la semana 1 porque los demás cortes aún no existen.*
 
-```mermaid
----
-config:
-  themeVariables:
-    xyChart:
-      plotColorPalette: "#2563eb, #dc2626"
----
-xychart-beta
-    title "Burndown producción: cierre de semana 1"
-    x-axis ["Inicio", "Fin semana 1"]
-    y-axis "PHU pendientes de liberar" 0 --> 100
-    line "Avance esperado" [100, 100]
-    line "Avance real" [100, 100]
-```
-
-Las dos curvas se superponen en 100 PHU porque todavía no correspondía liberar una versión; producción está **en fecha al corte**. La primera reducción esperada ocurre al terminar el Sprint 1. Los 19 PHU posteriores al Sprint 3 siguen sin sprint y no se eliminan artificialmente. Consulte [Métricas y gráficos — burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#sprint-burndown-chart).
+Las curvas coinciden en 100 PHU al corte, por lo que producción está **en fecha**. La escalera esperada disminuye a 73, 53 y 19 PHU al liberar `v0.1.0`, `v0.2.0` y `v0.3.0`. Los 19 PHU posteriores al Sprint 3 siguen sin sprint y no se eliminan artificialmente. Consulte [Métricas y gráficos — burndown](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#release-burndown-chart).
 
 ### 4.2 Velocity chart — 5 puntos
 
@@ -295,25 +271,34 @@ El cálculo pondera HU001 (`5 PHU × 80 % = 4`) y HU003 (`2 PHU × 50 % = 1`). L
 
 #### Perfil de desarrollo — indicador interno
 
-```mermaid
-xychart-beta
-    title "Sprint 1: PHU equivalentes desarrollados"
-    x-axis ["Inicio", "Semana 1"]
-    y-axis "PHU equivalentes acumulados" 0 --> 27
-    line [0, 5]
-```
+| Corte | Esperado acumulado | Real acumulado | Desviación | Estado |
+| --- | ---: | ---: | ---: | --- |
+| Inicio | 0 PHU-eq | 0 PHU-eq | 0 | En fecha |
+| Fin de la semana 1 | 13,5 PHU-eq | 5 PHU-eq | -8,5 PHU-eq | **Atrasado** |
+| Fin de la semana 2 | 27 PHU-eq | `N/D` | `N/D` | Corte futuro |
+
+![Velocity de desarrollo del Sprint 1 con avance esperado y real](assets/entregas/semana-01/velocity-desarrollo-sprint1.svg)
+
+*Figura. La curva azul representa el avance técnico esperado completo (`0 → 13,5 → 27 PHU-eq`). La curva roja representa el avance real disponible (`0 → 5 PHU-eq`) y termina en el corte de la semana 1.*
 
 #### Perfil de producción — velocidad liberada
 
-```mermaid
-xychart-beta
-    title "Sprint 1: PHU liberados a producción"
-    x-axis ["Inicio", "Semana 1"]
-    y-axis "PHU liberados acumulados" 0 --> 27
-    line [0, 0]
-```
+| Corte | Esperado acumulado | Real acumulado | Estado del dato real |
+| --- | ---: | ---: | --- |
+| Inicio | 0 PHU | 0 PHU | Disponible |
+| Sprint 1 · semana 1 | 0 PHU | 0 PHU | Disponible |
+| Sprint 1 · semana 2 / `v0.1.0` | 27 PHU | `N/D` | Corte futuro |
+| Sprint 2 · semana 3 | 27 PHU | `N/D` | Corte futuro |
+| Sprint 2 · semana 4 / `v0.2.0` | 47 PHU | `N/D` | Corte futuro |
+| Sprint 3 · semana 5 | 47 PHU | `N/D` | Corte futuro |
+| Sprint 3 · semana 6 | 47 PHU | `N/D` | Corte futuro |
+| Sprint 3 · semana 7 / `v0.3.0` | 81 PHU | `N/D` | Corte futuro |
 
-Los 5 PHU equivalentes permiten observar desarrollo, pero no se reportan como velocidad Scrum. La velocidad oficial y la productiva permanecen en cero hasta que una HU cumpla la definición de terminado y se libere. Consulte [Métricas y gráficos — Velocity chart](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#velocity-chart).
+![Velocity de producción del proyecto con avance esperado y real](assets/entregas/semana-01/velocity-produccion-proyecto.svg)
+
+*Figura. La curva azul representa la escalera esperada de PHU liberados durante los siete cortes (`0 → 27 → 47 → 81`). La curva roja discontinua muestra el avance real y termina en la semana 1 con 0 PHU liberados.*
+
+Los 5 PHU equivalentes permiten observar desarrollo, pero no se reportan como velocidad Scrum. El desarrollo está **atrasado en 8,5 PHU-eq** frente a la referencia semanal. La velocidad oficial permanece en cero hasta que una HU cumpla la definición de terminado; producción está **en fecha** porque la primera liberación está prevista al final del Sprint 1. Los 19 PHU todavía sin sprint no se presentan como entregados. Consulte [Métricas y gráficos — Velocity chart](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#velocity-chart).
 
 ### 4.3 Value chart — 5 puntos
 
@@ -327,27 +312,36 @@ Los 5 PHU equivalentes permiten observar desarrollo, pero no se reportan como ve
 
 HU001 aporta `5 × 80 % = 4` puntos desarrollados y HU003 aporta `5 × 50 % = 2,5`. Esta ponderación permite observar progreso semanal sin declarar prematuramente la aceptación o la entrega productiva.
 
-#### Perfil de desarrollo
+#### Desarrollo — valor esperado y valor real construido
 
-```mermaid
-xychart-beta
-    title "Sprint 1: valor desarrollado"
-    x-axis ["Inicio", "Semana 1"]
-    y-axis "Puntos de valor acumulados" 0 --> 32
-    line [0, 6.5]
-```
+| Corte | Esperado acumulado | Real desarrollado | Desviación | Estado |
+| --- | ---: | ---: | ---: | --- |
+| Inicio | 0 | 0 | 0 | En fecha |
+| Fin de la semana 1 | 16 | 6,5 | -9,5 | **Atrasado** |
+| Fin de la semana 2 | 32 | `N/D` | `N/D` | Corte futuro |
 
-#### Perfil de producción
+![Value chart de desarrollo del Sprint 1 con valor esperado y real](assets/entregas/semana-01/value-desarrollo-sprint1.svg)
 
-```mermaid
-xychart-beta
-    title "Sprint 1: valor liberado a producción"
-    x-axis ["Inicio", "Semana 1"]
-    y-axis "Puntos de valor liberados" 0 --> 32
-    line [0, 0]
-```
+*Figura. La curva azul representa el valor desarrollado esperado (`0 → 16 → 32`). La curva roja representa el valor real equivalente (`0 → 6,5`) y termina en la semana 1.*
 
-El valor desarrollado es un indicador interno; el valor productivo permanece en cero hasta aceptar y liberar las HU. Consulte [Métricas y gráficos — Value chart](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#value-chart).
+#### Producción — valor esperado y valor real entregado
+
+| Corte | Esperado entregado | Real entregado | Estado |
+| --- | ---: | ---: | --- |
+| Inicio | 0 | 0 | En fecha |
+| Sprint 1 · semana 1 | 0 | 0 | **En fecha** |
+| Sprint 1 · semana 2 / `v0.1.0` | 32 | `N/D` | Corte futuro |
+| Sprint 2 · semana 3 | 32 | `N/D` | Corte futuro |
+| Sprint 2 · semana 4 / `v0.2.0` | 61 | `N/D` | Corte futuro |
+| Sprint 3 · semana 5 | 61 | `N/D` | Corte futuro |
+| Sprint 3 · semana 6 | 61 | `N/D` | Corte futuro |
+| Sprint 3 · semana 7 / `v0.3.0` | 87 | `N/D` | Corte futuro |
+
+![Value chart de producción del proyecto con valor esperado y real](assets/entregas/semana-01/value-produccion-proyecto.svg)
+
+*Figura. La curva azul representa la escalera esperada del proyecto (`0 → 32 → 61 → 87` puntos) durante siete semanas: dos cortes para Sprint 1, dos para Sprint 2 y tres para Sprint 3. La curva roja discontinua representa el valor realmente entregado y termina en la semana 1 con 0 puntos.*
+
+El desarrollo está **atrasado en 9,5 puntos de valor** frente a la referencia semanal. Producción está **en fecha** porque antes del primer cierre se esperaban 0 puntos entregados y el resultado real también es 0. Los 13 puntos todavía sin sprint no se presentan como entregados. El valor proporcional es un indicador interno; únicamente las HU aceptadas y liberadas cuentan como valor entregado. Consulte [Métricas y gráficos — Value chart](https://github.com/lfnavarroj1/sport-app-platform/wiki/04-metricas-y-graficos#value-chart).
 
 ### 4.4 Criterio metodológico y bibliografía
 

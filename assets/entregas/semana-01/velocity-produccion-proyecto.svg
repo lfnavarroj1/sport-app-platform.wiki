@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" role="img" aria-labelledby="title desc">
+  <title id="title">Velocidad de producci&#243;n del proyecto SportApp</title>
+  <desc id="desc">La curva azul muestra la escalera esperada de 0 a 81 PHU liberados durante siete semanas y tres sprints. La curva roja muestra el avance real hasta la semana 1, con 0 PHU liberados.</desc>
+  <rect width="1240" height="660" fill="#ffffff" rx="12"/>
+  <text x="620" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Velocity de producci&#243;n &#8212; proyecto completo</text>
+  <text x="620" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">PHU acumulados al liberar cada versi&#243;n durante siete semanas</text>
+
+  <line x1="350" y1="94" x2="405" y2="94" stroke="#2563eb" stroke-width="5"/>
+  <text x="415" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance esperado</text>
+  <line x1="650" y1="94" x2="705" y2="94" stroke="#dc2626" stroke-width="5" stroke-dasharray="10 6"/>
+  <text x="715" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance real al corte</text>
+
+  <line x1="115" y1="130" x2="115" y2="520" stroke="#374151" stroke-width="2"/>
+  <line x1="115" y1="520" x2="1135" y2="520" stroke="#374151" stroke-width="2"/>
+
+  <line x1="115" y1="135" x2="1135" y2="135" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="115" y1="208" x2="1135" y2="208" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="115" y1="339" x2="1135" y2="339" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="115" y1="416" x2="1135" y2="416" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5 5"/>
+  <line x1="115" y1="520" x2="1135" y2="520" stroke="#d1d5db" stroke-width="1"/>
+
+  <text x="98" y="140" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">100</text>
+  <text x="98" y="213" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">81</text>
+  <text x="98" y="344" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">47</text>
+  <text x="98" y="421" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">27</text>
+  <text x="98" y="525" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#374151">0</text>
+  <text x="30" y="325" transform="rotate(-90 30 325)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">PHU acumulados liberados</text>
+
+  <g font-family="Arial, sans-serif" font-size="13" fill="#374151" text-anchor="middle">
+    <text x="115" y="548">Inicio</text>
+    <text x="260" y="548">S1 - semana 1</text>
+    <text x="405" y="548">S1 - semana 2</text>
+    <text x="550" y="548">S2 - semana 3</text>
+    <text x="695" y="548">S2 - semana 4</text>
+    <text x="840" y="548">S3 - semana 5</text>
+    <text x="985" y="548">S3 - semana 6</text>
+    <text x="1130" y="548">S3 - semana 7</text>
+  </g>
+
+  <polyline points="115,520 260,520 405,520 405,416 550,416 695,416 695,339 840,339 985,339 1130,339 1130,208" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#2563eb">
+    <circle cx="115" cy="520" r="7"/>
+    <circle cx="260" cy="520" r="7"/>
+    <circle cx="405" cy="416" r="7"/>
+    <circle cx="550" cy="416" r="7"/>
+    <circle cx="695" cy="339" r="7"/>
+    <circle cx="840" cy="339" r="7"/>
+    <circle cx="985" cy="339" r="7"/>
+    <circle cx="1130" cy="208" r="7"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">
+    <text x="418" y="406">27 despu&#233;s de v0.1.0</text>
+    <text x="708" y="329">47 despu&#233;s de v0.2.0</text>
+    <text x="940" y="198">81 despu&#233;s de v0.3.0</text>
+  </g>
+
+  <polyline points="115,520 260,520" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+  <circle cx="115" cy="520" r="6" fill="#dc2626"/>
+  <circle cx="260" cy="520" r="8" fill="#dc2626"/>
+  <text x="275" y="508" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">0 real</text>
+
+  <rect x="395" y="590" width="450" height="36" rx="7" fill="#dcfce7" stroke="#bbf7d0"/>
+  <text x="620" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#166534">Estado al corte: en fecha - esperado 0, real 0</text>
+</svg>
