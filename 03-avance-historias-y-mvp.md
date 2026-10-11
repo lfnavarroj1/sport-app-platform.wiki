@@ -57,7 +57,7 @@ Gestión de entrenamientos concentra 36 PHU y constituye el mayor bloque funcion
 
 ```mermaid
 flowchart LR
-    W[Cliente Angular\nPendiente]
+    W[Cliente Angular\nIntegrado en develop]
     B[BFF web\nIntegrado en develop]
     U[Usuarios\nIntegrado en develop]
     P[(PostgreSQL y outbox)\nIntegrado en develop]
@@ -66,7 +66,7 @@ flowchart LR
     W --> B --> U --> P --> E
 ```
 
-HU001 no suma velocidad ni valor entregado hasta completar el cliente Angular, el recorrido E2E, la integración y la aceptación del sprint. El avance parcial sí reduce riesgo y debe mostrarse en la explicación técnica. El estado del cliente Angular lo registra el frontend en `tareas-hu/HU001-registrar-usuario.md`.
+El registro Angular y su recorrido integrado de cuenta están verificados, pero HU001 no suma velocidad ni valor hasta completar el aprovisionamiento `FREE` de ADR-024, el E2E ampliado y la aceptación del sprint. El estado detallado lo registra `tareas-hu/HU001-registrar-usuario.md`.
 
 ## Estado de HU003 (backend)
 
