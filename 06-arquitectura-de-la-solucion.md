@@ -98,5 +98,7 @@ flowchart TB
     R --> M
 ```
 
+> **Nota — SemVer:** significa *Semantic Versioning* o **versionado semántico**. Una versión se expresa como `MAYOR.MENOR.PARCHE`; por ejemplo, `v2.3.1`. `MAYOR` aumenta cuando existen cambios incompatibles, `MENOR` cuando se agregan funcionalidades compatibles y `PARCHE` cuando se publican correcciones compatibles. En SportApp cada repositorio conserva su propia versión, por lo que backend, frontend y móvil no tienen que compartir el mismo número. En Android, `versionCode` es adicionalmente un entero interno que siempre debe aumentar con cada publicación.
+
 La síntesis de decisiones, fuentes y alcance se mantiene en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes).
 
