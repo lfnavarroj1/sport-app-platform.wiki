@@ -44,7 +44,7 @@ Estados utilizados:
 | Velocity chart | 5 | **Derivado:** 5 PHU equivalentes como avance interno; velocidad oficial provisional de 0 PHU terminados | [4.2](#42-velocity-chart--5-puntos) |
 | Value chart | 5 | **Derivado:** 6,5 puntos de valor desarrollados; 0 entregados a producción | [4.3](#43-value-chart--5-puntos) |
 | Tablero del Proyecto | 15 | **Verificado:** 52 elementos, incluidos 40 HU con responsable, PHU, valor y planeación | [5](#5-tablero-del-proyecto--15-puntos) |
-| Video con evidencias | 15 | **Pendiente:** no existe enlace publicado ni acceso comprobado | [6](#6-video-con-evidencias--15-puntos) |
+| Video con evidencias | 15 | **Disponible:** enlaces de YouTube y VoiceThread publicados y comprobados | [6](#6-video-con-evidencias--15-puntos) |
 | **Total obligatorio** | **100** | **Entrega en curso; no se calcula una nota propia** | — |
 
 > **Regla de veracidad:** una política documentada no se presenta como ejecución; un PR fusionado no implica por sí mismo que la HU esté aceptada; el avance ponderado no se presenta como entrega productiva; y todo elemento pendiente permanece visible.
@@ -371,23 +371,13 @@ Campos mínimos que debe mostrar la grabación del tablero: `HU`, título, respo
 
 | Elemento | Estado |
 | --- | --- |
-| Enlace del video | **Pendiente de adjuntar** |
-| Fecha de grabación | Pendiente |
-| Duración | Pendiente |
-| Acceso verificado | Pendiente |
+| Enlace del video VoiceThread | [Ver evidencia en VoiceThread](https://voicethread.com/myvoice/thread/34542809) |
+| Enlace del video YouTube | [Ver evidencia en YouTube](https://youtu.be/iNNxzUvengU?si=5lu1rxmlkmJhwYNF) |
+| Fecha de grabación | 11/10/2026 |
+| Duración | 17:00 |
+| Acceso verificado | YouTube público; VoiceThread mediante Uniandes; ambos enlaces responden correctamente |
 
-### Guion mínimo del video
-
-1. Mostrar SportApp Platform y filtrar el Sprint 1.
-2. Evidenciar responsable, PHU, valor y estado de HU001 y HU003.
-3. Abrir los PR backend #7 y #8, frontend #3 y #7, y el PR #41 de plataforma.
-4. Mostrar una ejecución CI y sus resultados de pruebas, cobertura y seguridad.
-5. Explicar el flujo de ramas y la estrategia de versionamiento independiente.
-6. Presentar burndown, velocity chart y value chart.
-7. Ejecutar o mostrar el recorrido funcional disponible y declarar las brechas pendientes.
-8. Cerrar con riesgos, siguientes pasos y estado real del Sprint 1.
-
-No debe marcarse este criterio como entregado hasta comprobar que el enlace funciona para el evaluador.
+Los enlaces fueron comprobados antes de publicar esta entrega. Su disponibilidad deberá conservarse durante el periodo de evaluación.
 
 ## 7. Resultado funcional y métricas del corte
 
@@ -414,17 +404,18 @@ No debe marcarse este criterio como entregado hasta comprobar que el enlace func
 - La cookie web de producción requiere que web y BFF compartan sitio.
 - Frontend ya presenta evidencia CI; móvil todavía no.
 - El workflow de release integrada de plataforma sigue pendiente.
-- El video debe grabarse, publicarse y verificarse antes de cerrar la entrega.
+- Los videos ya están publicados y enlazados; deben mantenerse accesibles durante el periodo de evaluación.
 
-## 9. Lista de cierre
+## 9. Enlaces oficiales del proyecto
 
-- [ ] Incorporar las imágenes adicionales que el responsable de la entrega seleccione para los criterios que requieran demostración visual.
-- [ ] Verificar que ninguna captura exponga secretos, tokens o información personal innecesaria.
-- [x] Registrar el corte semanal del burndown del 11 de octubre.
-- [ ] Confirmar que todos los enlaces de PR y CI sean accesibles.
-- [ ] Grabar y publicar el video siguiendo el guion de la sección 6.
-- [ ] Sustituir `Pendiente de adjuntar` por el enlace verificable del video.
-- [ ] Registrar las HU aceptadas, si las hubiera, sin reconocer trabajo parcial.
-- [ ] Marcar la entrega como **Cerrada** únicamente después de completar las evidencias.
+| Recurso | Enlace |
+| --- | --- |
+| Repositorio integrador y de infraestructura | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
+| Repositorio backend | [`sport-app-backend`](https://github.com/lfnavarroj1/sport-app-backend) |
+| Repositorio frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
+| Repositorio móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
+| Tablero de actividades | [SportApp Platform — GitHub Project](https://github.com/users/lfnavarroj1/projects/4) |
+| Wiki del proyecto | [SportApp Platform Wiki](https://github.com/lfnavarroj1/sport-app-platform/wiki) |
+| Versión web de esta entrega | [Entrega de la semana 1](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-1-entrega-semana-1) |
 
 [Volver a Entregas semanales](08-entregas)
