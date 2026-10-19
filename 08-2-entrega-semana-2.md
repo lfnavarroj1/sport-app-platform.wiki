@@ -43,7 +43,7 @@ El responsable del producto ratificó que una HU incluida de forma completa en l
 | Release burndown chart | 5 | 86 PHU pendientes de 107 |
 | Code coverage chart | 5 | Backend y web con evidencia; móvil sin porcentaje consolidado |
 | Retrospectiva | 5 | Registrada con acciones concretas |
-| HU detalladas de Sprint 2 | 20 | Nueve HU enlazadas a sus paquetes |
+| HU detalladas de Sprint 2 | 20 | Las 9 HU del Sprint 2 detalladas; se incluyen además las 10 HU del Sprint 1 para conservar trazabilidad del cierre |
 | Tablero del proyecto | 10 | Sincronizado: 43 HU, 55 elementos y siete HU aceptadas |
 | Video con funcionalidad | 15 | Pendiente de publicar |
 
@@ -216,20 +216,185 @@ No se mezclan métricas incompatibles: backend publica una cobertura combinada; 
 | Qué cambiaremos | Actualizar el Project en el mismo cierre de cada release, crear la release móvil y preparar la release coordinada de plataforma antes de iniciar más HU |
 | Acción | Project sincronizado con las siete aceptaciones y HU041–HU043; siguiente acción: liberar móvil; responsable: Luis Felipe Navarro Julio |
 
-## 7. Historias de usuario detalladas del Sprint 2 — 20 puntos
+## 7. Historias de usuario detalladas de los Sprint 1 y 2 — 20 puntos
 
-| HU | Título | Canal | PHU | Estado de entrada | Paquete |
-| --- | --- | --- | ---: | --- | --- |
-| HU005 | Registrar datos demográficos y fisiológicos | Web | 2 | **Aceptada anticipadamente** | [HU005](../../arquitectura/guias-desarrollo/tareas-hu/HU005-registrar-datos-demograficos-fisiologicos.md) |
-| HU006 | Registrar hábitos deportivos | Web | 2 | Preparada | [HU006](../../arquitectura/guias-desarrollo/tareas-hu/HU006-registrar-habitos-deportivos.md) |
-| HU014 | Crear plan de alimentación | Web | 3 | Preparada | [HU014](../../arquitectura/guias-desarrollo/tareas-hu/HU014-crear-plan-alimentacion.md) |
-| HU015 | Crear servicio | Web | 3 | Backend liberado; web pendiente | [HU015](../../arquitectura/guias-desarrollo/tareas-hu/HU015-crear-servicio.md) |
-| HU016 | Seleccionar o cambiar plan | Web | 2 | Preparada | [HU016](../../arquitectura/guias-desarrollo/tareas-hu/HU016-seleccionar-plan-afiliacion.md) |
-| HU019 | Publicar servicios | Web | 2 | Backend liberado; web pendiente | [HU019](../../arquitectura/guias-desarrollo/tareas-hu/HU019-publicar-servicios.md) |
-| HU024 | Publicar evento | Web | 2 | **Aceptada anticipadamente** | [HU024](../../arquitectura/guias-desarrollo/tareas-hu/HU024-publicar-eventos-deportivos.md) |
-| HU028 | Sugerir planes de entrenamiento | Web y móvil | 2 | Preparada | [HU028](../../arquitectura/guias-desarrollo/tareas-hu/HU028-sugerir-planes-entrenamiento.md) |
-| HU033 | Ver tablero de entrenamientos | Móvil | 2 | Preparada | [HU033](../../arquitectura/guias-desarrollo/tareas-hu/HU033-ver-tablero-entrenamientos.md) |
-| **Total** | **9 HU** | — | **20** | **4 PHU ya aceptados; 16 por ejecutar** | — |
+El detalle se consolidó desde el [catálogo de historias](../../arquitectura/historias/catalogo-historias.md), las historias de cada dominio y los paquetes de asignación. El estado corresponde al corte del 18 de octubre de 2026. La rúbrica solicita las historias del Sprint 2; se agregan también todas las del Sprint 1 para relacionar el cierre presentado en esta entrega con el siguiente compromiso.
+
+### 7.1 Sprint 1 — resumen
+
+| HU | Título | Dominio | Canal | PHU | Valor | Estado al cierre |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| HU001 | Registrar usuario | Usuarios | Web | 5 | 5 | **Aceptada** |
+| HU003 | Iniciar sesión | Usuarios | Web y móvil | 2 | 5 | Abierta: falta release móvil y completar la restricción de actores del BFF móvil |
+| HU010 | Crear plan de entrenamiento | Entrenamientos | Web | 5 | 5 | **Aceptada** |
+| HU011 | Ver historial de entrenamiento | Entrenamientos | Web | 2 | 2 | **Aceptada** |
+| HU020 | Visualizar disponibilidad | Servicios | Web | 2 | 3 | **Aceptada** |
+| HU021 | Crear evento masivo | Eventos | Web | 3 | 4 | **Aceptada** |
+| HU023 | Consultar calendario de eventos | Eventos | Web | 2 | 3 | Backlog: sin implementación encontrada |
+| HU032 | Iniciar o finalizar entrenamiento | Entrenamientos | Móvil | 2 | 3 | Abierta: backend y móvil integrados, sin release móvil |
+| HU034 | Calcular FTP y VO₂max | Entrenamientos | Móvil | 2 | 1 | Abierta: backend y móvil integrados, sin release móvil; HA014 pendiente |
+| HU035 | Ver calendario deportivo | Eventos | Móvil | 2 | 1 | Abierta: backend y móvil integrados, sin release móvil |
+| **Total** | **10 HU** | — | — | **27** | **32** | **5 aceptadas; 5 trasladadas** |
+
+### 7.2 Sprint 1 — detalle de las historias
+
+#### HU001 — Registrar usuario
+
+- **Narrativa:** como usuario potencial de SportApp, quiero registrar mis datos básicos para crear un perfil y acceder a las capacidades correspondientes a mi rol.
+- **Alcance:** registro web con validaciones, aceptación de las políticas obligatorias de tratamiento de datos, contraseña protegida y asignación automática del plan `FREE` únicamente al deportista mediante `usuario.registrado.v1`.
+- **Criterios clave:** crea una sola cuenta con correo normalizado; rechaza correos repetidos o campos inválidos sin persistencia parcial; no almacena contraseñas en texto plano y no asigna una afiliación deportiva a organizadores o profesionales.
+- **Paquete:** [HU001 Registrar usuario](../../arquitectura/guias-desarrollo/tareas-hu/HU001-registrar-usuario.md).
+
+#### HU003 — Iniciar sesión
+
+- **Narrativa:** como usuario registrado, quiero autenticarme en el canal autorizado para acceder a mis datos y funciones; como deportista, también quiero ingresar desde la aplicación móvil.
+- **Alcance:** acceso web para deportistas, organizadores y profesionales; acceso móvil exclusivamente para deportistas; emisión y almacenamiento seguro de credenciales, navegación por actor y controles contra abuso.
+- **Criterios clave:** las credenciales válidas generan identidad y tokens con expiración; los errores son genéricos y no permiten descubrir cuentas; el BFF móvil rechaza a cualquier actor distinto de `athlete` sin devolver credenciales de sesión.
+- **Paquete:** [HU003 Iniciar sesión](../../arquitectura/guias-desarrollo/tareas-hu/HU003-iniciar-sesion.md).
+
+#### HU010 — Crear plan de entrenamiento
+
+- **Narrativa:** como profesional autorizado, quiero crear y asignar un plan de entrenamiento personalizado para orientar la práctica de un deportista.
+- **Alcance:** editor web con objetivos, periodo, sesiones e intensidad; búsqueda del deportista, verificación de la autorización vigente, versionamiento y asignación del plan.
+- **Criterios clave:** asocia el plan con deportista, profesional y periodo; rechaza actores o relaciones no autorizadas; no guarda fechas invertidas, sesiones incompatibles ni intensidades fuera de rango.
+- **Paquete:** [HU010 Crear plan de entrenamiento](../../arquitectura/guias-desarrollo/tareas-hu/HU010-crear-plan-entrenamiento.md).
+
+#### HU011 — Ver historial de entrenamiento
+
+- **Narrativa:** como deportista o profesional autorizado, quiero consultar el historial de entrenamientos para evaluar el progreso.
+- **Alcance:** consulta web paginada y filtrable; el profesional puede seleccionar por nombre y correo únicamente a los deportistas que mantienen una autorización vigente.
+- **Criterios clave:** devuelve registros autorizados en orden estable; sin registros entrega una colección vacía; al revocar la relación, el profesional deja de ver al deportista y su historial.
+- **Paquete:** [HU011 Ver historial de entrenamiento](../../arquitectura/guias-desarrollo/tareas-hu/HU011-ver-historial-entrenamiento.md).
+
+#### HU020 — Visualizar disponibilidad de servicios
+
+- **Narrativa:** como deportista registrado, quiero consultar la disponibilidad de servicios para planificar mis actividades.
+- **Alcance:** catálogo web de servicios publicados, filtros por categoría y modalidad, intervalos ajustados a la zona del navegador, tarifa informativa en COP y paginación.
+- **Criterios clave:** limita la consulta a periodos de hasta 31 días; diferencia servicios disponibles de los que no tienen intervalos en el rango; restringe `SPORTS_MEDICINE` a la capacidad correspondiente y declara las categorías restringidas.
+- **Paquete:** [HU020 Visualizar disponibilidad](../../arquitectura/guias-desarrollo/tareas-hu/HU020-visualizar-disponibilidad-servicios.md).
+
+#### HU021 — Crear evento masivo
+
+- **Narrativa:** como organizador registrado, quiero crear un evento deportivo para preparar su posterior publicación y promover participación.
+- **Alcance:** formulario web y comando de creación con nombre, ubicación, disciplina, fecha, zona horaria, duración y capacidad; el evento nace como `DRAFT`, versión `1`.
+- **Criterios clave:** solo un organizador con `events.create` puede crearlo; el identificador del organizador proviene de su identidad; los datos inválidos producen `422 validation_error` sin dejar información parcial.
+- **Paquete:** [HU021 Crear evento masivo](../../arquitectura/guias-desarrollo/tareas-hu/HU021-crear-evento-masivo.md).
+
+#### HU023 — Consultar calendario de eventos
+
+- **Narrativa:** como organizador, quiero consultar eventos existentes para elegir fechas que reduzcan conflictos con el público objetivo.
+- **Alcance:** calendario web de eventos publicados con filtros por periodo, disciplina y ciudad, más una consulta de coincidencias para los eventos propios.
+- **Criterios clave:** solo devuelve eventos `PUBLISHED`; considera coincidencia cuando hay solapamiento temporal y coincide disciplina o ciudad; rechaza periodos inválidos o mayores de 92 días.
+- **Dependencia:** necesita la publicación de eventos definida por HU024.
+- **Paquete:** [HU023 Consultar calendario](../../arquitectura/guias-desarrollo/tareas-hu/HU023-consultar-calendario-eventos.md).
+
+#### HU032 — Iniciar o finalizar entrenamiento
+
+- **Narrativa:** como deportista, quiero iniciar y finalizar una sesión para registrar su duración.
+- **Alcance:** experiencia móvil *offline first* con deporte, plan opcional, cronómetro y estados `LOCAL`, `PENDING_SYNC`, `SYNCED` y `SYNC_FAILED`; el backend calcula la duración oficial.
+- **Criterios clave:** solo permite una sesión `ACTIVE` por deportista; finalizar produce `FINISHED` y duración no negativa; la cola cifrada conserva inicio y fin y los sincroniza en orden al recuperar conectividad.
+- **Paquete:** [HU032 Iniciar o finalizar entrenamiento](../../arquitectura/guias-desarrollo/tareas-hu/HU032-iniciar-finalizar-entrenamiento.md).
+
+#### HU034 — Calcular indicadores FTP y VO₂max
+
+- **Narrativa:** como deportista, quiero calcular estimaciones de FTP y VO₂max con un método identificado para seguir mi rendimiento sin confundirlas con un diagnóstico.
+- **Alcance:** catálogo de métodos, captura e historial móvil con soporte sin conexión; cálculo oficial, persistencia y consulta en Gestión de entrenamientos.
+- **Criterios clave:** `FTP_20_MIN_95_V1` calcula 238 W a partir de 250 W; `COOPER_12_MIN_V1` calcula 42,4 mL/kg/min a partir de 2.400 m; toda visualización identifica método, unidad, fecha y advertencia de estimación no diagnóstica.
+- **Paquete:** [HU034 Calcular FTP y VO₂max](../../arquitectura/guias-desarrollo/tareas-hu/HU034-calcular-ftp-vo2max.md).
+
+#### HU035 — Ver calendario deportivo
+
+- **Narrativa:** como deportista, quiero consultar en un solo calendario los eventos publicados y las sesiones planificadas de mis planes de entrenamiento para organizar mi tiempo.
+- **Alcance:** calendario móvil con vista mensual o lista, fuentes diferenciadas, zona del dispositivo y caché cifrada; el BFF móvil compone Eventos y Entrenamientos.
+- **Criterios clave:** solo incluye eventos publicados y sesiones propias; admite periodos de hasta 92 días; sin red muestra la última consulta con `last_synced_at` y nunca presenta una fuente indisponible como un calendario vacío.
+- **Dependencias:** HU024 para eventos publicados y HU010 para sesiones de planes asignados.
+- **Paquete:** [HU035 Ver calendario deportivo](../../arquitectura/guias-desarrollo/tareas-hu/HU035-ver-calendario-eventos-salidas.md).
+
+### 7.3 Sprint 2 — resumen
+
+| HU | Título | Dominio | Canal | PHU | Valor | Estado de entrada |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| HU005 | Registrar datos demográficos y fisiológicos | Usuarios | Web | 2 | 3 | **Aceptada anticipadamente** |
+| HU006 | Registrar hábitos deportivos | Usuarios | Web | 2 | 3 | Preparada |
+| HU014 | Crear plan de alimentación | Entrenamientos | Web | 3 | 4 | Preparada |
+| HU015 | Crear servicio | Servicios | Web | 3 | 4 | Backend liberado; web pendiente |
+| HU016 | Seleccionar o cambiar plan de afiliación | Afiliación | Web | 2 | 4 | Preparada |
+| HU019 | Publicar servicios | Servicios | Web | 2 | 3 | Backend liberado; web pendiente |
+| HU024 | Publicar evento | Eventos | Web | 2 | 3 | **Aceptada anticipadamente** |
+| HU028 | Sugerir planes de entrenamiento | Entrenamientos | Web y móvil | 2 | 3 | Preparada |
+| HU033 | Ver tablero de entrenamientos | Entrenamientos | Móvil | 2 | 2 | Preparada |
+| **Total** | **9 HU** | — | — | **20** | **29** | **4 PHU aceptados; 16 por ejecutar** |
+
+### 7.4 Sprint 2 — detalle de las historias
+
+#### HU005 — Registrar datos demográficos y fisiológicos
+
+- **Narrativa:** como deportista registrado, quiero registrar datos demográficos y fisiológicos para habilitar personalización posterior.
+- **Alcance:** perfil web con catálogos cerrados, unidades, consentimiento versionado para datos de salud, IMC calculado por el backend y control de versiones independiente por sección.
+- **Criterios clave:** normaliza y asocia los datos únicamente al deportista; rechaza valores fuera de rango o campos no permitidos sin actualización parcial; exige el consentimiento vigente y no expone información de salud en logs, métricas o auditoría.
+- **Paquete:** [HU005 Registrar datos demográficos y fisiológicos](../../arquitectura/guias-desarrollo/tareas-hu/HU005-registrar-datos-demograficos-fisiologicos.md).
+
+#### HU006 — Registrar hábitos deportivos
+
+- **Narrativa:** como deportista registrado, quiero declarar mis hábitos deportivos para que puedan utilizarse al personalizar entrenamientos.
+- **Alcance:** perfil web con hasta cinco deportes, frecuencia, duración, intensidad, nivel, días, franjas y objetivo; actualización versionada y proyección en el perfil.
+- **Criterios clave:** acepta y normaliza hábitos válidos; rechaza deportes desconocidos o repetidos y rangos inválidos; registrar hábitos no crea automáticamente planes ni recomendaciones.
+- **Paquete:** [HU006 Registrar hábitos deportivos](../../arquitectura/guias-desarrollo/tareas-hu/HU006-registrar-habitos-deportivos.md).
+
+#### HU014 — Crear plan de alimentación
+
+- **Narrativa:** como profesional autorizado, quiero crear un plan de alimentación personalizado para apoyar el rendimiento y la recuperación del deportista.
+- **Alcance:** editor web con deportista, objetivos, periodo, comidas y alimentos del catálogo; consulta de alergias y restricciones antes de confirmar un plan `ASSIGNED`.
+- **Criterios clave:** solo un profesional autorizado puede crear el plan; una alergia o restricción incompatible bloquea toda la operación; la ausencia de hábitos genera advertencias, pero no inventa información ni impide el plan.
+- **Dependencias:** autorización y búsqueda de HU010, restricciones de HU009 y catálogo de alimentos de HU043.
+- **Paquete:** [HU014 Crear plan de alimentación](../../arquitectura/guias-desarrollo/tareas-hu/HU014-crear-plan-alimentacion.md).
+
+#### HU015 — Crear servicio
+
+- **Narrativa:** como profesional registrado, quiero crear un servicio para preparar su oferta a los usuarios de SportApp.
+- **Alcance:** formulario web con categoría, modalidad, descripción, tarifa en COP, unidad de cobro y disponibilidad inicial opcional; el servicio nace como `DRAFT`, versión `1`.
+- **Criterios clave:** el proveedor se toma de la identidad y no del cuerpo; se rechazan moneda, tarifa, catálogos o longitudes inválidas; crear el borrador no publica, contrata ni cobra el servicio.
+- **Paquete:** [HU015 Crear servicio](../../arquitectura/guias-desarrollo/tareas-hu/HU015-crear-servicio.md).
+
+#### HU016 — Seleccionar o cambiar plan de afiliación
+
+- **Narrativa:** como deportista registrado con plan gratuito inicial, quiero comparar y cambiar mi plan de afiliación para acceder a servicios acordes con mis necesidades.
+- **Alcance:** pantalla web «Mi plan» con plan actual, capacidades y ofertas mensual, trimestral o anual; cambio inmediato e historial, sin procesamiento de pagos.
+- **Criterios clave:** mantiene una sola suscripción `ACTIVE`; rechaza planes o periodicidades incoherentes sin alterar la afiliación actual; los tres planes, versiones, ofertas y capacidades deben quedar precargados al iniciar el backend.
+- **Regla:** los planes pagos producen un compromiso informativo `PENDING_EXTERNAL`; SportApp no afirma ni procesa el cobro.
+- **Paquete:** [HU016 Seleccionar o cambiar plan](../../arquitectura/guias-desarrollo/tareas-hu/HU016-seleccionar-plan-afiliacion.md).
+
+#### HU019 — Publicar servicios
+
+- **Narrativa:** como profesional registrado, quiero publicar un servicio completo para hacerlo visible a los usuarios.
+- **Alcance:** revisión web del borrador y requisitos faltantes; transición a `PUBLISHED`, outbox transaccional y publicación asíncrona de `servicio.publicado.v1` mediante Pub/Sub.
+- **Criterios clave:** exige tarifa válida y al menos un intervalo futuro; un borrador incompleto conserva su estado y enumera los faltantes; solo el propietario con `services.publish` puede publicarlo.
+- **Arquitectura:** Servicios complementarios conserva una sola base de datos y no aplica CQRS; HU020 consulta esa misma base.
+- **Paquete:** [HU019 Publicar servicios](../../arquitectura/guias-desarrollo/tareas-hu/HU019-publicar-servicios.md).
+
+#### HU024 — Publicar evento
+
+- **Narrativa:** como organizador, quiero publicar un evento completo para hacerlo visible y permitir inscripciones.
+- **Alcance:** lista web de borradores y publicados, detalle, requisitos faltantes y confirmación; transición `DRAFT` → `PUBLISHED` con `published_at` y versión incrementada.
+- **Criterios clave:** solo el propietario con `events.publish` puede publicar; un evento inválido o iniciado permanece como borrador y devuelve los faltantes; repetir una publicación válida no crea una segunda transición.
+- **Dependencia:** parte del borrador creado por HU021; no exige tarifa de HU025.
+- **Paquete:** [HU024 Publicar evento](../../arquitectura/guias-desarrollo/tareas-hu/HU024-publicar-eventos-deportivos.md).
+
+#### HU028 — Sugerir planes de entrenamiento
+
+- **Narrativa:** como deportista, quiero recibir plantillas de plan de entrenamiento publicadas por profesionales compatibles con mi deporte y objetivo para elegir una adecuada.
+- **Alcance:** publicación y retiro web de plantillas profesionales y consulta de sugerencias para web y móvil; las coincidencias se explican mediante razones visibles.
+- **Criterios clave:** exige coincidencia de deporte para personalizar y prioriza el objetivo; sin contexto devuelve una lista explícitamente no personalizada con `missing_context`; sugerir una plantilla no la asigna ni inicia como plan de HU010.
+- **Dependencia:** utiliza deportes y objetivo registrados por HU006.
+- **Paquete:** [HU028 Sugerir planes de entrenamiento](../../arquitectura/guias-desarrollo/tareas-hu/HU028-sugerir-planes-entrenamiento.md).
+
+#### HU033 — Ver tablero de entrenamientos
+
+- **Narrativa:** como deportista, quiero ver un tablero de entrenamientos realizados para comprender mi actividad y progreso.
+- **Alcance:** tablero móvil para periodos de 7, 30 o 90 días o personalizado, con totales, distribución semanal y por deporte, fuentes y últimos indicadores FTP/VO₂max; incluye alternativa textual y caché cifrada.
+- **Criterios clave:** agrega sesiones e indicadores en un periodo máximo de 366 días; sin datos devuelve totales en cero y un estado vacío, sin inventar gráficos; solo el deportista consulta su propio tablero.
+- **Dependencia:** requiere el historial de sesiones generado por HU032; puede incorporar indicadores de HU034 y sesiones provenientes de Strava cuando exista HU031.
+- **Paquete:** [HU033 Ver tablero de entrenamientos](../../arquitectura/guias-desarrollo/tareas-hu/HU033-ver-tablero-entrenamientos.md).
 
 ## 8. Tablero del proyecto — 10 puntos
 
@@ -258,7 +423,7 @@ El video continúa pendiente de publicación. Debe demostrar registro, plan de e
 - [x] Resultados de CI y pruebas identificados.
 - [x] Burndown, velocidad, valor, release burndown y cobertura actualizados.
 - [x] Retrospectiva registrada.
-- [x] Nueve HU del Sprint 2 enlazadas a sus paquetes detallados.
+- [x] Diez HU del Sprint 1 y nueve HU del Sprint 2 documentadas con narrativa, alcance, criterios, estado, estimación, valor y paquete.
 - [x] GitHub Project sincronizado con las siete HU aceptadas y HU041–HU043.
 - [ ] Release móvil publicada.
 - [ ] Release coordinada de plataforma publicada.
