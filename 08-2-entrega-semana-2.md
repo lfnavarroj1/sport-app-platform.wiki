@@ -429,6 +429,6 @@ El video continúa pendiente de publicación. Debe demostrar registro, plan de e
 | Repositorio móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
 | Tablero de actividades | [SportApp Platform — GitHub Project](https://github.com/users/lfnavarroj1/projects/4) |
 | Wiki del proyecto | [SportApp Platform Wiki](https://github.com/lfnavarroj1/sport-app-platform/wiki) |
-| Versión web de esta entrega | [Entrega de la semana 1](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-2-entrega-semana-2) |
+| Versión web de esta entrega | [Entrega de la semana 2](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-2-entrega-semana-2) |
 
 [Volver a Entregas semanales](08-entregas)
