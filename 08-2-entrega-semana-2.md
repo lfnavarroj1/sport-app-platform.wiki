@@ -411,23 +411,24 @@ La descripción y la portada del Project también reflejan 43 HU, 107 PHU, 107 p
 
 El video continúa pendiente de publicación. Debe demostrar registro, plan de entrenamiento, historial, disponibilidad, creación y publicación de eventos, además de las releases y los gráficos de cierre.
 
+## 9. Video con evidencias y funcionalidad — 15 puntos
+
+El video continúa pendiente de publicación. Debe demostrar registro, plan de entrenamiento, historial, disponibilidad, creación y publicación de eventos, además de las releases y los gráficos de cierre.
+
 | Evidencia | Estado |
 | --- | --- |
-| Guion | Pendiente |
-| Grabación funcional | Pendiente |
-| Enlace público o con permisos para el evaluador | Pendiente |
+| Youtube | https://youtu.be/Dr4_PwC--dI|
 
-## 10. Lista de verificación
+## 10. Enlaces oficiales del proyecto
 
-- [x] PR y releases enlazados.
-- [x] Resultados de CI y pruebas identificados.
-- [x] Burndown, velocidad, valor, release burndown y cobertura actualizados.
-- [x] Retrospectiva registrada.
-- [x] Diez HU del Sprint 1 y nueve HU del Sprint 2 documentadas con narrativa, alcance, criterios, estado, estimación, valor y paquete.
-- [x] GitHub Project sincronizado con las siete HU aceptadas y HU041–HU043.
-- [ ] Release móvil publicada.
-- [ ] Release coordinada de plataforma publicada.
-- [ ] Video funcional publicado.
-- [ ] Diferencia de puntaje de la rúbrica confirmada con el docente.
+| Recurso | Enlace |
+| --- | --- |
+| Repositorio integrador y de infraestructura | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
+| Repositorio backend | [`sport-app-backend`](https://github.com/lfnavarroj1/sport-app-backend) |
+| Repositorio frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
+| Repositorio móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
+| Tablero de actividades | [SportApp Platform — GitHub Project](https://github.com/users/lfnavarroj1/projects/4) |
+| Wiki del proyecto | [SportApp Platform Wiki](https://github.com/lfnavarroj1/sport-app-platform/wiki) |
+| Versión web de esta entrega | [Entrega de la semana 1](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-2-entrega-semana-2) |
 
-> La entrega de la semana 1 y sus activos permanecen inmutables; solo se usaron como referencia de estructura y lectura de métricas.
+[Volver a Entregas semanales](08-entregas)
