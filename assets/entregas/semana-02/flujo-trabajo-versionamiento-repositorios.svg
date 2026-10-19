@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc">
+  <title id="title">Flujo de trabajo y estrategia de versionamiento por repositorio</title>
+  <desc id="desc">Flujo observado en backend, frontend web, aplicación móvil y plataforma al cierre de la semana 2.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title{font:700 30px Arial,sans-serif;fill:#0f172a}.subtitle{font:400 16px Arial,sans-serif;fill:#475569}
+      .lane{font:700 19px Arial,sans-serif;fill:#fff}.lane2{font:400 13px Arial,sans-serif;fill:#dbeafe}
+      .bt{font:700 15px Arial,sans-serif;fill:#0f172a}.tx{font:400 13px Arial,sans-serif;fill:#334155}
+      .ok{font:700 13px Arial,sans-serif;fill:#166534}.pending{font:700 13px Arial,sans-serif;fill:#9a3412}
+      .arrow{stroke:#64748b;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1400" height="860" fill="#f8fafc"/>
+  <rect x="24" y="20" width="1352" height="816" rx="18" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/>
+  <text x="60" y="64" class="title">Flujo de trabajo y estrategia de versionamiento</text>
+  <text x="60" y="91" class="subtitle">Estado real de los repositorios al cierre de la semana 2</text>
+
+  <!-- Backend -->
+  <rect x="60" y="125" width="180" height="115" rx="14" fill="#1d4ed8"/>
+  <text x="82" y="164" class="lane">Backend</text><text x="82" y="190" class="lane2">ci · release-validation</text>
+  <rect x="275" y="136" width="170" height="93" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="360" y="168" text-anchor="middle" class="bt">feature / fix / chore</text><text x="360" y="195" text-anchor="middle" class="tx">Trabajo por HU y PR</text>
+  <path d="M445 183H482" class="arrow"/>
+  <rect x="490" y="136" width="170" height="93" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="575" y="168" text-anchor="middle" class="bt">develop</text><text x="575" y="195" text-anchor="middle" class="tx">Integración y CI</text>
+  <path d="M660 183H697" class="arrow"/>
+  <rect x="705" y="136" width="170" height="93" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="790" y="168" text-anchor="middle" class="bt">Release PR #34</text><text x="790" y="195" text-anchor="middle" class="tx">develop → main</text>
+  <path d="M875 183H912" class="arrow"/>
+  <rect x="920" y="136" width="210" height="93" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="1025" y="168" text-anchor="middle" class="bt">main + tag SemVer</text><text x="1025" y="195" text-anchor="middle" class="tx">v0.1.0 → v0.1.1 → v0.2.0</text>
+  <rect x="1160" y="153" width="160" height="60" rx="30" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1240" y="178" text-anchor="middle" class="ok">PUBLICADA</text><text x="1240" y="199" text-anchor="middle" class="tx">Backend v0.2.0</text>
+
+  <!-- Frontend -->
+  <rect x="60" y="260" width="180" height="115" rx="14" fill="#0369a1"/>
+  <text x="82" y="299" class="lane">Frontend web</text><text x="82" y="325" class="lane2">ci-web · release-web</text>
+  <rect x="275" y="271" width="170" height="93" rx="12" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="360" y="303" text-anchor="middle" class="bt">feature / fix / chore</text><text x="360" y="330" text-anchor="middle" class="tx">Cambios Angular y PR</text>
+  <path d="M445 318H482" class="arrow"/>
+  <rect x="490" y="271" width="170" height="93" rx="12" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="575" y="303" text-anchor="middle" class="bt">develop</text><text x="575" y="330" text-anchor="middle" class="tx">Pruebas y compilación</text>
+  <path d="M660 318H697" class="arrow"/>
+  <rect x="705" y="271" width="170" height="93" rx="12" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="790" y="303" text-anchor="middle" class="bt">Release PR #28</text><text x="790" y="330" text-anchor="middle" class="tx">develop → main</text>
+  <path d="M875 318H912" class="arrow"/>
+  <rect x="920" y="271" width="210" height="93" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="1025" y="303" text-anchor="middle" class="bt">main + tag SemVer</text><text x="1025" y="330" text-anchor="middle" class="tx">v0.1.0 → v0.1.1 → v0.2.0</text>
+  <rect x="1160" y="288" width="160" height="60" rx="30" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1240" y="313" text-anchor="middle" class="ok">PUBLICADA</text><text x="1240" y="334" text-anchor="middle" class="tx">Web v0.2.0</text>
+
+  <!-- Mobile -->
+  <rect x="60" y="395" width="180" height="115" rx="14" fill="#7c3aed"/>
+  <text x="82" y="434" class="lane">Aplicación móvil</text><text x="82" y="460" class="lane2">ci-mobile · release-mobile</text>
+  <rect x="275" y="406" width="170" height="93" rx="12" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="360" y="438" text-anchor="middle" class="bt">feature / fix / chore</text><text x="360" y="465" text-anchor="middle" class="tx">Cambios Android y PR</text>
+  <path d="M445 453H482" class="arrow"/>
+  <rect x="490" y="406" width="170" height="93" rx="12" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="575" y="438" text-anchor="middle" class="bt">develop</text><text x="575" y="465" text-anchor="middle" class="tx">Integración y ci-mobile</text>
+  <path d="M660 453H697" class="arrow"/>
+  <rect x="705" y="406" width="170" height="93" rx="12" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="790" y="438" text-anchor="middle" class="bt">PR #16</text><text x="790" y="465" text-anchor="middle" class="tx">APK y flujo versionados</text>
+  <path d="M875 453H912" class="arrow"/>
+  <rect x="920" y="406" width="210" height="93" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-dasharray="7 5"/>
+  <text x="1025" y="438" text-anchor="middle" class="bt">Siguiente hito</text><text x="1025" y="465" text-anchor="middle" class="tx">main + tag + APK/AAB</text>
+  <rect x="1160" y="423" width="160" height="60" rx="30" fill="#ffedd5" stroke="#f97316"/>
+  <text x="1240" y="448" text-anchor="middle" class="pending">PENDIENTE</text><text x="1240" y="469" text-anchor="middle" class="tx">Sin release publicada</text>
+
+  <!-- Platform -->
+  <rect x="60" y="530" width="180" height="115" rx="14" fill="#475569"/>
+  <text x="82" y="569" class="lane">Plataforma</text><text x="82" y="595" class="lane2">validate-platform</text>
+  <rect x="275" y="541" width="170" height="93" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="360" y="573" text-anchor="middle" class="bt">PR #45–#47</text><text x="360" y="600" text-anchor="middle" class="tx">Infraestructura</text>
+  <path d="M445 588H482" class="arrow"/>
+  <rect x="490" y="541" width="170" height="93" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="575" y="573" text-anchor="middle" class="bt">main</text><text x="575" y="600" text-anchor="middle" class="tx">Integración actual por PR</text>
+  <path d="M660 588H697" class="arrow"/>
+  <rect x="705" y="541" width="170" height="93" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="790" y="573" text-anchor="middle" class="bt">Validación</text><text x="790" y="600" text-anchor="middle" class="tx">Terraform, Helm y CI</text>
+  <path d="M875 588H912" class="arrow"/>
+  <rect x="920" y="541" width="210" height="93" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-dasharray="7 5"/>
+  <text x="1025" y="573" text-anchor="middle" class="bt">Release coordinada</text><text x="1025" y="600" text-anchor="middle" class="tx">Manifiesto + tag propio</text>
+  <rect x="1160" y="558" width="160" height="60" rx="30" fill="#ffedd5" stroke="#f97316"/>
+  <text x="1240" y="583" text-anchor="middle" class="pending">PENDIENTE</text><text x="1240" y="604" text-anchor="middle" class="tx">Sin release publicada</text>
+
+  <!-- Coordinated release -->
+  <rect x="60" y="685" width="1260" height="115" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="85" y="719" class="bt">Release coordinada de la solución</text>
+  <rect x="85" y="738" width="250" height="43" rx="10" fill="#fff" stroke="#94a3b8"/><text x="210" y="765" text-anchor="middle" class="tx">Versiones y digest de componentes</text>
+  <path d="M335 760H385" class="arrow"/>
+  <rect x="393" y="738" width="230" height="43" rx="10" fill="#fff" stroke="#94a3b8"/><text x="508" y="765" text-anchor="middle" class="tx">Manifiesto de plataforma</text>
+  <path d="M623 760H673" class="arrow"/>
+  <rect x="681" y="738" width="230" height="43" rx="10" fill="#fff" stroke="#94a3b8"/><text x="796" y="765" text-anchor="middle" class="tx">Validación integrada</text>
+  <path d="M911 760H961" class="arrow"/>
+  <rect x="969" y="738" width="250" height="43" rx="10" fill="#fff" stroke="#94a3b8"/><text x="1094" y="765" text-anchor="middle" class="tx">Tag plataforma → producción</text>
+  <circle cx="1248" cy="759" r="8" fill="#f97316"/><text x="1265" y="765" class="pending">Pendiente</text>
+
+  <circle cx="70" cy="819" r="7" fill="#22c55e"/><text x="85" y="824" class="tx">Publicado: backend y frontend web v0.2.0</text>
+  <circle cx="410" cy="819" r="7" fill="#f97316"/><text x="425" y="824" class="tx">Pendiente: publicación móvil y release coordinada de plataforma</text>
+</svg>

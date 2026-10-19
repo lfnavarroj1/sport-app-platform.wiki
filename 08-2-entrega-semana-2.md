@@ -60,6 +60,20 @@ El responsable del producto ratificó que una HU incluida de forma completa en l
 | Aplicación móvil | PR HU003 #3, HU032 #8/#14, HU035 #9, HU004 #13 y [HU034 #15](https://github.com/lfnavarroj1/sport-app-movil/pull/15) | Integrados en `develop`; sin release móvil |
 | Plataforma | [PR #45](https://github.com/lfnavarroj1/sport-app-platform/pull/45), [#46](https://github.com/lfnavarroj1/sport-app-platform/pull/46) y [#47](https://github.com/lfnavarroj1/sport-app-platform/pull/47) | Integrados en `main`; sin release de plataforma |
 
+#### Evidencia visual por repositorio
+
+![Figura 1. Ejecuciones de integración continua y preparación del release de la aplicación móvil](assets/entregas/semana-02/fig1.png)
+
+*Figura 1. Aplicación móvil: ejecuciones de `ci-mobile` y `release-mobile`, incluidas las integraciones de HU032, HU034 y el versionamiento del APK mediante el PR #16.*
+
+![Figura 2. Ejecuciones de integración continua y release del backend](assets/entregas/semana-02/fig2.png)
+
+*Figura 2. Backend: validaciones exitosas de integración y del release `v0.2.0`, incluida la promoción a `main` mediante el PR #34.*
+
+![Figura 3. Ejecuciones de integración continua y release del frontend web](assets/entregas/semana-02/fig3.png)
+
+*Figura 3. Frontend web: publicación de `v0.2.0` mediante el PR #28. La evidencia también muestra una ejecución fallida de `v0.1.2` y sus ejecuciones posteriores exitosas, comprobando que la canalización detecta errores antes de aceptar una versión.*
+
 ### 4.2 Flujo de trabajo y estrategia de versionamiento — 5 puntos
 
 Se demostró el recorrido `feature/*` → `develop` → PR de release a `main` → tag SemVer en backend y frontend. Las releases `v0.1.0`, `v0.1.1` y `v0.2.0` se publicaron el 18 de octubre, hora de Bogotá. La validación de `v0.2.0` terminó en verde en ambos componentes:
@@ -68,6 +82,10 @@ Se demostró el recorrido `feature/*` → `develop` → PR de release a `main` �
 - [Frontend release-web 39188316135](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/39188316135): checks, cobertura, Playwright, contenedor y evidencia.
 
 La release coordinada de plataforma y la release móvil siguen pendientes. Por eso las historias exclusivamente móviles o multicanal no se cierran todavía.
+
+![Figura 4. Flujo de trabajo y estrategia de versionamiento por repositorio](assets/entregas/semana-02/flujo-trabajo-versionamiento-repositorios.svg)
+
+*Figura 4. Flujo aplicado hasta la semana 2. Backend y frontend web completaron la promoción `develop` → `main` y publicaron `v0.2.0`; móvil dispone de CI y flujo de release, pero aún debe publicar su artefacto versionado; plataforma integra actualmente por PR a `main` y conserva pendiente la release coordinada de la solución.*
 
 ### 4.3 Ejecución de pruebas — 10 puntos
 
