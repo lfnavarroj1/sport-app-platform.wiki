@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Burndown del Sprint 1 al cierre de la semana 2</title>
+  <desc id="desc">Trabajo esperado de 27 a 0 PHU y trabajo real de 27 a 10 PHU restantes.</desc>
+  <rect width="960" height="560" fill="#ffffff" rx="12"/>
+  <text x="480" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Burndown de desarrollo — Sprint 1</text>
+  <text x="480" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">Trabajo pendiente según historias aceptadas</text>
+  <line x1="260" y1="94" x2="315" y2="94" stroke="#2563eb" stroke-width="4"/><text x="325" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Saldo esperado</text>
+  <line x1="510" y1="94" x2="565" y2="94" stroke="#dc2626" stroke-width="4"/><text x="575" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Saldo real</text>
+  <line x1="105" y1="130" x2="105" y2="455" stroke="#374151" stroke-width="2"/><line x1="105" y1="455" x2="850" y2="455" stroke="#374151" stroke-width="2"/>
+  <g stroke="#d1d5db" stroke-width="1"><line x1="105" y1="135" x2="850" y2="135" stroke-dasharray="5 5"/><line x1="105" y1="295" x2="850" y2="295" stroke-dasharray="5 5"/><line x1="105" y1="455" x2="850" y2="455"/></g>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#374151"><text x="88" y="140" text-anchor="end">27</text><text x="88" y="300" text-anchor="end">13,5</text><text x="88" y="460" text-anchor="end">0</text><text x="105" y="482" text-anchor="middle">Inicio</text><text x="477" y="482" text-anchor="middle">Fin semana 1</text><text x="850" y="482" text-anchor="middle">Fin semana 2</text></g>
+  <text x="28" y="295" transform="rotate(-90 28 295)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">PHU restantes</text>
+  <polyline points="105,135 477,295 850,455" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#2563eb"><circle cx="105" cy="135" r="7"/><circle cx="477" cy="295" r="7"/><circle cx="850" cy="455" r="7"/></g>
+  <polyline points="105,135 477,135 850,337" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#dc2626"><circle cx="105" cy="135" r="7"/><circle cx="477" cy="135" r="7"/><circle cx="850" cy="337" r="8"/></g>
+  <text x="795" y="326" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">10 reales</text>
+  <rect x="300" y="510" width="360" height="34" rx="7" fill="#fee2e2" stroke="#fecaca"/><text x="480" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#991b1b">Cierre: 10 PHU de arrastre</text>
+</svg>
