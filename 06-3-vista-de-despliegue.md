@@ -2,105 +2,174 @@
 
 ## Objetivo
 
-Esta vista muestra dónde se proyecta ejecutar cada componente. La topología GCP es un objetivo arquitectónico; todavía no constituye evidencia de un ambiente remoto desplegado.
+Esta vista muestra dónde se ejecuta cada componente de SportApp en producción, tal como quedó implementado en `sport-app-platform` y aplicado en GCP en octubre de 2026. La infraestructura se divide en dos proyectos:
 
-## Topología objetivo en GCP
+- un **proyecto de gestión**, que se conserva siempre;
+- un **proyecto de producción**, cuyo plano costoso se enciende y apaga según la necesidad.
+
+## Topología implementada en GCP
 
 ```mermaid
 flowchart TB
-    USERS[Usuarios]
-    MOBILE[Aplicación Android]
-    STRAVA[API Strava]
+    USERS[Usuarios web]
+    MOBILE["Aplicación Android<br/>APK de producción"]
+    EXT[Servicios de terceros]
 
-    subgraph GCP[GCP · región us-central1]
-      AR[Artifact Registry]
+    subgraph MGMT[Proyecto de gestión · se conserva]
+      STATE[("Estado Terraform<br/>GCS versionado")]
+      CB["Cloud Build<br/>release-backend · release-frontend<br/>promote-release"]
+      EVI[("Evidencia de releases")]
+      CD["Cloud Deploy<br/>aprobación humana obligatoria"]
+    end
 
-      subgraph RUN[Cloud Run]
-        WEB[Aplicación Angular]
-        BFW[BFF web]
-        BFM[BFF móvil]
+    subgraph PROD[Proyecto de producción · us-central1]
+      AR["Artifact Registry<br/>sportapp-backend · sportapp-frontend"]
+
+      subgraph RUN[Cloud Run · URL públicas provisionales]
+        WEB[web]
+        BFW[bff-web]
+        BFM[bff-mobile]
       end
 
-      EDGE[API Gateway e Ingress]
-
-      subgraph VPC[VPC del proyecto]
-        FN["Cloud Functions<br/>integración y terceros"]
-        PS[Pub/Sub]
-
-        subgraph GKE[GKE · servicios core]
-          U[Usuarios]
-          A[Afiliación]
-          S[Servicios]
-          T[Entrenamientos]
-          E[Eventos]
-          CQRS["Publicadores y proyectores<br/>por dominio CQRS"]
+      subgraph VPC[VPC sportapp-prod-vpc]
+        subgraph GKE[GKE regional · 3 zonas · namespace sportapp]
+          ILB["Balanceadores internos<br/>IP fija por API"]
+          APIS["APIs, 2 réplicas cada una<br/>usuarios · afiliación · servicios<br/>entrenamientos · eventos · terceros"]
+          WORK["Publicadores outbox, proyectores<br/>y consumidor de alta gratuita"]
+          JOBS["Jobs de migración<br/>uno por base y release"]
         end
-
-        SQLW[("Cloud SQL<br/>escritura y bases únicas")]
-        SQLR[("Cloud SQL<br/>modelos de lectura")]
+        SQL[("Cloud SQL PostgreSQL 17<br/>regional HA · IP privada<br/>8 bases lógicas")]
+        NAT[Cloud NAT]
       end
+
+      PS["Pub/Sub<br/>tópico, proyector y DLQ por dominio"]
+      SM[Secret Manager]
+      OBS[Logging y Monitoring]
     end
 
     USERS --> WEB
-    USERS --> MOBILE
-    WEB --> BFW --> EDGE
-    MOBILE --> BFM --> EDGE
-    EDGE --> GKE
-    EDGE --> FN
-    GKE --> SQLW
-    GKE --> SQLR
-    GKE <--> PS
-    CQRS <--> PS
-    CQRS --> SQLW
-    CQRS --> SQLR
-    FN <--> PS
-    FN <--> STRAVA
-    AR -. imágenes .-> RUN
-    AR -. imágenes .-> GKE
+    WEB --> BFW
+    MOBILE --> BFM
+    BFW -- egreso VPC directo --> ILB
+    BFM -- egreso VPC directo --> ILB
+    ILB --> APIS
+    APIS --> SQL
+    WORK --> SQL
+    JOBS --> SQL
+    WORK <--> PS
+    SM -. secretos copiados por Terraform .-> GKE
+    APIS -. salida a Internet .-> NAT -.-> EXT
+
+    CB --> AR
+    CB --> EVI
+    EVI --> CD
+    CD --> GKE
+    CD --> RUN
+    AR -. imágenes por digest .-> GKE
+    AR -. imágenes por digest .-> RUN
 ```
 
-## Correspondencia local y remota
+| Elemento | Implementación |
+| --- | --- |
+| Web y BFF | Cloud Run: `web`, `bff-web` y `bff-mobile`. Los BFF entran a la VPC por egreso directo, solo para rangos privados. |
+| Servicios core | GKE regional (`us-central1-a/b/c`), namespace `sportapp`. 15 Deployments: 6 APIs con 2 réplicas, publicadores outbox, proyectores CQRS y el consumidor de alta gratuita de Afiliación. |
+| Acceso de los BFF a las APIs | Un Service `LoadBalancer` interno con IP fija por API (usuarios, afiliación, servicios, entrenamientos y eventos). No hay API Gateway ni Ingress público. |
+| Datos | Una instancia Cloud SQL PostgreSQL 17 regional con alta disponibilidad, IP privada, PITR y 14 respaldos. Aloja 8 bases lógicas, una por modelo y dominio, cada dominio con su usuario (ADR-023). |
+| Migraciones | Jobs de Kubernetes que crea Cloud Deploy en cada release, antes de actualizar los Deployments. |
+| Mensajería | Pub/Sub: un tópico `sportapp.<dominio>.v1` por dominio CQRS con su suscripción de proyección y su DLQ; tópicos de integración de Afiliación y Servicios; suscripción filtrada de alta gratuita. |
+| Imágenes | Artifact Registry con un repositorio por componente, tags inmutables y referencias por digest. |
+| Secretos | Secret Manager (contraseñas por dominio y clave JWT). Terraform los copia como Secrets de Kubernetes; nunca se guardan en Git. |
+| Identidades | Una cuenta de servicio por carga, mediante Workload Identity. Cuentas separadas para construir, promover, desplegar y aplicar Terraform. |
+| Observabilidad | Cloud Logging y alertas de Cloud Monitoring sobre las suscripciones de proyección. |
 
-| Capacidad | Desarrollo local | Objetivo GCP |
+## Diferencias con el diseño original
+
+| Diseño original | Implementado | Motivo |
 | --- | --- | --- |
-| Clientes y BFF | Procesos locales o contenedores | Angular y BFF en Cloud Run. |
-| Servicios core | Docker Desktop Kubernetes, namespace `sportapp-local` | Deployments en GKE. |
-| Base de datos | PostgreSQL local o contenedor de pruebas | Cloud SQL PostgreSQL. |
-| Mensajería | Dobles o emuladores cuando se definan | Google Cloud Pub/Sub. |
-| Imágenes | Docker local | Artifact Registry. |
-| Configuración | Composición Terraform y overlay local desde plataforma; manifiestos internos permanecen en cada componente | Raíces Terraform y overlays por ambiente centralizados en plataforma. |
-| Secretos | Variables locales no versionadas | Secret Manager e identidades de carga. |
-| Observabilidad | Logs y pruebas locales | Cloud Logging, Monitoring, métricas, alertas y SLO. |
+| API Gateway e Ingress entre BFF y servicios | Balanceadores internos de GKE con IP fija, a los que los BFF llegan por la VPC | El tráfico BFF → API es interno; la capa de borde pública sigue pendiente. |
+| Cloud Functions para integración y terceros | `third-party-management`, publicadores y consumidores como Deployments en GKE | Mismo modelo de despliegue, identidad y observabilidad para todas las cargas. |
+| Dos Cloud SQL (escritura y lectura) | Una instancia regional HA con 8 bases lógicas | Costo (ADR-023 y [costos estimados](06-8-costos-estimados-gcp)); separar instancias no cambia bases ni usuarios. |
+| Ambiente de staging | No existe | Desarrollo es local (Docker Desktop) y GCP aloja solo producción. |
 
-## Capacidad y disponibilidad propuestas
+## Correspondencia local y producción
 
-| Parámetro | Línea base | Advertencia |
+| Capacidad | Desarrollo local | Producción en GCP |
 | --- | --- | --- |
-| Región | `us-central1` | Debe evaluarse frente a usuarios latinoamericanos y residencia de datos. |
-| Zonas | `us-central1-a`, `b` y `c` | El failover multizona no está demostrado. |
-| Réplicas iniciales | Dos pods por microservicio | Es una hipótesis, no una capacidad garantizada. |
-| Recursos | 2 vCPU y 2 GB por pod | Requiere pruebas por servicio. |
-| Escalamiento | HPA entre 60 % y 80 % | Métrica, mínimo, máximo y estabilización pendientes. |
-| Carga de referencia | 1.000 solicitudes concurrentes | El experimento histórico no cumplió la meta de latencia menor a tres segundos. |
+| Web y BFF | Pods en Kubernetes de Docker Desktop, namespace `sportapp-local` | Cloud Run |
+| Servicios core | Deployments en Docker Desktop | Deployments en GKE, aplicados por Cloud Deploy |
+| Base de datos | Un PostgreSQL con las mismas 8 bases y usuarios | Cloud SQL regional HA |
+| Mensajería | Emulador de Pub/Sub con los mismos tópicos y suscripciones | Pub/Sub |
+| Imágenes | Docker local, tags `dev-*` | Artifact Registry por digest |
+| Configuración | Terraform `environments/local` | Terraform `production` y `production-workloads` |
+| Secretos | Archivos locales no versionados | Secret Manager y Workload Identity |
+| Observabilidad | Logs y pruebas locales | Cloud Logging y Monitoring |
 
-## Flujo de entrega previsto
+## Capacidad configurada
+
+| Parámetro | Valor en producción | Advertencia |
+| --- | --- | --- |
+| GKE | regional en 3 zonas, `e2-standard-4`, 3 a 9 nodos, canal `STABLE` | Sin prueba de pérdida de zona. |
+| Réplicas | 2 por API; 1 por worker | Hipótesis por validar con carga. |
+| Escalamiento de pods | sin HPA | Métricas y umbrales pendientes. |
+| Cloud SQL | `db-custom-2-7680` (2 vCPU, 7,5 GB), disco de 20 GB autoexpandible hasta 200 GB | Presupuesto de conexiones por dominio pendiente de medir. |
+| Cloud Run | 1 vCPU, 512 MiB, mínimo 1 y máximo 10 instancias, concurrencia 80 | Calibración pendiente. |
+| Pub/Sub | retención de 7 días, reintentos de 10 a 600 s, DLQ tras 10 entregas (5 en Usuarios) | — |
+| Carga de referencia | 1.000 solicitudes concurrentes (experimento histórico, latencia superior a 3 s) | No se ha repetido sobre esta topología. |
+
+## Flujo de entrega
 
 ```mermaid
 flowchart LR
-    PR[Pull request] --> CI[Calidad, pruebas y seguridad]
-    CI --> IMG[Imagen OCI por digest]
-    IMG --> AR[Artifact Registry]
-    AR --> INT[Integración local]
-    INT --> PROD[Producción con aprobación]
-    TF[Terraform de plataforma] --> INT
-    TF --> PROD
-    STG["Candidato futuro<br/>Staging no creado"]
-    INT -. requiere una decisión nueva .-> STG
-    STG -. promoción futura .-> PROD
+    PR["Pull request<br/>develop → main"] --> CI["GitHub Actions<br/>calidad y pruebas, sin identidad GCP"]
+    CI --> TAG[Tag vX.Y.Z en main]
+    TAG --> CB["Cloud Build en GCP<br/>pruebas, imágenes por digest y evidencia"]
+    CB --> AR[Artifact Registry]
+    CB --> EV[Evidencia]
+    EV --> PRM["promote-release<br/>lanzado por el operador"]
+    PRM --> CD[Release de Cloud Deploy]
+    CD --> AP{Aprobación humana}
+    AP --> MIG["Jobs de migración<br/>hasta Complete"]
+    MIG --> AP2{Aprobación}
+    AP2 --> DEP["Deployments en GKE<br/>rollout y smoke"]
+    AP --> CR["Cloud Run<br/>bff-web · bff-mobile · web"]
+    TF["Terraform desde la estación<br/>del operador"] --> INFRA[Infraestructura y configuración]
 ```
 
-Las líneas continuas muestran el flujo vigente: integración en el ambiente local y promoción manual a producción. Las líneas discontinuas representan una posibilidad futura. **Staging no existe actualmente** y no es un paso obligatorio del flujo; antes de crearlo se deberán aprobar su ubicación, raíz Terraform, proyecto, estado, identidad, presupuesto, política de datos, puerta de promoción y ciclo de apagado.
+- **GitHub** valida y crea los tags, pero nunca obtiene credenciales de GCP. Cloud Build lee el código mediante una conexión iniciada desde GCP.
+- **Cada componente** construye una sola vez y publica por digest. El promotor solo acepta imágenes del registro propio que coincidan con la evidencia.
+- **Cloud Deploy** exige aprobación en todos los targets. En el backend, las migraciones corren y terminan antes de actualizar los Deployments.
+- **Terraform** lo aplica solo el operador, impersonando una cuenta exclusiva. Administra la infraestructura, mientras que Cloud Deploy administra imágenes, Deployments y Jobs; ningún campo tiene dos dueños.
+- **La aplicación móvil** no participa en este despliegue. Se publica aparte, con su APK de producción firmado fuera de GitHub y apuntando a `bff-mobile`.
 
-Terraform está implementado en `sport-app-platform`: el ambiente de desarrollo local se aplicó y verificó, y la raíz de producción (red privada, GKE regional, Cloud SQL HA con PITR, Pub/Sub, WIF e identidades por carga) está validada, pero no aplicada. Continúan pendientes la aplicación en GCP, la capa de borde, RPO/RTO, SLO y la evidencia de despliegue remoto. Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
+## Operación: plano fijo y plano operativo
+
+| Plano | Recursos | Ciclo de vida |
+| --- | --- | --- |
+| Fijo | proyecto de gestión, estado, identidades, Cloud Build, Cloud Deploy, Artifact Registry, Secret Manager, red, Pub/Sub y observabilidad | Se crea una vez y se conserva. |
+| Operativo | GKE, Cloud SQL y Cloud Run | `sportapp-gcp.ps1 up` lo crea y `down` lo destruye. `down` elimina los datos de Cloud SQL, conserva las imágenes y los secretos, y no se aplica si alcanzaría el plano fijo. |
+
+Tras un `up`, la última release del backend se vuelve a promover: sus Jobs recrean los esquemas en la base nueva.
+
+## Estado y pendientes
+
+En octubre de 2026 se aplicaron en GCP el bootstrap y las raíces `production`, `production-workloads` y `delivery`. Cloud Build construyó las primeras releases de backend y frontend (`v0.2.0`), que se promovieron a Cloud Deploy. El primer ciclo destapó y corrigió varios problemas en la plataforma:
+
+- permisos de las cuentas de entrega;
+- namespace de los manifiestos de GKE;
+- render de los BFF;
+- dependencias de Artifact Registry.
+
+El plano operativo puede estar apagado en un momento dado.
+
+Pendientes:
+
+- evidencia completa de un rollout (migraciones, Deployments y smoke) y de un rollback;
+- capa de borde: dominio, TLS y protección perimetral de las URL de Cloud Run;
+- HPA, PodDisruptionBudget y anti-affinity por zona;
+- pruebas de carga y de pérdida de nodo o zona, y RTO/RPO medidos;
+- restricción `GRANT`/`REVOKE` de cada usuario de Cloud SQL a sus bases;
+- release de plataforma con el manifiesto completo (digests y evidencia).
+
+Véase [Infraestructura Terraform](06-7-infraestructura-terraform).
 
 [Volver a Arquitectura de la solución](06-arquitectura-de-la-solucion)

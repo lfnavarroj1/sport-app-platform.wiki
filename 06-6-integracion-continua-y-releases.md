@@ -1,26 +1,21 @@
 # Integración continua y releases
 
-> **Actualización 2026-10-10:** desarrollo es local, en el Kubernetes kubeadm de Docker Desktop, y GCP se usa solo para producción. Un merge a `develop` no aprovisiona ni despliega infraestructura en GCP. Luis Felipe Navarro Julio, único integrante del Grupo 17, actualiza su ambiente mediante la raíz Terraform `environments/local`; las imágenes se publican en Artifact Registry únicamente como parte de una release.
+> **Actualización 2026-10-25:** desarrollo es local, en el Kubernetes kubeadm de Docker Desktop, y GCP se usa solo para producción. Un merge a `develop` no aprovisiona ni despliega infraestructura en GCP. Las releases de backend y frontend web se coordinan juntas porque producen imágenes que deben publicarse y desplegarse en GCP; la release móvil se ejecuta por separado porque entrega un APK y no pasa por Cloud Build ni Cloud Deploy.
 
 ## Principio
 
-Backend, frontend web y móvil conservan versiones independientes. La versión de `sport-app-platform` representa una combinación compatible, probada y aceptada; no obliga a que todos los números de versión sean iguales.
+Backend, frontend web y móvil conservan versiones SemVer independientes. La plataforma registra qué versiones son compatibles, pero existen **dos recorridos de publicación**:
 
-```mermaid
-flowchart LR
-    HU[Push de una HU] --> CI[CI del componente]
-    CI --> PR[PR a develop]
-    PR --> DEV[Integración local]
-    DEV --> C[Release del componente]
-    C --> P[PR de plataforma]
-    P --> ST[Integración local y validación de release]
-    ST --> V[Versión de plataforma]
-    V --> PROD[Promoción aprobada]
-```
+1. **Release cloud:** backend y frontend web se coordinan con `sportapp-release.ps1`; sus tags disparan Cloud Build, sus imágenes se fijan por digest y se promueven con aprobación mediante `sportapp-gcp.ps1 promote`.
+2. **Release móvil:** Android se publica con `sportapp-release-movil.ps1`; el script compila y firma el APK en la estación del operador, lo adjunta a su GitHub Release y registra su checksum. No crea imágenes ni ejecuta Cloud Build o Cloud Deploy.
+
+![Estrategia separada de releases de SportApp](assets/entregas/semana-03/estrategia-release-separada.svg)
+
+La aplicación móvil consume el `bff-mobile` productivo cuando el plano operativo está encendido, pero esa dependencia de ejecución no obliga a publicar el APK en la misma operación que backend y frontend web.
 
 ## Flujo Git por repositorio
 
-El flujo siguiente se aplica de manera independiente en `sport-app-backend`, `sport-app-frontend`, `sport-app-movil` y `sport-app-platform`. Cada repositorio conserva su historial, ramas, pull requests, CI y versión. Compartir el identificador `HUxxx` permite relacionar el trabajo, pero no mezcla los repositorios ni autoriza a publicar cambios de uno desde otro.
+El flujo Git se aplica de manera independiente en `sport-app-backend`, `sport-app-frontend`, `sport-app-movil` y `sport-app-platform`. Cada repositorio conserva su historial, ramas, pull requests, CI y versión. Compartir el identificador `HUxxx` permite relacionar el trabajo, pero no mezcla los repositorios ni autoriza a publicar cambios de uno desde otro. La diferencia aparece después de etiquetar: backend y web continúan hacia GCP; móvil continúa hacia el APK firmado.
 
 ### Responsabilidad de cada rama
 
@@ -29,10 +24,10 @@ El flujo siguiente se aplica de manera independiente en `sport-app-backend`, `sp
 | `main` | releases y hotfix aprobados | no aplica | conservar el estado estable, liberable y etiquetado; no recibe desarrollo directo |
 | `develop` | `main` al iniciar el flujo | `release/*` | integrar el siguiente sprint y recibir features y retornos de release/hotfix |
 | `feature/HUxxx-descripcion` | `develop` | `develop`, mediante PR | implementar la parte de una HU que pertenece a ese repositorio |
-| `release/vX.Y.Z` | `develop` | `main` y retorno a `develop` | congelar y estabilizar la versión; no acepta funcionalidades nuevas |
+| `release/vX.Y.Z` | `develop` | `main` y retorno a `develop` | rama opcional para estabilizaciones excepcionales; el script vigente publica mediante PR directo `develop` → `main` |
 | `hotfix/vX.Y.Z-descripcion` | `main` o el tag vigente | `main`, `develop` y una release activa | corregir urgentemente una versión liberada y evitar que el defecto reaparezca |
 
-### Flujo normal de una HU y una release
+### Flujo normal de una HU y separación de la release
 
 ```mermaid
 flowchart TB
@@ -41,12 +36,15 @@ flowchart TB
     W --> CI["4. Ejecutar CI"]
     CI --> PRD["5. Abrir PR hacia develop"]
     PRD --> MD["6. Revisar y fusionar en develop"]
-    MD --> R["7. Crear release/vX.Y.Z"]
-    R --> E["8. Estabilizar y publicar componente"]
-    E --> PP["9. Actualizar manifiesto y submódulo en plataforma"]
-    PP --> PRM["10. PR de release hacia main"]
-    PRM --> TAG["11. Crear tag y promover los mismos artefactos"]
-    TAG --> RET["12. Retornar correcciones a develop"]
+    MD --> DONE["7. HU finalizada en develop"]
+    DONE --> R["8. PR de release develop → main y tag vX.Y.Z"]
+    R --> CLOUD{"Tipo de artefacto"}
+    CLOUD -->|Backend o web| OCI["Cloud Build: imagen por digest"]
+    OCI --> GCP["Cloud Deploy: promoción aprobada a GCP"]
+    CLOUD -->|Móvil| APK["APK firmado + SHA-256 en GitHub Release"]
+    GCP --> P["9. Registrar versión en plataforma"]
+    APK --> P
+    P --> RET["10. Retornar correcciones a develop"]
 ```
 
 1. Se selecciona la HU en GitHub Projects, se determinan los repositorios afectados y se actualiza `develop` en cada uno.
@@ -55,12 +53,10 @@ flowchart TB
 4. El push ejecuta la CI correspondiente y nunca fusiona automáticamente.
 5. Cada feature abre su propio PR hacia `develop`.
 6. El PR se revisa y se fusiona únicamente cuando los checks y criterios aplicables están aprobados.
-7. Cuando el alcance del sprint está completo se crea `release/vX.Y.Z` en los repositorios que deban publicar versión.
-8. La release se congela, se estabiliza y publica el artefacto del componente una sola vez; su digest o checksum queda inmutable.
-9. `sport-app-platform` actualiza los punteros de submódulos y `release-manifest.yaml` con esas versiones exactas.
-10. La release de plataforma abre su PR hacia `main` y ejecuta la validación integrada.
-11. Después de aprobarla se crea el tag de plataforma y se promueven los mismos artefactos validados.
-12. Toda corrección realizada durante la estabilización regresa mediante PR a `develop`.
+7. Al completar todos los componentes aplicables, la HU se considera finalizada en `develop`; este cierre no se confunde con una publicación.
+8. Cuando se decide publicar, el script crea o reutiliza un PR `develop` → `main` y después del merge crea un tag independiente en cada repositorio afectado. Backend y web producen imágenes OCI en GCP; móvil produce un APK firmado fuera de GCP. Una rama `release/*` queda reservada para estabilizaciones excepcionales y no forma parte del camino automatizado vigente.
+9. `sport-app-platform` actualiza los punteros de submódulos y `release-manifest.yaml` con esas versiones exactas. Para backend y frontend también registra los digests que se promoverán.
+10. Toda corrección realizada durante la estabilización regresa mediante PR a `develop`.
 
 ### Flujo de hotfix
 
@@ -95,45 +91,109 @@ La HU sigue siendo una sola en el backlog. Sus tareas técnicas se distribuyen p
 | Push a una rama `feature/**`, `fix/**` o `chore/**` | calidad y pruebas rápidas | No |
 | PR hacia `develop` | validación completa, imagen candidata sin publicar y plan local seguro | No |
 | Merge a `develop` | código integrado; el responsable reconstruye y aplica su ambiente local cuando lo necesite | No despliega GCP |
-| PR de release de un componente | valida y publica su versión | No libera todo SportApp |
-| PR de release de plataforma | contratos, integración, E2E y composición en local; `staging` no existe | No despliega producción |
-| Versión de plataforma aprobada | promueve exactamente los artefactos probados | Producción con aprobación |
+| PR `develop` → `main` de un componente | valida la versión candidata; todavía no publica artefactos | No |
+| Tag de backend o frontend web | Cloud Build publica la imagen por digest en Artifact Registry | No despliega la imagen |
+| Tag móvil + script del operador | valida, compila, firma y adjunta el APK y sus checksums | No usa GCP para publicar |
+| `sportapp-gcp.ps1 promote` | crea releases de Cloud Deploy con las versiones exactas | Sí, únicamente después de las aprobaciones humanas |
 
 Un push nunca realiza merge automático. `main` y `develop` deben estar protegidas.
 
 ## ¿Desde dónde se libera?
 
-| Alcance | Repositorio responsable |
-| --- | --- |
-| Imágenes y versión backend | `sport-app-backend` |
-| Artefacto y versión web | `sport-app-frontend` |
-| APK/AAB y versión móvil | `sport-app-movil` |
-| Release completa de SportApp | `sport-app-platform` |
+| Recorrido | Repositorio que versiona | Artefacto | Publicación y destino |
+| --- | --- | --- | --- |
+| Cloud — backend | `sport-app-backend` | ocho imágenes OCI por digest | Cloud Build → Artifact Registry → GKE/Cloud Run mediante Cloud Deploy |
+| Cloud — frontend web | `sport-app-frontend` | imagen web por digest | Cloud Build → Artifact Registry → Cloud Run mediante Cloud Deploy |
+| Móvil — Android | `sport-app-movil` | APK firmado, `SHA256SUMS` y `artifact.txt` | GitHub Release; no se despliega en GCP |
+| Composición | `sport-app-platform` | manifiesto de versiones compatibles | registra submódulos, tags, commits, digests y checksums |
 
-La release completa comienza únicamente cuando cada componente modificado ya tiene un tag y un artefacto inmutable. La plataforma selecciona esas versiones, actualiza sus submódulos y crea un manifiesto con tags, commits y digests/checksums.
+La composición se actualiza cuando un componente publica una versión, pero **la release móvil no condiciona el despliegue cloud**. Backend y frontend pueden promoverse a producción con sus versiones exactas aunque el móvil mantenga otra cadencia. Del mismo modo, un APK puede publicarse sin crear una nueva imagen web o backend, siempre que apunte a un contrato de `bff-mobile` compatible.
 
-## Release completa
+## Release cloud de backend y frontend web
 
 ```mermaid
 sequenceDiagram
     participant B as Backend
     participant F as Frontend
+    participant CB as Cloud Build
     participant P as Plataforma
-    participant S as Integración local
-    participant R as Producción
+    participant CD as Cloud Deploy
+    participant R as GCP producción
 
-    B-->>P: versión + imágenes por digest
-    F-->>P: versión + artefacto por digest/checksum
-    P->>P: validar tags, commits, submódulos y contratos
-    P->>S: probar manifiesto candidato
-    S-->>P: E2E, smoke y versiones observadas
-    P->>P: aprobar y etiquetar versión de plataforma
-    P->>R: promover los mismos artefactos
+    B->>CB: tag vX.Y.Z
+    F->>CB: tag vA.B.C
+    CB-->>P: imágenes + evidencia por digest
+    P->>P: fijar submódulos, manifiesto y contratos
+    P->>CD: promover versiones exactas
+    CD->>CD: aprobación humana por rollout
+    CD->>R: desplegar los mismos digests
 ```
 
 > **Nota — digest y checksum:** un checksum es una huella digital del contenido, normalmente calculada con SHA-256. En una imagen OCI esa huella se expresa como un *digest* (`@sha256:...`). La versión o el tag identifica la release de forma legible, mientras que el digest/checksum permite comprobar que se promueven exactamente los mismos bytes que fueron validados y no un artefacto reconstruido o alterado.
 
-La operación se lanzará desde **Actions** de `sport-app-platform` mediante el workflow `prepare-platform-release.yml`, cuando este sea implementado.
+GitHub Actions valida la release, pero no recibe identidad GCP. Los tags de backend y frontend disparan triggers internos de Cloud Build; la promoción posterior se inicia desde la estación del operador y Cloud Deploy exige aprobación humana.
+
+## Release móvil independiente
+
+```mermaid
+sequenceDiagram
+    participant O as Operador
+    participant M as Repositorio móvil
+    participant CI as release-mobile
+    participant APK as Estación del operador
+    participant P as Plataforma
+
+    O->>M: PR develop → main y tag vX.Y.Z
+    M->>CI: validar la release
+    CI-->>O: validación completada
+    O->>APK: compilar y firmar el commit exacto del tag
+    APK-->>M: APK + SHA256SUMS + artifact.txt
+    O->>P: fijar submódulo, versionCode y checksum
+```
+
+La clave de firma permanece fuera de los repositorios. El APK incorpora `versionName`, `versionCode`, versión del sistema y URL productiva de `bff-mobile`. Su publicación no activa Cloud Build, Cloud Deploy ni un despliegue de infraestructura.
+
+## Cómo lanzar las releases mediante scripts
+
+Los tres comandos se ejecutan desde la raíz de `sport-app-platform`. Primero se valida el estado; luego se publica el tipo de artefacto correspondiente. Los comandos `release` solicitan confirmación antes de fusionar el PR de release.
+
+### Backend y frontend web
+
+```powershell
+.\scripts\sportapp-release.ps1 check
+.\scripts\sportapp-release.ps1 status
+.\scripts\sportapp-release.ps1 release
+```
+
+El último comando crea o reutiliza los PR `develop` → `main`, espera las pruebas, solicita aprobación, fusiona, crea las GitHub Releases y tags, espera los workflows de validación y los triggers `release-backend` y `release-frontend` de Cloud Build. Solo las versiones con imágenes publicadas se incorporan al manifiesto. También puede liberarse un único componente, por ejemplo:
+
+```powershell
+.\scripts\sportapp-release.ps1 release -Repos backend -Bump patch
+```
+
+La publicación de imágenes no las despliega. Cuando ya existen los digests, la promoción se lanza explícitamente:
+
+```powershell
+.\scripts\sportapp-gcp.ps1 promote -BackendVersion vX.Y.Z -FrontendVersion vA.B.C
+```
+
+El script espera primero el promotor del backend y luego el del frontend. Los rollouts permanecen detenidos hasta que se aprueban manualmente en Cloud Deploy; `promote` nunca los aprueba.
+
+### Aplicación móvil
+
+```powershell
+.\scripts\sportapp-release-movil.ps1 check
+.\scripts\sportapp-release-movil.ps1 status
+.\scripts\sportapp-release-movil.ps1 release
+```
+
+El comando de release gestiona el PR y el tag móvil, espera `release-mobile`, compila desde el commit exacto del tag, firma el APK en la estación del operador, verifica firma y versión, adjunta el artefacto y sus evidencias a la GitHub Release y actualiza la referencia móvil de la plataforma. Si la release ya existe, puede reconstruirse únicamente el APK con:
+
+```powershell
+.\scripts\sportapp-release-movil.ps1 apk -MobileVersion vX.Y.Z
+```
+
+Los manuales autoritativos son [`scripts/sportapp-release.md`](https://github.com/lfnavarroj1/sport-app-platform/blob/main/scripts/sportapp-release.md), [`scripts/sportapp-release-movil.md`](https://github.com/lfnavarroj1/sport-app-platform/blob/main/scripts/sportapp-release-movil.md) y [`scripts/sportapp-gcp.md`](https://github.com/lfnavarroj1/sport-app-platform/blob/main/scripts/sportapp-gcp.md).
 
 ## Versiones visibles y verificables
 
@@ -144,6 +204,7 @@ El despliegue debe poder mostrar y comprobar:
 - versión de plataforma inyectada como configuración;
 - digest realmente desplegado de cada imagen;
 - compatibilidad entre contrato esperado y ofrecido.
+- versión móvil, `versionCode`, commit, checksum del APK y versión de sistema registrada en `artifact.txt`.
 
 ```text
 Plataforma: v0.1.0
@@ -154,14 +215,19 @@ Contrato:   v1.0.0 · compatible
 
 Un smoke posterior compara estos valores con el manifiesto. Una diferencia bloquea la promoción o activa el rollback hacia una composición anterior.
 
-## Estado actual
+## Estado actual al 25 de octubre de 2026
 
-Al 10 de octubre de 2026 el esquema de producción está documentado, pero todavía no está activo en GitHub Actions:
+| Componente | Estado de release | Evidencia |
+| --- | --- | --- |
+| Backend | `v0.2.0` publicada y funcional | Validación 39188313140 en verde: pruebas, cobertura, secretos, calidad, seguridad, ocho imágenes y evidencia |
+| Frontend web | `v0.2.0` publicada y funcional | Validación 39188316135 en verde: pruebas, cobertura, Playwright, smoke de contenedor y evidencia |
+| Móvil | Sin release publicada | CI de las implementaciones en verde, pero todavía no existe APK/AAB liberado que cierre las HU móviles |
+| Plataforma | Sin release publicada | Cloud Build, Cloud Deploy, raíces de entrega y scripts de operador integrados; el manifiesto sigue en `draft` y faltan evidencia productiva y composición liberada |
 
-- el backend ya demostró su CI remota; el workflow anterior de entrega a `development` debe retirarse o convertirse en workflow de release sin despliegue automático;
-- desarrollo se aplica localmente con Terraform y Docker Desktop, no desde un runner hacia GCP;
-- móvil aún no tiene andamiaje ni pipeline;
-- plataforma todavía no tiene workflows ni manifiesto ejecutable;
-- producción GCP, Artifact Registry y OIDC/WIF continúan pendientes de aplicación y evidencia.
+La finalización de una HU se determina cuando todos sus componentes aplicables están integrados en `develop`. La tabla anterior informa el estado de publicación por separado: una versión liberada aporta evidencia de distribución, pero no redefine el cierre de la historia.
+
+GitHub Actions no accede a GCP: valida el código y construye artefactos de comprobación. La construcción y publicación por digest corresponde a **Cloud Build**, iniciado desde GCP mediante un trigger de tag SemVer y `cloudbuild.release.yaml`. La promoción a producción corresponde a `sport-app-platform` mediante **Cloud Deploy** y aprobación. Terraform continúa aplicándose manualmente.
+
+La automatización del flujo está implementada en `sport-app-platform`: conexiones, cuentas, buckets, triggers y destinos están definidos por Terraform, y los manifiestos de Cloud Deploy están versionados. Todavía no existe evidencia versionada de que esas raíces se hayan aplicado, de un build real en GCP ni de una promoción productiva completa. Permanecen pendientes la ejecución verificable, el manifiesto liberado, la release de plataforma y la promoción.
 
 El manual operativo completo está en [`docs/esquema-ci-y-release.md`](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/esquema-ci-y-release.md).

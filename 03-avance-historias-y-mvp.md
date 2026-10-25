@@ -1,107 +1,74 @@
 # Avance de historias y MVP
 
-## Backlog por dominio
+> Corte verificado: **25 de octubre de 2026**. Una HU se considera finalizada cuando todos sus componentes aplicables están integrados en `develop`; la publicación en releases se informa por separado.
 
-| Dominio | HU | PHU | Avance verificable al corte |
-| --- | ---: | ---: | --- |
-| Gestión de usuarios | 8 | 20 | HU001 backend terminado; HU003 backend terminado y navegación web integrada. Persisten adopción web de capacidades/cookie, plataforma, móvil, E2E y aceptación |
-| Gestión de afiliación | 2 | 7 | Sin HU aceptadas registradas |
-| Servicios complementarios | 6 | 14 | Sin HU aceptadas registradas |
-| Gestión de entrenamientos | 14 | 36 | Sin HU aceptadas registradas |
-| Eventos masivos | 9 | 20 | Sin HU aceptadas registradas |
-| Gestión de terceros | 1 | 3 | Sin HU aceptadas registradas |
-| **Total** | **40** | **100** | **Ninguna HU tiene todavía evidencia vertical aceptada** |
+## Resumen de Sprint 1 y Sprint 2
 
-El detalle operativo se administra en el proyecto [SportApp Platform](https://github.com/users/lfnavarroj1/projects/4); esta wiki publica únicamente el resumen verificable.
+| Sprint | HU seleccionadas | HU finalizadas | PHU finalizados | Valor entregado | HU publicadas en release |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sprint 1 | 10 | 10 | 27 de 27 | 32 de 32 | 5 |
+| Sprint 2 | 9 | 9 | 20 de 20 | 29 de 29 | 2 |
+| **Total** | **19** | **19** | **47 de 47** | **61 de 61** | **7** |
 
-## Corte operativo del 11 de octubre de 2026
+Las 19 HU seleccionadas de los dos primeros sprints tienen sus componentes aplicables integrados en `develop`. No existen pull requests abiertos en backend, frontend web, móvil ni plataforma. Por la regla de cierre adoptada, este resultado constituye la **finalización de Sprint 1 y Sprint 2** y sí se reconoce en la velocidad y el valor entregado.
 
-| Indicador | Resultado actual |
-| --- | ---: |
-| HU del backlog | 40 |
-| HU activas | 2 — HU001 en revisión y HU003 en curso |
-| HU aceptadas | 0 |
-| PHU aceptados | 0 de 100 |
-| Valor aceptado | 0 de 100 |
-| PHU equivalentes desarrollados en la semana 1 | 5,0 de 27 comprometidos |
-| Valor desarrollado en la semana 1 | 6,5 de 32 puntos planificados |
-| Avance verificable de HU001 | 80 % |
-| Avance verificable de HU003 | 50 % |
-| PR técnicos en el tablero | 7 — todos fusionados y asignados a `lfnavarroj1` |
-| HU con responsable | 40 de 40, asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
-| Lectura del Sprint 1 | 27 PHU pendientes al corte y ninguna HU aceptada; es una lectura calculada, no un estado del Project |
+## Historias incluidas en releases publicadas
 
-```mermaid
-pie showData
-    title Estado actual de las historias
-    "En revisión" : 1
-    "En curso" : 1
-    "Backlog" : 38
-```
+| HU | Sprint | Resultado funcional | PHU | Valor | Evidencia de cierre |
+| --- | --- | --- | ---: | ---: | --- |
+| HU001 | Sprint 1 | Registrar usuario | 5 | 5 | Backend y web en `v0.2.0`; soporte de plataforma integrado |
+| HU010 | Sprint 1 | Crear plan de entrenamiento | 5 | 5 | Backend y web en `v0.2.0`; soporte de plataforma integrado |
+| HU011 | Sprint 1 | Ver historial de entrenamiento | 2 | 2 | Backend y web en `v0.2.0` |
+| HU020 | Sprint 1 | Visualizar disponibilidad | 2 | 3 | Backend y web en `v0.2.0` |
+| HU021 | Sprint 1 | Crear evento masivo | 3 | 4 | Backend y web en `v0.2.0` |
+| HU005 | Sprint 2 | Registrar datos demográficos y fisiológicos | 2 | 3 | Incluida anticipadamente en backend y web `v0.2.0` |
+| HU024 | Sprint 2 | Publicar evento | 2 | 3 | Incluida anticipadamente en backend y web `v0.2.0` |
+| **Total** | — | **7 HU** | **21** | **25** | — |
 
-El 80 % de HU001 y el 50 % de HU003 producen al corte **5 PHU equivalentes** y **6,5 puntos de valor desarrollado**. No equivalen a aceptación ni a producción: la velocidad y el valor liberados permanecen en cero hasta cerrar el Sprint 1. HU003 fue adelantada por su carácter habilitador.
+## Historias finalizadas pendientes de publicación
 
-**Actualización al 11 de octubre:** el backend integró el alta `FREE` de HU001 por el [PR #7](https://github.com/lfnavarroj1/sport-app-backend/pull/7) y las capacidades de HU003 por el [PR #8](https://github.com/lfnavarroj1/sport-app-backend/pull/8), ambos con CI completa en verde. El frontend integró la navegación por actor por el [PR #7](https://github.com/lfnavarroj1/sport-app-frontend/pull/7), con 167 pruebas y E2E simulado aprobados. HU001 pasa a `En revisión`/80 %; HU003 permanece `En curso`/50 % porque la web aún usa `bff-web` 0.3.0 y la tarea móvil continúa bloqueada. El desarrollo semanal sí se refleja mediante equivalentes; la entrega productiva se reconocerá al cerrar la versión del sprint.
+### Sprint 1
 
-Las 40 HU se crearon como issues nuevos y se incorporaron a SportApp Platform. La asignación HU–Sprint vigente al corte está en [Planeación y sprints](02-planeacion-y-sprints#historias-por-sprint): 33 HU están comprometidas y 7 siguen sin asignar. Los estados `Done` del Project 2 del equipo anterior no se copiaron ni se contabilizan como avance actual.
+| HU | Historia | Finalización verificada | Publicación pendiente |
+| --- | --- | --- | --- |
+| HU003 | Iniciar sesión | Backend, web y móvil integrados en `develop` | Publicar release móvil y registrar la combinación entregada |
+| HU023 | Consultar calendario de eventos | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU032 | Iniciar o finalizar entrenamiento | Backend y móvil integrados en `develop` | Publicar release móvil |
+| HU034 | Calcular FTP y VO₂max | Backend y móvil integrados en `develop` | Publicar release móvil y conservar la evidencia funcional requerida |
+| HU035 | Ver calendario deportivo | Backend y móvil integrados en `develop` | Publicar release móvil |
 
-## Distribución del esfuerzo por dominio
+### Sprint 2
 
-```mermaid
-xychart-beta
-    title "PHU del backlog por dominio"
-    x-axis ["Usuarios", "Afiliación", "Servicios", "Entrenamientos", "Eventos", "Terceros"]
-    y-axis "PHU" 0 --> 40
-    bar [20, 7, 14, 36, 20, 3]
-```
+| HU | Historia | Finalización verificada | Publicación pendiente |
+| --- | --- | --- | --- |
+| HU006 | Registrar hábitos deportivos | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU014 | Crear plan de alimentación | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU015 | Crear servicio | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU016 | Seleccionar o cambiar plan de afiliación | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU019 | Publicar servicios | Backend y web integrados en `develop` | Publicar nueva release backend/web |
+| HU028 | Sugerir planes de entrenamiento | Backend, web y móvil integrados en `develop` | Publicar releases compatibles de los tres componentes |
+| HU033 | Ver tablero de entrenamientos | Backend y móvil integrados en `develop` | Publicar release móvil |
 
-Gestión de entrenamientos concentra 36 PHU y constituye el mayor bloque funcional del backlog.
+La selección completa con PHU, valor y canal está en [Planeación y sprints](02-planeacion-y-sprints#historias-de-usuario-seleccionadas).
 
-## Estado de HU001
+## Estado del MVP
 
-```mermaid
-flowchart LR
-    W[Cliente Angular\nIntegrado en develop]
-    B[BFF web\nIntegrado en develop]
-    U[Usuarios\nIntegrado en develop]
-    P[(PostgreSQL y outbox)\nIntegrado en develop]
-    E[Pub/Sub emulado\nIntegrado en develop]
-    A[Afiliación: catálogo, consumidor\ny suscripción FREE\nIntegrado por PR #7]
-    O[suscripcion.activada.v1\nIntegrado en develop]
-    R[Web: PROVISIONING y FREE\nPendiente]
+| Capacidad | Estado al corte |
+| --- | --- |
+| Registro, políticas y plan inicial | Finalizada y publicada mediante HU001 |
+| Perfil demográfico y fisiológico | Finalizada y publicada mediante HU005 |
+| Hábitos deportivos | Finalizada mediante HU006; pendiente de publicación |
+| Plan e historial de entrenamiento | Finalizados mediante HU010 y HU011 |
+| Sesiones, métricas y tablero móvil | Finalizados mediante HU032, HU034 y HU033; pendientes de publicación móvil |
+| Servicios complementarios | Finalizados mediante HU020, HU015 y HU019; parte del alcance está pendiente de publicación |
+| Eventos masivos | Finalizados mediante HU021, HU024 y HU023; parte del alcance está pendiente de publicación |
+| Sugerencias de entrenamiento | Finalizadas mediante HU028 en backend, web y móvil; pendientes de publicación coordinada |
+| Producción en GCP | No se atribuye a las HU sin evidencia de una nueva release coordinada |
+| Release integrada de plataforma | Pendiente |
 
-    W --> B --> U --> P --> E --> A --> O --> R
-```
+## Regla de lectura del avance
 
-El registro Angular y el aprovisionamiento backend `FREE` de ADR-024 están integrados. El PR backend #7 incorporó el catálogo `plans-2026-10-11.v1`, consumidor idempotente, outbox, evento y contrato interno de capacidades. HU001 queda en revisión y no suma velocidad ni valor hasta completar `T-HU001-PLAT`, mostrar `PROVISIONING`/`FREE` en el cliente, ejecutar el E2E ampliado y obtener la aceptación del sprint. El estado detallado lo registra `tareas-hu/HU001-registrar-usuario.md`.
-
-## Estado de HU003
-
-```mermaid
-flowchart LR
-    W[Cliente Angular\nLogin y navegación por actor integrados\nContrato 0.3.0]
-    M[Cliente Android\nNo iniciado]
-    BW[BFF web 0.5.0\nCookie HttpOnly y capacidades\nIntegrado por PR #8]
-    BM[BFF móvil 0.3.0\nSesión y capacidades\nIntegrado por PR #8]
-    U[Usuarios\nJWT EdDSA y refresh rotativo\nIntegrado en develop]
-    P[(PostgreSQL\nrefresh_token y\nlogin_failure_window)]
-
-    W --> BW --> U --> P
-    M --> BM --> U
-```
-
-El backend de HU003 está terminado: sesión, renovación y `GET /v1/me/capabilities` funcionan en ambos BFF. La web ya redirige y construye el menú por actor, pero todavía consume `bff-web` 0.3.0; debe adoptar 0.5.0, usar la cookie `HttpOnly`, recuperar la sesión y materializar las capacidades del deportista. Faltan además el cliente móvil, los E2E multicanal, la aceptación y, para producción, que web y BFF compartan sitio. Detalle en `tareas-hu/HU003-iniciar-sesion.md`.
-
-## Avance del MVP
-
-| Grupo de alcance | Situación | Próxima evidencia |
-| --- | --- | --- |
-| Registro y afiliación inicial | Backend integrado: catálogo, `readiness`, consumidor, suscripción `FREE` y capacidades | Plataforma local/GCP, estado web `PROVISIONING`/`FREE`, E2E vertical y aceptación |
-| Servicios de terceros | Diseñado | Dos servicios creados, publicados y consultables |
-| Plan y calendario | Diseñado | Plan creado y visible en web y móvil |
-| Sesión deportiva móvil | Diseñado | Inicio/fin idempotente desde móvil |
-| Plan gratuito, intermedio y premium | Precarga y autorización backend integradas; interfaz aún no consume capacidades | Estados de interfaz y E2E probados contra `GET /v1/me/capabilities` |
-| Backend y persistencia en nube | Arquitectura documentada | Inventario desplegado, migraciones y smoke |
-| Atributos de calidad | Evidencia histórica parcial | Cinco tácticas medidas en ambiente representativo |
-
-El estado oficial resumido se mantiene en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes#alcance-mínimo) y se actualiza con evidencia del Project y de los repositorios.
+- **Finalizada:** todos los componentes aplicables están integrados en `develop`.
+- **Sprint finalizado:** todas las HU seleccionadas del sprint están finalizadas.
+- **Publicada:** la HU está incluida en las releases publicadas de sus componentes aplicables.
+- Los PHU y el valor se reconocen al finalizar la HU; la publicación se conserva como una dimensión de trazabilidad independiente.

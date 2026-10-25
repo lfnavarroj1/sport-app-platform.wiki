@@ -10,7 +10,7 @@ El comando `git submodule status` debe mostrar el prefijo `-` para backend, fron
 
 El procedimiento completo está en la [Guía de clonado seguro](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/guia-clonado-seguro.md).
 
-Hay dos ambientes (ADR-022): **desarrollo**, en el Kubernetes kubeadm de Docker Desktop, y **producción**, en GCP. Antes del primer `apply` se completa la [Preparación local y de GCP para Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md): activar Kubernetes con kubeadm en local, o crear los proyectos, autenticarse sin llaves y completar `bootstrap.auto.tfvars`, `gcp.auto.tfvars` y `backend.hcl` en GCP. La operación diaria está en la [guía de Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/infra/terraform/README.md).
+Hay dos ambientes (ADR-022): **desarrollo**, en el Kubernetes kubeadm de Docker Desktop, y **producción**, en GCP. La preparación está separada entre la [guía local](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local.md) y la [guía de GCP](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-gcp.md). La operación diaria está en la [guía de Terraform](https://github.com/lfnavarroj1/sport-app-platform/blob/main/infra/terraform/README.md).
 
 | Componentes | Plataforma integradora |
 | --- | --- |
@@ -47,11 +47,15 @@ flowchart TB
 infra/
 ├── kubernetes/local/           # PostgreSQL, emulador Pub/Sub, tópicos y accesos de desarrollo
 └── terraform/
-    ├── bootstrap/gcp-state/    # estado, WIF, cuentas y presupuesto de producción
+    ├── bootstrap/gcp-state/    # estado, cuentas y presupuesto de producción
     ├── modules/gcp/            # red, GKE, Cloud SQL, Pub/Sub, Cloud Run, IAM, secretos, alertas
     └── environments/
         ├── local/              # desarrollo
-        └── production/         # producción
+        ├── production/         # red y servicios administrados de producción
+        ├── production-workloads/ # base Kubernetes y cargas administradas por Terraform
+        └── delivery/           # Cloud Build, evidencias, Cloud Deploy y aprobaciones
+deploy/
+└── clouddeploy/                # GKE, BFF móvil, BFF web y frontend web
 ```
 
 Cada ambiente es una raíz independiente, con estado, variables e identidad propios. No se utilizarán workspaces para representar ambientes.
@@ -83,8 +87,11 @@ El ambiente local es el ambiente de desarrollo. Permite probar composición, mig
 
 ```mermaid
 flowchart TB
-    GH[GitHub Actions<br/>OIDC/WIF] --> TF[Terraform del ambiente]
+    OP[Estación del operador] --> TF[Terraform del ambiente]
     TF <--> STATE[(Estado GCS separado<br/>proyecto de gestión)]
+    TAG[Tag SemVer de componente] --> CB[Cloud Build]
+    CB --> AR
+    AR --> CD[Cloud Deploy]
     subgraph GCP[Proyecto GCP del ambiente]
       NET[VPC]
       AR[Artifact Registry]
@@ -103,8 +110,12 @@ flowchart TB
     TF --> PS
     TF --> SM
     TF --> OBS
+    TF --> CB
+    TF --> CD
     AR -. imágenes por digest .-> RUN
     AR -. imágenes por digest .-> GKE
+    CD --> RUN
+    CD --> GKE
 ```
 
 ### Ambientes vigentes
@@ -145,27 +156,28 @@ flowchart LR
     ON -->|terraform destroy| OFF
 ```
 
-Producción se apaga manualmente con Terraform, siempre con plan revisado: **suspender** (`suspended = true`: Cloud SQL detenido, Cloud Run y nodos GKE en 0; quedan costos como la tarifa del clúster) o **destruir** con confirmación explícita del ID del proyecto (casi sin costo; se pierden datos e imágenes). Procedimiento: [guía de preparación, sección 9](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-local-gcp.md#9-apagar-y-volver-a-encender).
+Producción se opera desde la estación autorizada con `scripts/sportapp-gcp.ps1`. `down` exige confirmar el ID del proyecto, revisa el plan y destruye GKE, Cloud SQL y Cloud Run; conserva proyectos, estado, Artifact Registry, secretos, red, Pub/Sub y la automatización de entrega. `up` recrea la parte eliminada y `status` permite comprobar qué recursos costosos existen. Al usar `down` se pierden los datos y respaldos de Cloud SQL, por lo que antes debe conservarse cualquier información requerida. Procedimiento: [guía de preparación de GCP](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/preparacion-terraform-gcp.md).
 
 | Modo | Alcance | Advertencia |
 | --- | --- | --- |
-| `suspend` | mínimo `0` en Cloud Run, reducción de nodos y Cloud SQL detenido | pueden cobrarse almacenamiento, IP, balanceadores, control plane, imágenes y logs |
-| `destroy` | eliminación revisada de recursos del ambiente | solo para ambientes recreables; el estado remoto se conserva aparte |
+| `down` | elimina GKE, Cloud SQL y Cloud Run con confirmación explícita | se pierden datos y respaldos de Cloud SQL; se conservan estado, imágenes, secretos y entrega |
+| `up` | recrea la parte costosa eliminada por `down` | requiere revisar la composición y los digests que se restaurarán |
 | deshabilitar facturación | freno de emergencia | puede detener y eliminar recursos; no se usa como interruptor diario |
 
 Desarrollo es local y no genera costos de nube. `Staging` no existe, no participa en el flujo vigente y su ubicación deberá decidirse antes de implementarlo. Producción no admite destrucción programada y tendrá presupuesto, alertas, cuotas y política de limpieza. Una alerta de presupuesto no limita por sí sola el gasto.
 
 La estimación económica, sus supuestos y el presupuesto inicial de producción se mantienen en [Costos estimados de producción en GCP](06-8-costos-estimados-gcp).
 
-## Estado al 10/10/2026
+## Estado al 20/10/2026
 
 - Decisión y arquitectura: aprobadas.
 - Repositorio propietario: `sport-app-platform`.
 - Raíz local (desarrollo): implementada, aplicada en Docker Desktop kubeadm y verificada con un registro de usuario de punta a punta (BFF → servicio → PostgreSQL → outbox → Pub/Sub).
-- Bootstrap, módulos GCP y raíz de producción: implementados y validados con `terraform validate` y `terraform test`; sin aplicar.
-- Preparación local/GCP: guía actualizada con el paso a paso de cada plataforma.
-- Workflows de Terraform, overlay Kubernetes de producción e imagen del frontend: pendientes.
-- Despliegue y evidencia en GCP: pendientes.
+- Bootstrap, módulos GCP y raíz `production`: implementados; no existe evidencia versionada de aplicación.
+- Raíces `production-workloads` y `delivery`, overlay Kubernetes de producción y manifiestos Cloud Deploy: implementados.
+- Preparación local/GCP y scripts `check`, `setup`, `down`, `up`, `status` y `promote`: implementados.
+- GitHub Actions valida sin identidad GCP; Cloud Build y Cloud Deploy ejecutan publicación y promoción dentro de GCP.
+- `release-manifest.yaml` continúa en borrador; despliegue, promoción y evidencia productiva siguen pendientes.
 
 La especificación operativa completa se encuentra en [Arquitectura Terraform de SportApp](https://github.com/lfnavarroj1/sport-app-platform/blob/main/docs/arquitectura-terraform.md).
 

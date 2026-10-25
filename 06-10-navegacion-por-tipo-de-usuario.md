@@ -21,13 +21,13 @@ flowchart TD
 
 ## Pantallas de entrada
 
-| Actor | Ruta web | Destino móvil | Enfoque |
+| Actor | Ruta web | Acceso móvil | Enfoque |
 | --- | --- | --- | --- |
 | Deportista | `/deportista/inicio` | `athlete_home` | Plan, entrenamiento, calendario y beneficios habilitados. |
-| Organizador | `/organizador/inicio` | `organizer_home` | Eventos propios, borradores, publicaciones, inscritos y calendario. |
-| Profesional | `/profesional/inicio` | `service_provider_home` | Servicios propios, publicaciones, agenda y trabajo profesional. |
+| Organizador | `/organizador/inicio` | No permitido | Eventos propios, borradores, publicaciones, inscritos y calendario. |
+| Profesional | `/profesional/inicio` | No permitido | Servicios propios, publicaciones, agenda y trabajo profesional. |
 
-Un actor ausente o desconocido no se convierte por defecto en deportista. El cliente muestra acceso no autorizado y no construye un menú de negocio.
+Un actor ausente o desconocido no se convierte por defecto en deportista. El cliente muestra acceso no autorizado y no construye un menú de negocio. La aplicación móvil es exclusiva para deportistas: `bff-mobile` debe rechazar a organizadores y profesionales sin devolver credenciales de sesión.
 
 ## Menú del deportista
 
@@ -83,5 +83,5 @@ El profesional no recibe un plan de deportista. Consultar información de un dep
 
 ## Estado de implementación
 
-La web verificada de HU003 todavía dirige provisionalmente los tres actores a `/inicio`. ADR-025 reemplaza esa decisión: las rutas y menús diferenciados están aprobados, pero su implementación y E2E permanecen pendientes.
+La web de HU003 ya tiene integrada la navegación diferenciada de los tres actores. En móvil solo se aprueba `athlete_home`; permanecen pendientes la implementación del cliente, la verificación del rechazo de `organizer` y `service_provider` en `bff-mobile` y los E2E correspondientes.
 

@@ -1,18 +1,15 @@
 # SportApp
 
-Esta wiki presenta el proyecto SportApp, su planeación, arquitectura, avance, calidad y evidencia de entrega. El detalle operativo del desarrollo permanece en los repositorios de componentes y en la documentación de arquitectura enlazada.
+Esta wiki presenta la planeación, arquitectura, avance, calidad y evidencias del proyecto SportApp.
 
 ## Identificación académica
 
 | Campo | Valor |
 | --- | --- |
 | Grupo | **Grupo 17** |
-| Integrante y responsable del desarrollo | **Luis Felipe Navarro Julio** |
-| Número de integrantes | **1** |
+| Integrante y responsable | **Luis Felipe Navarro Julio** |
 | Institución | **Universidad de los Andes** |
 | Programa | **Maestría en Ingeniería de Software** |
-
-SportApp es desarrollado individualmente por Luis Felipe Navarro Julio. Docentes, evaluadores y revisores externos pueden aportar evaluación o retroalimentación, pero no se contabilizan como integrantes del equipo de desarrollo.
 
 ## Navegación
 
@@ -27,24 +24,21 @@ SportApp es desarrollado individualmente por Luis Felipe Navarro Julio. Docentes
 9. [Plantilla de informe](09-plantilla-informe-avance)
 10. [Decisiones, fuentes y alcance](10-decisiones-y-fuentes)
 
-## Estado al 11 de octubre de 2026
+## Estado al 20 de octubre de 2026
 
-| Control | Valor |
+| Control | Resultado |
 | --- | --- |
-| Backlog consolidado | 40 HU, 100 PHU |
-| Valor de negocio | 100 puntos distribuidos y sincronizados con SportApp Platform |
-| Cronograma vigente | S1: 05–18 oct.; S2: 19 oct.–1 nov.; S3: 2–22 nov.; evaluación: 23–29 nov. de 2026 |
-| Planeación vigente | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU sin asignar |
-| Responsable | 40 de 40 HU asignadas a Luis Felipe Navarro Julio (`lfnavarroj1`) |
-| Incrementos verticales aceptados en el ciclo actual | 0 HU, 0 PHU y 0 puntos de valor |
-| Evidencia funcional actual | HU001 en revisión al 80 % y HU003 en curso al 50 %. Backend y navegación web por actor están integrados; permanecen pendientes la adopción web del contrato vigente, móvil, E2E vertical y aceptación. |
-| Calidad verificada | Backend: 157 pruebas; 96,9 % de sentencias y 89,2 % de ramas en CI |
+| Backlog documental | 43 HU, 107 PHU y 107 puntos de valor |
+| Sprint 1 | 10 HU y 27 PHU comprometidos; 5 HU y 17 PHU aceptados |
+| Aceptación acumulada | 7 HU, 21 PHU y 25 puntos de valor |
+| HU aceptadas | HU001, HU005, HU010, HU011, HU020, HU021 y HU024 |
+| Releases publicadas | Backend `v0.2.0` y frontend web `v0.2.0` |
+| Calidad de las releases | Validaciones de release backend y web finalizadas correctamente |
+| Móvil | CI e implementaciones disponibles, pero sin release publicada; sus HU no se cierran por esa evidencia |
+| Plataforma | Automatización de Cloud Build/Cloud Deploy integrada; sin release de plataforma ni evidencia de promoción productiva |
+| GitHub Project | 43 HU y 55 elementos; siete HU en `Aceptada`/`Done`, sincronizadas con el catálogo y las releases |
 
-`N/D` significa que la medición no ha ocurrido o no tiene evidencia suficiente; no significa cero.
+Una HU queda aceptada cuando todo su alcance requerido está incluido en releases publicados y funcionales. La existencia de código, pruebas o un PR aislado no cierra una historia multicanal ni una historia cuya interfaz siga pendiente.
 
-## Fuentes operativas
+`N/D` significa que no existe una medición consolidada; no significa cero.
 
-- GitHub Projects es la fuente del backlog y de los sprints.
-- Los tags, commits, PR y ejecuciones de CI son la fuente de implementación.
-- Los manifiestos de `sport-app-platform` serán la fuente de composición de cada versión.
-- Las cifras de esta wiki deben poder rastrearse hasta una fuente operativa.

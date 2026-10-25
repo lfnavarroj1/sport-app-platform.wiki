@@ -15,7 +15,7 @@ Las vistas describen principalmente la **arquitectura objetivo**. Un elemento di
 | [Vista de despliegue](06-3-vista-de-despliegue) | ¿Dónde se ejecutan los componentes? | Entorno local, topología objetivo en GCP, comunicaciones y capacidad. |
 | [Vista de datos e información](06-4-vista-de-informacion) | ¿Quién es dueño de cada dato, cómo se relaciona y cómo se protege? | Entidades, propiedad por dominio, referencias lógicas, PostgreSQL, CQRS, eventos, seguridad y ciclo de vida. |
 | [Stack tecnológico](06-5-stack-tecnologico) | ¿Con qué tecnologías se construye y opera? | Web, móvil, backend, datos, nube, CI/CD, pruebas y estados de adopción. |
-| [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se libera SportApp completo? | GitFlow con `main`, `develop`, `feature/*`, `release/*` y `hotfix/*`; pipelines por repositorio, release coordinada y comprobación de versiones. |
+| [Integración continua y releases](06-6-integracion-continua-y-releases) | ¿Qué ocurre con un push y cómo se publican los componentes? | GitFlow y pipelines por repositorio; release cloud coordinada de backend/web hacia GCP y release móvil independiente como APK firmado, ambas lanzadas desde scripts de plataforma. |
 | [Infraestructura Terraform](06-7-infraestructura-terraform) | ¿Dónde vive la infraestructura, cómo se clona y cómo se controla su costo? | Propiedad, raíces por ambiente, topologías, encendido, suspensión y destrucción segura. |
 | [Costos estimados de producción en GCP](06-8-costos-estimados-gcp) | ¿Cuánto cuesta operar la arquitectura objetivo? | Escenarios, supuestos, desglose por servicio, sensibilidad de capacidad y presupuesto recomendado. |
 | [Planes y capacidades](06-9-planes-y-capacidades) | ¿Qué incluye cada plan y cómo se habilitan sus funciones? | Gratuito, Intermedio y Premium; herencia, capacidades, precarga y autorización. |
@@ -93,19 +93,19 @@ flowchart TB
     end
 ```
 
-`main` contiene versiones liberadas; `develop` integra el siguiente sprint; `feature/*` implementa una HU; `release/*` estabiliza una versión sin agregar funcionalidades; y `hotfix/*` corrige urgentemente una versión publicada. Todas las integraciones a `develop` o `main` se realizan mediante pull request, CI y revisión. El flujo detallado, las responsabilidades y el manejo de una HU en varios repositorios están en [Integración continua y releases](06-6-integracion-continua-y-releases).
+`main` contiene versiones liberadas; `develop` integra el siguiente sprint; `feature/*` implementa una HU; `release/*` queda disponible para estabilizaciones excepcionales; y `hotfix/*` corrige urgentemente una versión publicada. El flujo automatizado vigente abre el PR de release directamente de `develop` a `main`, con CI y aprobación. Después del tag, backend y frontend continúan hacia Cloud Build y Cloud Deploy, mientras el móvil continúa hacia el APK firmado. El detalle y los comandos están en [Integración continua y releases](06-6-integracion-continua-y-releases).
 
 ## Estado verificable
 
-| Área | Estado al 09/10/2026 |
+| Área | Estado al 25/10/2026 |
 | --- | --- |
-| Backend | Nueve paquetes Python administrados con uv; seis servicios de dominio, dos BFF y paquete compartido; HU001 verificada localmente. |
-| Persistencia local | PostgreSQL y migraciones Alembic verificadas para el alcance implementado. |
-| Contenedores y Kubernetes local | Imagen OCI, manifiestos base y overlay local presentes; renderizado validado. |
-| Web | Repositorio Angular disponible; integración vertical y E2E de HU001 pendientes. |
-| Móvil | Repositorio creado; andamiaje funcional pendiente. |
-| Plataforma | Repositorio integrador, submódulos, Wiki y proyecto SportApp Platform creados. |
-| Terraform y GCP | Terraform centralizado en plataforma y arquitectura local/GCP aprobada; módulos, despliegue, WIF y evidencia remota pendientes. |
+| Backend | Componentes aplicables de las HU seleccionadas de Sprint 1 y Sprint 2 integrados en `develop`; `v0.2.0` continúa como última release publicada. La ejecución 40175174326 completó calidad, pruebas, seguridad e imágenes. |
+| Persistencia local | PostgreSQL, migraciones Alembic, outbox y proyecciones verificadas para el alcance publicado. |
+| Contenedores y Kubernetes local | Imágenes OCI, manifiestos y composición local disponibles; la release integrada de plataforma continúa pendiente. |
+| Web | Componentes aplicables de las HU seleccionadas de Sprint 1 y Sprint 2 integrados en `develop`; `v0.2.0` continúa publicada. La ejecución 40174752446 aprobó 1.807 pruebas unitarias, 198 recorridos Playwright y la cobertura registrada. |
+| Móvil | Componentes aplicables de las HU seleccionadas de Sprint 1 y Sprint 2 integrados en `develop` con CI; no existe una release móvil publicada. |
+| Plataforma | La ejecución 40078925455 aprobó la validación de estructura y 52 pruebas Terraform; no existe release de plataforma. |
+| Terraform y GCP | Raíces `production`, `production-workloads` y `delivery`, Cloud Build, Cloud Deploy y scripts de operador implementados; despliegue productivo y promoción todavía sin evidencia. |
 
 ## Repositorios y versiones
 

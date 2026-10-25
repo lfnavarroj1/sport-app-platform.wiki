@@ -14,18 +14,18 @@
 | --- | --- | --- | --- |
 | Gestión y documentación | GitHub, Projects, Wiki, Markdown y Mermaid | Repositorios, backlog, decisiones y presentación. | Operativo. |
 | Diseño UX | Figma | Prototipos web y móvil. | Línea base. |
-| Web | Angular, TypeScript, HTML y CSS | Aplicación web y experiencia de escritorio. | Andamiaje disponible; versiones y librería visual por ratificar. |
-| Móvil | Kotlin, Android SDK, Android Studio y MVVM | Aplicación móvil nativa. | Línea base; andamiaje y versiones pendientes. |
+| Web | Angular, TypeScript, HTML y CSS | Aplicación web y experiencia de escritorio. | Release `v0.2.0` publicada. |
+| Móvil | Kotlin, Android SDK, Android Studio, Compose y MVVM | Aplicación móvil nativa y offline first. | Implementaciones y CI disponibles; sin release publicada. |
 | Backend | Python 3.13, FastAPI 0.142.2, Pydantic 2.13.5, Uvicorn 0.54.0 y HTTPX 0.28.1 | Microservicios, BFF, validación y comunicación HTTP. | Verificado localmente. |
 | Dependencias backend | uv 0.12.23 y `uv.lock` | Workspace reproducible de nueve paquetes. | Verificado localmente. |
 | Persistencia | PostgreSQL 17.11, SQLAlchemy 2.1.3, psycopg 3.3.6 y Alembic 1.20.0 | Datos por dominio y migraciones. | Verificado localmente para el alcance actual. |
 | Mensajería | Google Cloud Pub/Sub | Eventos y trabajo asíncrono por dominio. | Línea base; evidencia remota actual pendiente. |
 | Integración externa | Strava API V3 y patrón Adaptador | Sincronización sin acoplar el core al contrato externo. | Planeado. |
 | Contenedores | Docker y Docker Desktop | Construcción OCI y entorno local. | Verificado localmente. |
-| Orquestación | Kubernetes, GKE y Kustomize | Servicios core, configuración y escalamiento. | Local parcialmente verificado; GKE objetivo. |
+| Orquestación | Kubernetes, GKE y Kustomize | Servicios core, configuración y escalamiento. | Local verificado para el alcance integrado; GKE implementado como código, sin evidencia productiva. |
 | Servicios GCP | Cloud Run, Cloud SQL, Artifact Registry y Cloud Functions | Clientes/BFF, datos, imágenes e integración. | Arquitectura objetivo. |
-| Infraestructura | Terraform y Secret Manager | Recursos compartidos, identidades y referencias a secretos desde `sport-app-platform`. | Aprobado en ADR-021 y ADR-022; desarrollo local implementado y verificado, producción implementada sin aplicar. |
-| CI/CD | GitHub Actions y OIDC/WIF | Calidad, seguridad, artefactos y promoción. | Workflows backend presentes; ejecución y despliegue remoto pendientes. |
+| Infraestructura | Terraform y Secret Manager | Recursos compartidos, identidades y referencias a secretos desde `sport-app-platform`. | Desarrollo local verificado; raíces de producción, cargas y entrega implementadas, sin evidencia de aplicación productiva. |
+| CI/CD | GitHub Actions, Cloud Build y Cloud Deploy | GitHub valida sin identidad GCP; GCP construye, publica y promueve con aprobación. | Automatización integrada; promoción productiva pendiente de evidencia. |
 
 ## Calidad y pruebas
 

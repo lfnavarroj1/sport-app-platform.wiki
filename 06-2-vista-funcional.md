@@ -129,6 +129,8 @@ Los clientes evalúan códigos como `training.realtime.monitor`; nunca comparan 
 
 La aplicación no administra la definición de los planes. El despliegue carga `FREE`, `INTERMEDIATE` y `PREMIUM`, sus versiones, textos, precios aprobados, capacidades y límites mediante una migración idempotente antes de habilitar Afiliación. Si el catálogo está incompleto o no corresponde a la versión esperada, el servicio no se declara listo. HU016 consume este catálogo para comparar o cambiar una suscripción; no crea, edita ni elimina planes.
 
+Servicios complementarios aplica ADR-027: el profesional crea un borrador con categoría y modalidad controladas, tarifa informativa exclusivamente en `COP`, unidad de cobro y disponibilidad inicial opcional. Publicar exige al menos un intervalo futuro; consultar disponibilidad no reserva un cupo. La tarifa del profesional no es el precio del plan de afiliación y estas historias no procesan pagos.
+
 ## Inicio y menú por tipo de usuario
 
 ```mermaid

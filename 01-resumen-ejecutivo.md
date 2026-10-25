@@ -1,62 +1,33 @@
 # Resumen ejecutivo de SportApp
 
-## Identificación
+SportApp integra perfiles de deportistas, afiliación, planes de entrenamiento, servicios profesionales, eventos deportivos, sesiones móviles e integraciones externas. La solución usa clientes web y Android, BFF por canal, microservicios por dominio, PostgreSQL y mensajería Pub/Sub.
 
-| Campo | Valor |
+## Corte del 25 de octubre de 2026
+
+| Dimensión | Estado verificado |
 | --- | --- |
-| Grupo | Grupo 17 |
-| Estudiante y único integrante | Luis Felipe Navarro Julio |
-| Institución | Universidad de los Andes |
-| Programa académico | Maestría en Ingeniería de Software |
-| Modalidad de desarrollo | Proyecto individual |
-
-## Problema y propuesta
-
-SportApp busca integrar en una sola solución el perfil del deportista, planes de entrenamiento y alimentación, servicios profesionales, eventos deportivos, seguimiento de sesiones e integraciones externas. La solución contempla aplicaciones web y móvil, BFF por canal, microservicios por dominio, persistencia PostgreSQL y mensajería Pub/Sub.
-
-El alcance académico exige un prototipo demostrable, backend y persistencia en la nube y evidencia de tácticas para atributos de calidad. La [síntesis de alcance y decisiones](10-decisiones-y-fuentes#alcance-mínimo) es la fuente de la wiki para decidir qué se presenta como cumplido.
-
-## Estado al 2026-10-11
-
-| Dimensión | Estado resumido | Evidencia o limitación |
-| --- | --- | --- |
-| Backlog | 40 HU y 100 PHU consolidados | Catálogo refinado HU001–HU040 |
-| Planeación | Sprint 1: 05–18 oct.; Sprint 2: 19 oct.–1 nov.; Sprint 3: 2–22 nov.; evaluación: 23–29 nov. | Sprint 1: 10 HU y 27 PHU; 7 HU y 19 PHU permanecen sin asignar |
-| Tablero | 40 HU asignadas a Luis Felipe Navarro Julio y 100 puntos de valor; tareas técnicas trazadas por repositorio | HU001 en revisión (80 %), HU003 en curso (50 %), 38 HU en backlog y ninguna aceptada |
-| Backend | HU001 completa en backend: registro y afiliación `FREE` integrados por los PR #1 y #7. HU003 completa en backend/BFF: sesión, cookie `HttpOnly` y capacidades por actor/plan integradas por los PR #3, #6 y #8 | PR #8: 328 pruebas, 96 % de cobertura consolidada y todos los checks en verde; sin despliegue productivo |
-| Frontend web | Registro HU001 integrado. Autenticación y navegación por actor de HU003 integradas por los PR #3 y #7; 167 pruebas, 98,07 % de sentencias y 92,67 % de ramas | Falta adoptar `bff-web` 0.5.0, renovación por cookie y capacidades; HU001 aún requiere `PROVISIONING`/`FREE` observable |
-| Aplicación móvil | Repositorio inicial | Andamiaje y HU pendientes |
-| Calidad automatizada | Backend: 328 pruebas y 96 % combinado; frontend: 167 pruebas, 98,07 % de sentencias y 92,67 % de ramas | Evidencia CI de los PR backend #8 y frontend #7 (2026-10-11) |
-| Incrementos verticales | Ninguno registrado como aceptado | HU001 permanece abierta por plataforma, estado web y E2E; HU003 por adopción web del contrato vigente, móvil y E2E multicanal |
-| Infraestructura | Terraform local y base de producción fusionados en el PR #41 | Producción GCP validada sin aplicar; despliegue y evidencia pendientes |
+| Backlog | 43 HU, 107 PHU y 107 puntos de valor en el catálogo documental |
+| Sprint 1 | 10 de 10 HU finalizadas; velocidad de 27 PHU y 32 puntos de valor entregados |
+| Sprint 2 | 9 de 9 HU finalizadas; velocidad de 20 PHU y 29 puntos de valor entregados |
+| Acumulado finalizado | 19 HU, 47 PHU y 61 puntos de valor |
+| Publicación disponible | 7 HU, 21 PHU y 25 puntos de valor incluidos en releases publicadas |
+| Backend | Trabajo de Sprint 1 y Sprint 2 integrado en `develop`; `v0.2.0` continúa como última release publicada |
+| Frontend web | Trabajo de Sprint 1 y Sprint 2 integrado en `develop`; ejecución representativa con 1.807 pruebas, 97,98 % de sentencias y 93,41 % de ramas; `v0.2.0` continúa publicada |
+| Móvil | Componentes aplicables integrados en `develop` y CI disponible; sin release publicada; cobertura consolidada `N/D` |
+| Plataforma | Automatización de Cloud Build/Cloud Deploy y preparación de GCP integradas; sin release de plataforma ni despliegue productivo demostrado |
 
 ## Lectura del avance
 
-El proyecto ya completó las responsabilidades backend de HU001 y HU003 y la navegación web por actor. Los siguientes resultados que cambian el estado del producto son hacer observable `PROVISIONING`/`FREE` en web y plataforma, adoptar `bff-web` 0.5.0 en Angular, implementar el cliente móvil y ejecutar los E2E de cierre.
+Una HU se considera **finalizada** cuando todos sus componentes aplicables están integrados en `develop`. Bajo esta regla, las 10 HU seleccionadas de Sprint 1 y las 9 de Sprint 2 están finalizadas. La velocidad acumulada es de 47 PHU y el valor entregado suma 61 puntos.
 
-La presentación no debe confundir andamiaje con valor funcional. El andamiaje habilita el desarrollo; una HU aceptada demuestra valor entregado.
+La publicación se conserva como una dimensión independiente: cinco HU de Sprint 1 y dos de Sprint 2 aparecen en `v0.2.0`, para 21 PHU y 25 puntos de valor publicados. La ausencia de una release nueva no reabre una HU ya finalizada en `develop`.
 
-## Distribución del backlog por canal
+## Situaciones que todavía limitan el MVP
 
-```mermaid
-pie showData
-    title Distribución de PHU por canal
-    "Solo web" : 62
-    "Solo móvil" : 36
-    "Web y móvil - HU003" : 2
-```
+- no existe una release móvil publicada;
+- no existe una release de plataforma ni evidencia de producción en GCP;
+- los tags `v0.2.0` de backend y web conservan metadatos internos `0.1.2`; deben alinearse en la siguiente release;
+- la publicación coordinada de backend, web y móvil todavía no está disponible;
+- el Project de GitHub conserva estados anteriores y requiere sincronización con las 19 HU finalizadas;
+- el video y la evidencia navegable de la entrega de semana 3 todavía están por consolidar.
 
-Esta distribución describe alcance estimado, no avance ejecutado. HU003 es multicanal, pero sus 2 PHU se contabilizan una sola vez.
-
-## Indicadores para el siguiente corte
-
-| Indicador | Situación actual | Siguiente evidencia esperada |
-| --- | --- | --- |
-| Velocidad de desarrollo | 5 PHU equivalentes desarrollados en la semana 1 | HU001 al 80 % y HU003 al 50 % |
-| Velocidad de entrega | 0 PHU liberados a producción | La versión `v0.1.0` se entrega al cierre del Sprint 1 |
-| Valor desarrollado | 6,5 puntos de los 32 planificados en Sprint 1 | 20,3 % del valor del sprint |
-| Burndown | 27 PHU pendientes al 11/10 | Registro diario y aceptación de HU |
-| Valor entregado | 0 de 100 | Primera HU aceptada |
-| Cobertura web | 98,07 % de sentencias y 92,67 % de ramas | CI del PR frontend #7 |
-| CI remota | Backend PR #8 y frontend PR #7 en verde e integrados en `develop` | Checks marcados como obligatorios y PR con prueba fallida bloqueado |
-| MVP | Diseñado; no demostrado | Primer recorrido E2E aceptado |

@@ -80,11 +80,11 @@ Las flechas punteadas son **referencias o contratos entre dominios**, no claves 
 
 | Dominio | Fuente de verdad | Lectura separada | Agregados o datos principales | Referencias externas | Estado |
 | --- | --- | --- | --- | --- | --- |
-| Usuarios | PostgreSQL de escritura | Sí | cuenta, credencial protegida, perfil, hábitos, versión y auditoría | catálogos geográficos | HU001 implementada localmente; resto conceptual |
-| Afiliación | PostgreSQL único | No | plan, versión, capacidades, suscripción, inbox/outbox y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | Migración, catálogo, alta `FREE`, inbox/outbox y consulta interna integrados en backend por PR #7; despliegue y aceptación pendientes |
-| Servicios complementarios | PostgreSQL único | No | servicio, disponibilidad, contratación y cita | `profesional_id`, `usuario_id`, plan/capacidad | Diseñado; implementación pendiente |
-| Entrenamientos y alimentación | PostgreSQL de escritura | Sí | planes, sesiones, registros, mediciones, alimentación, indicadores e historiales | deportista, profesional, servicio y actividad externa | Diseñado; contratos físicos pendientes |
-| Eventos | PostgreSQL de escritura | Sí | evento, capacidad, tarifa, inscripción, estado y solicitud de alerta | `organizador_id`, `usuario_id`, beneficio de plan | Diseñado; contratos físicos pendientes |
+| Usuarios | PostgreSQL de escritura | Sí | cuenta, credencial protegida, perfil, hábitos, versión y auditoría | catálogos geográficos | HU001 y HU005 aceptadas en releases publicadas |
+| Afiliación | PostgreSQL único | No | plan, versión, capacidades, suscripción, inbox/outbox y estado de cuenta ratificado | `usuario_id`, identificadores de servicios | Catálogo precargado, alta `FREE`, capacidades e integración de HU001 aceptadas |
+| Servicios complementarios | PostgreSQL único | No | servicio, disponibilidad, contratación y cita | `profesional_id`, `usuario_id`, plan/capacidad | HU020 aceptada; HU015 y HU019 conservan trabajo web pendiente |
+| Entrenamientos y alimentación | PostgreSQL de escritura | Sí | planes, sesiones, registros, mediciones, alimentación, indicadores e historiales | deportista, profesional, servicio y actividad externa | HU010 y HU011 aceptadas; capacidades móviles implementadas sin release móvil |
+| Eventos | PostgreSQL de escritura | Sí | evento, capacidad, tarifa, inscripción, estado y solicitud de alerta | `organizador_id`, `usuario_id`, beneficio de plan | HU021 y HU024 aceptadas; calendario e inscripción móvil sin release móvil |
 | Integraciones de terceros | Persistencia protegida por definir | No confirmado | conexión, autorización, token cifrado, sincronización y deduplicación | `usuario_id`, identificador externo | Diseño funcional; modelo físico pendiente |
 
 “Persistencia por servicio” expresa propiedad lógica y credenciales separadas. La cantidad definitiva de instancias de Cloud SQL, bases y esquemas físicos se decide mediante infraestructura y capacidad, sin conceder acceso cruzado.
@@ -124,10 +124,13 @@ No existe una HU, pantalla ni API CRUD para administrar planes. Los clientes sol
 
 | Entidad o agregado | Información principal | Reglas relevantes |
 | --- | --- | --- |
-| Servicio | nombre, descripción, costo, estado y `profesional_id` | Un borrador no aparece en el catálogo público. |
-| Disponibilidad | intervalos, zona horaria, vigencia y propietario | Debe impedir solapamientos inválidos. |
+| Servicio | nombre, descripción, categoría, modalidad, estado, versión y `profesional_id` | Un borrador no aparece en el catálogo público. Categorías y modalidades siguen ADR-027. |
+| Tarifa | importe decimal, moneda `COP` y unidad de cobro | Precio informativo con impuestos aplicables incluidos; no equivale a pago ni al precio de afiliación. |
+| Disponibilidad | inicio/fin UTC, zona IANA, capacidad, vigencia y propietario | Hasta 100 intervalos futuros por creación y sin solapamientos inválidos. |
 | Contratación o asociación | `usuario_id`, `servicio_id`, fecha y estado | Elegibilidad por plan se valida por contrato. |
 | Cita o sesión | servicio, usuario, profesional, intervalo y estado | Dos solicitudes no reservan el mismo espacio. |
+
+HU015 crea el servicio como `DRAFT`, versión `1`, mediante un comando idempotente. HU019 exige una tarifa válida y al menos un intervalo futuro para publicarlo; HU020 solo consulta ofertas publicadas. Cobro, factura, conciliación, reembolso y liquidación permanecen fuera de estas historias.
 
 ### Entrenamientos y alimentación
 
@@ -324,15 +327,15 @@ Una eliminación en la fuente de verdad debe propagarse de manera autorizada a p
 
 ## Estado de implementación
 
-| Elemento | Estado al 09/10/2026 |
+| Elemento | Estado al 18/10/2026 |
 | --- | --- |
 | Propiedad de datos por servicio | Decisión aceptada en ADR-003 |
 | CQRS selectivo | Aceptado para usuarios, entrenamientos y eventos |
 | Patrón outbox/proyector independiente | Aceptado en ADR-016 |
-| Registro HU001 | Cuenta, Argon2id, idempotencia y outbox verificados localmente |
-| Proyección de usuarios | Modelo de lectura aún vacío; implementación pendiente |
-| Afiliación | ADR-024 y catálogo conceptual aceptados; migración, consumidor y autorización por capacidades pendientes |
-| Servicios, entrenamientos y eventos | Diseño conceptual; esquema/migraciones completos pendientes |
+| Registro HU001 | Aceptado en releases backend y web; incluye políticas y afiliación inicial `FREE` |
+| Proyección de usuarios | Implementada para el alcance publicado de HU005, HU010 y HU011 |
+| Afiliación | Catálogo, migraciones, consumidor, suscripción `FREE` y autorización por capacidades integrados |
+| Servicios, entrenamientos y eventos | Persistencia implementada para las HU publicadas; el resto evoluciona por migraciones versionadas |
 | Integración Strava | Contrato y persistencia protegida pendientes |
 | Cloud SQL en GCP | Objetivo documentado; despliegue y evidencia remota pendientes |
 | Retención, anonimización y clasificación final | Pendiente de decisión y validación regulatoria |

@@ -1,43 +1,25 @@
 # Riesgos y próximos pasos
 
-## Riesgos principales para la entrega
+## Riesgos vigentes
 
-| Riesgo | Impacto en la presentación | Respuesta inmediata |
+> **Riesgo resuelto el 25 de octubre de 2026:** Project 4 fue sincronizado con las 19 HU finalizadas de Sprint 1 y Sprint 2. El tablero muestra 19 HU en `Aceptada`, dos en `En curso` y 22 en `Backlog`; Semana 1 y Semana 2 conservan sus cortes históricos sin modificaciones.
+
+| Riesgo | Impacto | Acción recomendada |
 | --- | --- | --- |
-| Burndown con mediciones discontinuas | La línea real solo tiene puntos verificables del 05, 09 y 10 de octubre | Registrar diariamente el saldo desde el siguiente día hábil sin inventar datos pasados |
-| Aplicación móvil sin commit ni CI | HU003 no puede cerrarse como historia multicanal | Consolidar el andamiaje, crear rama y ejecutar checks remotos |
-| HU001 sin estado web de afiliación | El registro existe, pero el usuario no observa `PROVISIONING` ni `FREE` | Adoptar capacidades del BFF, completar plataforma y ejecutar el E2E vertical |
-| Aplicación móvil sin andamiaje | Bloquea HU026–HU040 y varios requisitos MVP | Completar stack, comandos y CI móvil |
-| Alcance de release sin ratificar | El release burndown no tiene denominador estable | Seleccionar HU exactas del MVP |
-| Ponderación de valor sin ratificación formal | La distribución inicial puede cambiar durante la planeación | Ratificar los 100 puntos de valor y registrar cualquier cambio sin alterar el total |
-| Producción GCP y WIF pendientes | No se puede demostrar despliegue ni promoción de producción | Preparar proyectos, identidades, registro y destino de producción |
-| Checks de CI aún no obligatorios | Un PR con pruebas fallidas todavía podría integrarse | Marcar los checks del backend como obligatorios y demostrar el bloqueo (AND-06) |
-| Web y `bff-web` en sitios distintos en producción (`*.run.app`) | La cookie `HttpOnly` del refresh token (`SameSite=Strict`) no viajaría y la sesión web no se renovaría; con `SameSite=None` Safari la bloquea | La plataforma publica web y BFF bajo un dominio propio común o un proxy por ruta |
-| Secret de firma de tokens sin crear en la plataforma | `users-management` no arranca en la composición sin `JWT_PRIVATE_KEY` (Secret `sportapp-users-jwt`) | Crear la clave Ed25519 en Terraform (`tls_private_key`) y fijar `FORWARDED_ALLOW_IPS` |
-| Integración en `develop` sin segundo revisor | Los PR se integran con bypass del administrador por la regla de aprobación del último push | Definir revisores y `CODEOWNERS`, o ajustar la regla del ruleset |
+| Ausencia de release móvil | Las HU móviles están finalizadas en `develop`, pero aún no tienen un artefacto versionado publicado | Publicar una release móvil después de validar el alcance integrado |
+| Regresión de acceso móvil por actor | La aplicación móvil debe seguir siendo exclusiva para deportistas | Mantener pruebas que rechacen organizadores y profesionales antes de emitir credenciales |
+| Sin release de plataforma | No existe una composición completa e inmutable de SportApp | Publicar manifiesto, versiones y evidencias de integración |
+| Producción GCP sin evidencia | La automatización existe, pero no puede demostrarse despliegue ni promoción productiva | Aplicar las raíces GCP, ejecutar una promoción aprobada y conservar sus evidencias |
+| Versiones internas distintas del tag | Backend y web publicaron `v0.2.0`, pero sus archivos de versión indican `0.1.2` | Alinear tag, metadatos y endpoints de diagnóstico en la siguiente release |
+| Cobertura móvil no consolidada | Falta un indicador comparable de calidad Android | Publicar reporte de cobertura en CI y asociarlo a la release |
+| Video de la semana 3 pendiente | La entrega académica todavía no reúne en video las evidencias de la rúbrica | Grabar el recorrido en el orden de la entrega y enlazarlo en la página de semana 3 |
 
-## Próximos pasos recomendados
+## Próximos pasos
 
-1. Formular el objetivo del Sprint 1 y ratificar sus ocho HU en GitHub Projects.
-2. Ratificar la ponderación de 100 puntos de valor y sincronizarla con SportApp Platform.
-3. Adoptar en Angular `bff-web` 0.5.0, la cookie `HttpOnly` y `GET /v1/me/capabilities`.
-4. Cerrar HU001 como incremento web vertical con plataforma, `PROVISIONING`/`FREE` y E2E.
-5. Iniciar el registro diario de burndown.
-6. Establecer el alcance exacto de la release académica.
-7. Completar el andamiaje móvil.
-8. Validar continuamente el ambiente local y preparar un despliegue aprobado de producción en GCP.
-
-## Decisiones requeridas del responsable del proyecto
-
-Las decisiones de desarrollo corresponden a **Luis Felipe Navarro Julio**, único integrante del **Grupo 17**. La aceptación académica o una revisión externa no convierte al revisor en integrante del proyecto.
-
-- objetivo y compromiso ratificado de cada sprint;
-- HU incluidas en la primera release;
-- responsable que acepta funcionalmente las HU;
-- ratificación o ajuste controlado de la ponderación de valor de negocio, conservando el total de 100;
-- umbral de cobertura web;
-- estrategia de ramas y protecciones;
-- destino GCP de producción para cada tipo de carga.
-
-Esta lista contiene los riesgos que cambian el mensaje de avance o la capacidad de demostrar el proyecto. Las decisiones que los originan se resumen en [Decisiones, fuentes y alcance](10-decisiones-y-fuentes).
+1. Publicar una combinación compatible de backend, frontend web y móvil sin reabrir las HU ya finalizadas.
+2. Consolidar una release de plataforma, completar su manifiesto y demostrar el ambiente integrado.
+3. Aplicar la automatización existente en GCP, promover una composición aprobada y conservar la evidencia productiva.
+4. Alinear los metadatos internos de backend y web con su próxima versión SemVer.
+5. Consolidar y publicar el indicador de cobertura móvil.
+6. Preparar el video de la semana 3 siguiendo el orden de la rúbrica.
 
