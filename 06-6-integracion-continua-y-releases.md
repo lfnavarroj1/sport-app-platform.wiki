@@ -4,12 +4,13 @@
 
 ## Principio
 
-Backend, frontend web y móvil conservan versiones SemVer independientes. La plataforma registra qué versiones son compatibles, pero existen **dos recorridos de publicación**:
+Backend, frontend web, móvil y plataforma conservan versiones SemVer independientes. Existen **tres releases separadas**; cada una se ejecuta con su propio script, PR, aprobación y tag, y ninguna dispara a otra:
 
 1. **Release cloud:** backend y frontend web se coordinan con `sportapp-release.ps1`; sus tags disparan Cloud Build, sus imágenes se fijan por digest y se promueven con aprobación mediante `sportapp-gcp.ps1 promote`.
 2. **Release móvil:** Android se publica con `sportapp-release-movil.ps1`; el script compila y firma el APK en la estación del operador, lo adjunta a su GitHub Release y registra su checksum. No crea imágenes ni ejecuta Cloud Build o Cloud Deploy.
+3. **Release de plataforma:** `sportapp-release-plataforma.ps1` publica la versión del sistema de `sport-app-platform` en cada sprint, con su propio GitFlow (`release/vX.Y.Z` → `main`). Deja `release-manifest.yaml` como `released`, su copia `releases/vX.Y.Z.yaml` y la GitHub Release de la plataforma. No construye ni despliega.
 
-![Estrategia separada de releases de SportApp](assets/entregas/semana-03/estrategia-release-separada.svg)
+![Tres releases separadas: cloud, móvil y plataforma](assets/entregas/semana-03/estrategia-release-separada.svg)
 
 La aplicación móvil consume el `bff-mobile` productivo cuando el plano operativo está encendido, pero esa dependencia de ejecución no obliga a publicar el APK en la misma operación que backend y frontend web.
 

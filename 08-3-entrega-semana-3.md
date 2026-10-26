@@ -95,7 +95,7 @@ Los siguientes pull requests aportan evidencia del Sprint 2. Todos los PR enumer
 
 ### Flujo de trabajo y estrategia de versionamiento — 10 puntos
 
-El trabajo de una HU mantiene el mismo recorrido en cada repositorio: rama `feature/HUxxx-*` o `fix/HUxxx-*`, CI, pull request e integración en `develop`. Cuando todos sus componentes aplicables están integrados, la HU se considera **finalizada**. La publicación es una operación posterior y se divide en dos recorridos porque sus artefactos y destinos son diferentes:
+El trabajo de una HU mantiene el mismo recorrido en cada repositorio: rama `feature/HUxxx-*` o `fix/HUxxx-*`, CI, pull request e integración en `develop`. Cuando todos sus componentes aplicables están integrados, la HU se considera **finalizada**. La publicación es una operación posterior y se divide en tres releases separadas, cada una con su propio script, PR, aprobación, tag y cadencia: cloud (backend y frontend web), móvil y plataforma:
 
 #### Flujo de trabajo y estrategia de versionamiento
 
@@ -107,13 +107,14 @@ El trabajo de una HU mantiene el mismo recorrido en cada repositorio: rama `feat
 | --- | --- | --- | --- |
 | Cloud | Backend y frontend web | `scripts/sportapp-release.ps1` | Imágenes OCI por digest; Cloud Build las publica y Cloud Deploy las promueve a GCP con aprobación humana |
 | Móvil | Aplicación Android | `scripts/sportapp-release-movil.ps1` | APK firmado, `SHA256SUMS` y `artifact.txt` adjuntos a la GitHub Release; no pasa por Cloud Build ni Cloud Deploy |
+| Plataforma | Versión del sistema de `sport-app-platform` por sprint | `scripts/sportapp-release-plataforma.ps1` | `release-manifest.yaml` en `released`, copia inmutable `releases/vX.Y.Z.yaml`, tag y GitHub Release de `sport-app-platform`; no construye ni despliega |
 | Promoción cloud | Versiones backend/web ya publicadas | `scripts/sportapp-gcp.ps1 promote` | Despliegue de los mismos digests en GKE y Cloud Run; nunca aprueba automáticamente los rollouts |
 
 #### Estrategia de release de SportApp
 
-![Estrategia separada de release cloud y móvil](assets/entregas/semana-03/estrategia-release-separada.svg)
+![Tres releases separadas: cloud, móvil y plataforma](assets/entregas/semana-03/estrategia-release-separada.svg)
 
-*Diagrama operativo de releases. Backend y frontend comparten el recorrido hacia GCP, mientras el móvil conserva versión, artefacto y cadencia independientes. El manifiesto de plataforma registra la combinación compatible sin obligar a que los números de versión coincidan.*
+*Diagrama operativo de releases. Son tres ejecuciones independientes: ninguna dispara a otra. La release cloud publica las imágenes de backend y frontend y es la única que llega a GCP, mediante `promote` y Cloud Deploy. La release móvil publica el APK firmado en su GitHub Release. La release de plataforma publica la versión del sistema de `sport-app-platform` con su propio GitFlow, sin construir ni desplegar.*
 
 #### Lanzamiento de backend y frontend web
 
@@ -151,7 +152,19 @@ La release móvil no se incluye en el comando cloud. Se valida y publica con su 
 
 El script gestiona el PR `develop` → `main`, las pruebas, la aprobación, el tag SemVer y el workflow `release-mobile`. Después compila desde el commit exacto del tag, firma el APK en la estación del operador, verifica `versionName`/`versionCode`, calcula SHA-256, adjunta los tres archivos de evidencia a la GitHub Release y actualiza la referencia móvil de la plataforma. La clave privada de firma no sale de la estación del operador. Aunque el APK consume el `bff-mobile` productivo, publicarlo no crea ni despliega recursos en GCP.
 
-Al corte de esta entrega, backend y frontend web conservan `v0.2.0` como última release publicada, la aplicación móvil aún no registra una release y la nueva composición permanece pendiente. Por ello, estos comandos documentan el mecanismo implementado; no se afirma una ejecución productiva que todavía no cuenta con evidencia.
+#### Lanzamiento de la plataforma
+
+La release de plataforma tampoco se incluye en los comandos anteriores. Publica la versión de `sport-app-platform`, que es la versión del sistema SportApp en un sprint, con las HU aceptadas en la revisión:
+
+```powershell
+.\scripts\sportapp-release-plataforma.ps1 check
+.\scripts\sportapp-release-plataforma.ps1 status
+.\scripts\sportapp-release-plataforma.ps1 release -Stories HU001,HU010
+```
+
+El script sigue el GitFlow propio de la plataforma. Crea `release/vX.Y.Z` desde `develop` en un worktree temporal y escribe `release-manifest.yaml` en `released`, junto con su copia inmutable `releases/vX.Y.Z.yaml`, validados por esquema. Para eso lee las versiones de los componentes que ya están publicadas, sin ejecutar sus releases. Después abre el PR hacia `main`, pide aprobación, fusiona y crea el tag y la GitHub Release de la plataforma. Al final devuelve el manifiesto a `develop` en `draft`, con la versión siguiente abierta. No construye imágenes ni despliega.
+
+Al corte de esta entrega, backend y frontend web conservan `v0.2.0` como última release publicada, la aplicación móvil aún no registra una release y la plataforma conserva su manifiesto candidato `0.1.0` en `draft`, sin versión de plataforma publicada. Por ello, estos comandos documentan el mecanismo implementado; no se afirma una ejecución productiva que todavía no cuenta con evidencia.
 
 ### Ejecución de pruebas — 10 puntos
 

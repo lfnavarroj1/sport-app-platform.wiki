@@ -1,99 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
-  <title id="title">Estrategia separada de releases de SportApp</title>
-  <desc id="desc">Dos flujos independientes parten de los cambios integrados en develop. Backend y frontend web se publican con sportapp-release.ps1, generan imágenes en Cloud Build y se promueven a GCP mediante sportapp-gcp.ps1. La aplicación móvil se publica con sportapp-release-movil.ps1 como un APK firmado y no pasa por Cloud Build ni Cloud Deploy.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800" role="img" aria-labelledby="title desc">
+  <title id="title">Estrategia de releases de SportApp: tres releases separadas</title>
+  <desc id="desc">Tres releases independientes, cada una con su propio script en sport-app-platform, su PR de develop a main, su aprobación, su tag y su cadencia. La release cloud publica backend y frontend web como imágenes en Cloud Build y se despliega en GCP con sportapp-gcp.ps1 promote y Cloud Deploy. La release móvil publica un APK firmado en su GitHub Release, sin Cloud Build ni Cloud Deploy. La release de plataforma publica la versión del sistema de sport-app-platform con su propio GitFlow; no construye ni despliega.</desc>
   <defs>
     <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
     <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
-    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/></filter>
     <style>
       .t { font-family: Arial, sans-serif; fill: #0f172a; }
-      .small { font-family: Arial, sans-serif; fill: #475569; font-size: 15px; }
-      .box-title { font-family: Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
-      .box-text { font-family: Arial, sans-serif; font-size: 14px; fill: #334155; }
-      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 14px; font-weight: 700; }
+      .small { font-family: Arial, sans-serif; fill: #475569; font-size: 14px; }
+      .box-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-text { font-family: Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 13.5px; font-weight: 700; }
+      .code { font-family: Consolas, 'Courier New', monospace; }
+      .end { font-family: Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #ffffff; }
     </style>
   </defs>
 
-  <rect width="1440" height="900" rx="18" fill="#f8fafc"/>
+  <rect width="1440" height="800" rx="18" fill="#f8fafc"/>
   <text x="720" y="43" text-anchor="middle" class="t" font-size="27" font-weight="700">Estrategia de releases de SportApp</text>
-  <text x="720" y="70" text-anchor="middle" class="small">Versiones independientes · publicación móvil separada · despliegue en GCP solo para backend y frontend web</text>
+  <text x="720" y="72" text-anchor="middle" class="small" font-size="15">Tres releases separadas · cada script de <tspan class="code">sport-app-platform/scripts</tspan> se ejecuta por su cuenta, con su propio PR, aprobación, tag y cadencia</text>
 
-  <rect x="455" y="92" width="530" height="78" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
-  <text x="720" y="120" text-anchor="middle" class="box-title">Punto de partida: cambios integrados en <tspan font-family="Consolas, monospace">develop</tspan></text>
-  <text x="720" y="146" text-anchor="middle" class="box-text">La HU puede estar finalizada; publicar una versión es una decisión posterior y trazable.</text>
+  <!-- 1. Release cloud -->
+  <rect x="30" y="100" width="440" height="580" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="250" y="136" text-anchor="middle" class="t" font-size="20" font-weight="700" fill="#1d4ed8">Release cloud · backend + frontend web</text>
+  <text x="250" y="160" text-anchor="middle" class="small">Desde <tspan class="code">develop</tspan> de <tspan class="code">sport-app-backend</tspan> y <tspan class="code">sport-app-frontend</tspan></text>
 
-  <line x1="720" y1="170" x2="720" y2="200" stroke="#64748b" stroke-width="3" marker-end="url(#arrowGray)"/>
-  <line x1="720" y1="200" x2="357" y2="200" stroke="#2563eb" stroke-width="3"/>
-  <line x1="720" y1="200" x2="1083" y2="200" stroke="#7c3aed" stroke-width="3"/>
-  <line x1="357" y1="200" x2="357" y2="226" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <line x1="1083" y1="200" x2="1083" y2="226" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <rect x="50" y="180" width="400" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="250" y="207" text-anchor="middle" class="mono" fill="#1e40af">.\scripts\sportapp-release.ps1 release</text>
+  <text x="250" y="230" text-anchor="middle" class="box-text">Versiones SemVer independientes de backend y frontend</text>
+  <line x1="250" y1="246" x2="250" y2="270" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="50" y="270" width="400" height="70" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="250" y="297" text-anchor="middle" class="box-title">PR <tspan class="code">develop → main</tspan> · CI · aprobación</text>
+  <text x="250" y="321" text-anchor="middle" class="box-text">Tag y GitHub Release por componente</text>
+  <line x1="250" y1="340" x2="250" y2="364" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="50" y="364" width="400" height="88" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="250" y="391" text-anchor="middle" class="box-title">Tag → Cloud Build</text>
+  <text x="250" y="415" text-anchor="middle" class="box-text">Triggers <tspan class="code">release-backend</tspan> y <tspan class="code">release-frontend</tspan></text>
+  <text x="250" y="436" text-anchor="middle" class="box-text">publican imágenes por digest en Artifact Registry</text>
+  <line x1="250" y1="452" x2="250" y2="476" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="50" y="476" width="400" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="250" y="503" text-anchor="middle" class="mono" fill="#1e40af">.\scripts\sportapp-gcp.ps1 promote</text>
+  <text x="250" y="527" text-anchor="middle" class="box-text">Versiones exactas de backend y frontend</text>
+  <line x1="250" y1="546" x2="250" y2="570" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="50" y="570" width="400" height="86" rx="10" fill="#1d4ed8"/>
+  <text x="250" y="606" text-anchor="middle" class="end">Cloud Deploy + aprobación humana</text>
+  <text x="250" y="630" text-anchor="middle" class="end">→ producción en GCP</text>
 
-  <rect x="42" y="226" width="654" height="616" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
-  <rect x="744" y="226" width="654" height="616" rx="18" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+  <!-- 2. Release móvil -->
+  <rect x="500" y="100" width="440" height="580" rx="18" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+  <text x="720" y="136" text-anchor="middle" class="t" font-size="20" font-weight="700" fill="#6d28d9">Release móvil · Android</text>
+  <text x="720" y="160" text-anchor="middle" class="small">Desde <tspan class="code">develop</tspan> de <tspan class="code">sport-app-movil</tspan></text>
 
-  <text x="369" y="260" text-anchor="middle" class="t" font-size="21" font-weight="700" fill="#1d4ed8">Release cloud · backend + frontend web</text>
-  <text x="369" y="285" text-anchor="middle" class="small">Artefactos OCI publicados y desplegados en GCP</text>
-  <rect x="111" y="303" width="516" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-  <text x="369" y="329" text-anchor="middle" class="mono" fill="#1e40af">.\scripts\sportapp-release.ps1 release</text>
-  <text x="369" y="351" text-anchor="middle" class="box-text">Orquesta por separado las versiones de backend y frontend</text>
+  <rect x="520" y="180" width="400" height="66" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+  <text x="720" y="207" text-anchor="middle" class="mono" fill="#6d28d9">.\scripts\sportapp-release-movil.ps1 release</text>
+  <text x="720" y="230" text-anchor="middle" class="box-text">Versión SemVer y <tspan class="code">versionCode</tspan> de la aplicación</text>
+  <line x1="720" y1="246" x2="720" y2="270" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <rect x="520" y="270" width="400" height="70" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="720" y="297" text-anchor="middle" class="box-title">PR <tspan class="code">develop → main</tspan> · CI · aprobación</text>
+  <text x="720" y="321" text-anchor="middle" class="box-text">Tag móvil y workflow <tspan class="code">release-mobile</tspan></text>
+  <line x1="720" y1="340" x2="720" y2="364" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <rect x="520" y="364" width="400" height="88" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="720" y="391" text-anchor="middle" class="box-title">Compilación y firma del APK</text>
+  <text x="720" y="415" text-anchor="middle" class="box-text">En la estación del operador, desde el commit del tag;</text>
+  <text x="720" y="436" text-anchor="middle" class="box-text">la clave de firma nunca sale del equipo</text>
+  <line x1="720" y1="452" x2="720" y2="476" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <rect x="520" y="476" width="400" height="70" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="720" y="503" text-anchor="middle" class="box-title">GitHub Release móvil</text>
+  <text x="720" y="527" text-anchor="middle" class="box-text">APK firmado, <tspan class="code">SHA256SUMS</tspan> y <tspan class="code">artifact.txt</tspan></text>
+  <line x1="720" y1="546" x2="720" y2="570" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <rect x="520" y="570" width="400" height="86" rx="10" fill="#6d28d9"/>
+  <text x="720" y="606" text-anchor="middle" class="end">Sin Cloud Build · sin Cloud Deploy</text>
+  <text x="720" y="630" text-anchor="middle" class="end">· sin despliegue en GCP</text>
 
-  <line x1="369" y1="365" x2="369" y2="389" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <rect x="87" y="389" width="564" height="76" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
-  <text x="369" y="416" text-anchor="middle" class="box-title">PR <tspan font-family="Consolas, monospace">develop → main</tspan> · CI · aprobación · merge</text>
-  <text x="369" y="442" text-anchor="middle" class="box-text">Crea tags SemVer independientes y una GitHub Release por componente.</text>
+  <!-- 3. Release de plataforma -->
+  <rect x="970" y="100" width="440" height="580" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+  <text x="1190" y="136" text-anchor="middle" class="t" font-size="20" font-weight="700" fill="#0f766e">Release de plataforma · versión del sistema</text>
+  <text x="1190" y="160" text-anchor="middle" class="small">Desde <tspan class="code">develop</tspan> de <tspan class="code">sport-app-platform</tspan>, una por sprint</text>
 
-  <line x1="369" y1="465" x2="369" y2="489" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <rect x="87" y="489" width="564" height="86" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
-  <text x="369" y="516" text-anchor="middle" class="box-title">Tag → Cloud Build</text>
-  <text x="369" y="541" text-anchor="middle" class="box-text">Triggers <tspan font-family="Consolas, monospace">release-backend</tspan> y <tspan font-family="Consolas, monospace">release-frontend</tspan></text>
-  <text x="369" y="562" text-anchor="middle" class="box-text">publican imágenes inmutables por digest en Artifact Registry.</text>
+  <rect x="990" y="180" width="400" height="66" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1190" y="207" text-anchor="middle" class="mono" fill="#115e59">.\scripts\sportapp-release-plataforma.ps1 release</text>
+  <text x="1190" y="230" text-anchor="middle" class="box-text">HU aceptadas en la revisión del sprint (<tspan class="code">-Stories</tspan>)</text>
+  <line x1="1190" y1="246" x2="1190" y2="270" stroke="#0f766e" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <rect x="990" y="270" width="400" height="70" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="2"/>
+  <text x="1190" y="297" text-anchor="middle" class="box-title"><tspan class="code">release/vX.Y.Z</tspan> desde <tspan class="code">develop</tspan></text>
+  <text x="1190" y="321" text-anchor="middle" class="box-text">GitFlow propio, en un worktree temporal</text>
+  <line x1="1190" y1="340" x2="1190" y2="364" stroke="#0f766e" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <rect x="990" y="364" width="400" height="88" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="2"/>
+  <text x="1190" y="391" text-anchor="middle" class="box-title">Manifiesto <tspan class="code">released</tspan></text>
+  <text x="1190" y="415" text-anchor="middle" class="box-text"><tspan class="code">release-manifest.yaml</tspan> y copia inmutable</text>
+  <text x="1190" y="436" text-anchor="middle" class="box-text"><tspan class="code">releases/vX.Y.Z.yaml</tspan>, validados por esquema</text>
+  <line x1="1190" y1="452" x2="1190" y2="476" stroke="#0f766e" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <rect x="990" y="476" width="400" height="70" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="2"/>
+  <text x="1190" y="503" text-anchor="middle" class="box-title">PR → <tspan class="code">main</tspan> · CI · aprobación</text>
+  <text x="1190" y="527" text-anchor="middle" class="box-text">Tag y GitHub Release <tspan class="code">vX.Y.Z</tspan> de la plataforma</text>
+  <line x1="1190" y1="546" x2="1190" y2="570" stroke="#0f766e" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <rect x="990" y="570" width="400" height="86" rx="10" fill="#0f766e"/>
+  <text x="1190" y="606" text-anchor="middle" class="end">Retorno a <tspan class="code">develop</tspan> en <tspan class="code">draft</tspan></text>
+  <text x="1190" y="630" text-anchor="middle" class="end">· no construye ni despliega</text>
 
-  <line x1="369" y1="575" x2="369" y2="599" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <rect x="87" y="599" width="564" height="73" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
-  <text x="369" y="627" text-anchor="middle" class="box-title">Plataforma fija la composición</text>
-  <text x="369" y="651" text-anchor="middle" class="box-text">Submódulos + <tspan font-family="Consolas, monospace">release-manifest.yaml</tspan> con versiones y digests.</text>
-
-  <line x1="369" y1="672" x2="369" y2="696" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <rect x="87" y="696" width="564" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-  <text x="369" y="723" text-anchor="middle" class="mono" fill="#1e40af">.\scripts\sportapp-gcp.ps1 promote</text>
-  <text x="369" y="746" text-anchor="middle" class="box-text">Recibe las versiones exactas de backend y frontend.</text>
-
-  <line x1="369" y1="761" x2="369" y2="785" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <rect x="87" y="785" width="564" height="42" rx="10" fill="#1d4ed8"/>
-  <text x="369" y="812" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Cloud Deploy + aprobación humana → producción en GCP</text>
-
-  <text x="1071" y="260" text-anchor="middle" class="t" font-size="21" font-weight="700" fill="#6d28d9">Release móvil · Android</text>
-  <text x="1071" y="285" text-anchor="middle" class="small">APK firmado y verificable; publicación independiente de GCP</text>
-  <rect x="813" y="303" width="516" height="62" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
-  <text x="1071" y="329" text-anchor="middle" class="mono" fill="#6d28d9">.\scripts\sportapp-release-movil.ps1 release</text>
-  <text x="1071" y="351" text-anchor="middle" class="box-text">Gestiona únicamente la versión de la aplicación móvil</text>
-
-  <line x1="1071" y1="365" x2="1071" y2="389" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
-  <rect x="789" y="389" width="564" height="76" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
-  <text x="1071" y="416" text-anchor="middle" class="box-title">PR <tspan font-family="Consolas, monospace">develop → main</tspan> · CI · aprobación · merge</text>
-  <text x="1071" y="442" text-anchor="middle" class="box-text">Crea el tag SemVer móvil y espera el workflow <tspan font-family="Consolas, monospace">release-mobile</tspan>.</text>
-
-  <line x1="1071" y1="465" x2="1071" y2="489" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
-  <rect x="789" y="489" width="564" height="86" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
-  <text x="1071" y="516" text-anchor="middle" class="box-title">Compilación y firma en la estación del operador</text>
-  <text x="1071" y="541" text-anchor="middle" class="box-text">Genera APK, <tspan font-family="Consolas, monospace">versionCode</tspan>, <tspan font-family="Consolas, monospace">SHA256SUMS</tspan> y evidencia.</text>
-  <text x="1071" y="562" text-anchor="middle" class="box-text">La clave de firma nunca sale del equipo del operador.</text>
-
-  <line x1="1071" y1="575" x2="1071" y2="599" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
-  <rect x="789" y="599" width="564" height="73" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
-  <text x="1071" y="627" text-anchor="middle" class="box-title">GitHub Release móvil</text>
-  <text x="1071" y="651" text-anchor="middle" class="box-text">Adjunta el APK firmado, checksum y <tspan font-family="Consolas, monospace">artifact.txt</tspan>.</text>
-
-  <line x1="1071" y1="672" x2="1071" y2="696" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
-  <rect x="789" y="696" width="564" height="65" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
-  <text x="1071" y="723" text-anchor="middle" class="box-title">Referencia en plataforma</text>
-  <text x="1071" y="746" text-anchor="middle" class="box-text">Actualiza submódulo móvil y manifiesto; no despliega infraestructura.</text>
-
-  <line x1="1071" y1="761" x2="1071" y2="785" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
-  <rect x="789" y="785" width="564" height="42" rx="10" fill="#6d28d9"/>
-  <text x="1071" y="812" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Sin Cloud Build · sin Cloud Deploy · sin despliegue móvil en GCP</text>
-
-  <rect x="282" y="854" width="876" height="30" rx="8" fill="#fff7ed" stroke="#fdba74"/>
-  <text x="720" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#9a3412">El APK consume el BFF móvil de producción cuando está disponible, pero su publicación y su versión permanecen independientes.</text>
+  <rect x="30" y="704" width="1380" height="72" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="720" y="733" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#9a3412">Ninguna release dispara a otra: cada una se lanza por separado y conserva su propio SemVer.</text>
+  <text x="720" y="757" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#9a3412">Solo GCP recibe despliegues, y únicamente de backend y frontend web; el APK se distribuye desde su GitHub Release.</text>
 </svg>
