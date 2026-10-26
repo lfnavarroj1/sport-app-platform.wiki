@@ -42,6 +42,14 @@ La entrega se presenta en el mismo orden de la rúbrica. Los datos aún no conso
 
 La integración continua se ejecuta por repositorio y por pull request. El flujo de `develop` no se presenta como despliegue productivo automático. La publicación coordinada de una nueva versión de la solución continúa pendiente de consolidación.
 
+![Integración continua del frontend web en verde](assets/entregas/semana-03/fig-1-integracion-continua-frontend.png)
+
+*Figura 1. Workflow `ci-web` del frontend web para el PR #46 de release (`release: Frontend web v0.3.0`, [run 40250805430](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/40250805430)). Los seis jobs terminan en verde (`quality`, `unit-tests`, `security`, `container`, `build` y `e2e`), con una duración total de 5 min 7 s y 3 artefactos.*
+
+![Integración continua del backend en verde](assets/entregas/semana-03/fig-2-integracion-continua-backend.png)
+
+*Figura 2. Workflow `ci` del backend para el PR #67 de HU030 ([run 40223176660](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/40223176660)). Terminan en verde `quality`, `unit`, `secrets`, `integration-coverage` y `security`, y los 8 jobs de la matriz construyen las imágenes de cada componente. Duración total: 15 min 20 s.*
+
 ### Sprint Backlog y asignación por integrante — 10 puntos
 
 Todas las HU están asignadas a **Luis Felipe Navarro Julio (`lfnavarroj1`)**, único integrante del Grupo 17. La selección completa también quedó registrada en [Planeación y sprints](02-planeacion-y-sprints#historias-de-usuario-seleccionadas).
@@ -176,6 +184,23 @@ Al corte de esta entrega, backend y frontend web conservan `v0.2.0` como última
 | Plataforma | [Run 40078925455](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/40078925455) | Validación de estructura y 52 pruebas Terraform aprobadas en los entornos y módulos mostrados |
 
 Las pruebas Playwright del frontend se ejecutan sobre la aplicación local sin BFF real; por tanto, no se presentan como una prueba E2E integrada de toda la solución.
+
+![Cobertura consolidada del backend](assets/entregas/semana-03/fig-3-cobertura-backend.png)
+
+*Figura 3. Paso «Cobertura consolidada (umbral 80 %)» del job `integration-coverage` del backend ([run 40223176660](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/40223176660/job/121258952779)). El reporte por archivo cierra con un total de **96 %** sobre 30.478 sentencias, por encima del umbral de 80 % que exige la CI.*
+
+### Code coverage
+
+Como en la entrega anterior, no se mezclan métricas incompatibles. El backend publica una cobertura combinada y la web separa sentencias y ramas.
+
+| Componente | Ejecución | Métrica | Cobertura |
+| --- | --- | --- | --- |
+| Backend | [Run 40223176660](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/40223176660/job/121258952779) (`integration-coverage`) | Combinada, 30.478 sentencias | 96 % (umbral 80 %) |
+| Frontend web | [Run 40250805430](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/40250805430) (`unit-tests`, 1.900 pruebas) | Sentencias / ramas / funciones / líneas | 97,97 % / 93,16 % / 96,95 % / 98,05 % |
+
+![Cobertura de código al cierre de la semana 3](assets/entregas/semana-03/code-coverage-semana-3.svg)
+
+*Figura 4. Backend reporta 96 % combinado; la web, 97,97 % de sentencias y 93,16 % de ramas. Ambos superan el umbral de referencia de 80 %.*
 
 ### Peer review — opcional
 
@@ -313,15 +338,25 @@ El [Project 4](https://github.com/users/lfnavarroj1/projects/4) contiene **55 el
 
 Las 19 historias seleccionadas de Sprint 1 y Sprint 2 tienen responsable, PHU, valor, sprint, versión objetivo y evidencia. Las diez HU de Sprint 1 y las nueve de Sprint 2 quedaron en `Aceptada`, con `Status: Done`, avance verificable de 100 % y fecha de aceptación del 25 de octubre para las doce historias que estaban desactualizadas. El resumen del Project también separa explícitamente la finalización por integración en `develop` de la publicación en releases. Las dos HU que continúan `En curso` —HU004 y HU041— no pertenecen al cierre de los dos primeros sprints.
 
-## Video con evidencias — 15 puntos
+## 9. Video con evidencias y funcionalidad — 15 puntos
 
-| Evidencia | Estado al corte |
+El video continúa pendiente de publicación. Debe demostrar registro, plan de entrenamiento, historial, disponibilidad, creación y publicación de eventos, además de las releases y los gráficos de cierre.
+
+| Evidencia | Estado |
 | --- | --- |
-| Enlace del video de semana 3 | `N/D` |
-| Demostración de CI/CD | Pendiente de consolidar en el video |
-| Sprint Backlog y asignación | Pendiente de demostrar desde Project 4 |
-| Commits, pull requests y versionamiento | Pendiente de recorrer en los cuatro repositorios |
-| Ejecución de pruebas | Pendiente de mostrar mediante las ejecuciones enlazadas |
-| Burndown, velocity y value hasta semana 3 | Seis gráficos actualizados preparados; demostración en video pendiente |
+| Youtube | https://youtu.be/wiLPBfuGLN0|
+| Enlace del video VoiceThread | https://voicethread.com/myvoice/thread/34623510 |
 
-El video debe seguir el mismo orden de esta página y mostrar evidencia navegable, no únicamente diapositivas: Project 4, pull requests, ejecuciones CI, estrategia de ramas/versiones y los seis gráficos actualizados con medición real hasta la semana 3 y horizonte planificado completo.
+## 10. Enlaces oficiales del proyecto
+
+| Recurso | Enlace |
+| --- | --- |
+| Repositorio integrador y de infraestructura | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
+| Repositorio backend | [`sport-app-backend`](https://github.com/lfnavarroj1/sport-app-backend) |
+| Repositorio frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
+| Repositorio móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
+| Tablero de actividades | [SportApp Platform — GitHub Project](https://github.com/users/lfnavarroj1/projects/4) |
+| Wiki del proyecto | [SportApp Platform Wiki](https://github.com/lfnavarroj1/sport-app-platform/wiki) |
+| Versión web de esta entrega | [Entrega de la semana 3](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-3-entrega-semana-3) |
+
+[Volver a Entregas semanales](08-entregas)
