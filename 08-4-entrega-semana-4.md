@@ -460,10 +460,10 @@ El video de la semana 4 debe demostrar, como mínimo:
 5. Burndown, velocity, value, release burndown y code coverage.
 6. Retrospectiva y acciones acordadas.
 
-| Evidencia | Enlace | Estado |
-| --- | --- | --- |
-| YouTube | Por publicar | Pendiente |
-| VoiceThread | Por publicar | Pendiente |
+| Evidencia | Enlace |
+| --- | --- |
+| YouTube | https://youtu.be/QOjlLvfx8jw |
+| VoiceThread | https://voicethread.com/myvoice/thread/34648898 |
 
 ## 7. Enlaces oficiales del proyecto
 
