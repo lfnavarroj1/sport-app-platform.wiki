@@ -10,13 +10,12 @@
   <g font-family="Arial, sans-serif" font-size="13" fill="#374151" text-anchor="end"><text x="98" y="140">100</text><text x="98" y="204">80</text><text x="98" y="268">60</text><text x="98" y="332">40</text><text x="98" y="396">20</text><text x="98" y="460">0</text></g>
   <text x="40" y="295" transform="rotate(-90 40 295)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">Cobertura (%)</text>
 
-  <rect x="145" y="148" width="120" height="307" rx="5" fill="#2563eb"/>
-  <rect x="315" y="141.4" width="120" height="313.6" rx="5" fill="#2563eb"/>
-  <rect x="485" y="156.7" width="120" height="298.3" rx="5" fill="#2563eb"/>
-  <rect x="655" y="322.4" width="120" height="132.6" rx="5" fill="#f59e0b"/>
-  <rect x="825" y="199" width="90" height="256" rx="5" fill="#9ca3af"/>
-  <g font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle"><text x="205" y="139" fill="#1d4ed8">96 %</text><text x="375" y="132" fill="#1d4ed8">98,00 %</text><text x="545" y="148" fill="#1d4ed8">93,22 %</text><text x="715" y="313" fill="#b45309">41,44 %</text><text x="870" y="190" fill="#4b5563">80 %</text></g>
-  <g font-family="Arial, sans-serif" font-size="14" fill="#374151" text-anchor="middle"><text x="205" y="482">Backend</text><text x="205" y="500">combinada</text><text x="375" y="482">Web</text><text x="375" y="500">sentencias</text><text x="545" y="482">Web</text><text x="545" y="500">ramas</text><text x="715" y="482">Móvil</text><text x="715" y="500">líneas</text><text x="870" y="482">Umbral</text><text x="870" y="500">referencia</text></g>
+  <rect x="190" y="148" width="120" height="307" rx="5" fill="#2563eb"/>
+  <rect x="380" y="141.4" width="120" height="313.6" rx="5" fill="#2563eb"/>
+  <rect x="570" y="156.7" width="120" height="298.3" rx="5" fill="#2563eb"/>
+  <rect x="760" y="199" width="90" height="256" rx="5" fill="#9ca3af"/>
+  <g font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle"><text x="250" y="139" fill="#1d4ed8">96 %</text><text x="440" y="132" fill="#1d4ed8">98,00 %</text><text x="630" y="148" fill="#1d4ed8">93,22 %</text><text x="805" y="190" fill="#4b5563">80 %</text></g>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#374151" text-anchor="middle"><text x="250" y="482">Backend</text><text x="250" y="500">combinada</text><text x="440" y="482">Web</text><text x="440" y="500">sentencias</text><text x="630" y="482">Web</text><text x="630" y="500">ramas</text><text x="805" y="482">Umbral</text><text x="805" y="500">referencia</text></g>
 
-  <rect x="265" y="540" width="550" height="32" rx="7" fill="#fef3c7" stroke="#fde68a"/><text x="540" y="561" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#92400e">Backend y web superan el 80 %; móvil requiere ampliar cobertura</text>
+  <rect x="265" y="540" width="550" height="32" rx="7" fill="#dcfce7" stroke="#bbf7d0"/><text x="540" y="561" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#166534">Backend y web superan el umbral de referencia del 80 %</text>
 </svg>

@@ -252,7 +252,7 @@ El cierre del alcance se presenta en la **Figura 4**, que conserva una única ba
 
 ![Cobertura de código al corte de semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/code-coverage-semana-4.svg)
 
-*Figura 10. Cobertura verificable al cierre: backend 96 % combinado; web 98,00 % de sentencias, 93,22 % de ramas, 96,96 % de funciones y 98,06 % de líneas; móvil 39,49 % de instrucciones, 46,74 % de ramas y 41,44 % de líneas. Los porcentajes móviles se calcularon directamente con los contadores del `report.xml` incluido en el artefacto JaCoCo de la release `v0.2.0`.*
+*Figura 10. Cobertura verificable al cierre: backend 96 % combinado; web 98,00 % de sentencias, 93,22 % de ramas, 96,96 % de funciones y 98,06 % de líneas, frente al umbral de referencia del 80 %. La cobertura de la aplicación móvil se presenta en la tabla anterior.*
 
 ## 3. Retrospectiva — 5 puntos
 
