@@ -54,7 +54,7 @@ El flujo vigente continúa siendo independiente por repositorio:
 4. Integración después de aprobar los controles obligatorios.
 5. Release posterior mediante PR de promoción, tag SemVer y artefactos verificables.
 
-![Flujo de trabajo y estrategia de versionamiento por repositorio](assets/entregas/semana-04/flujo-trabajo-versionamiento-repositorios.svg)
+![Flujo de trabajo y estrategia de versionamiento por repositorio](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/flujo-trabajo-versionamiento-repositorios.svg)
 
 *Figura 1. Flujo y estado de publicación al cierre de la semana 4. Backend alcanza `v0.4.0`, frontend web `v0.3.0`, móvil `v0.2.0` y la plataforma publica SportApp `v0.1.0` para el Sprint 1. Cada repositorio conserva su propio SemVer, CI, PR de release, tag y GitHub Release.*
 
@@ -64,7 +64,7 @@ El flujo vigente continúa siendo independiente por repositorio:
 | Móvil | Aplicación Android | `scripts/sportapp-release-movil.ps1` | Aplicación móvil [`v0.2.0`](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.2.0) publicada |
 | Plataforma | Repositorio integrador | `scripts/sportapp-release-plataforma.ps1` | SportApp [`v0.1.0`](https://github.com/lfnavarroj1/sport-app-platform/releases/tag/v0.1.0), correspondiente al Sprint 1, publicada |
 
-![Estrategia de releases separadas](assets/entregas/semana-03/estrategia-release-separada.svg)
+![Estrategia de releases separadas](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-03/estrategia-release-separada.svg)
 
 *Figura 2. La release cloud, la release móvil y la release de plataforma son ejecuciones independientes y conservan su propia trazabilidad.*
 
@@ -81,19 +81,19 @@ El flujo vigente continúa siendo independiente por repositorio:
 
 #### Pantallazos de soporte de release e integración continua
 
-![Promoción del backend hacia el clúster de producción](<assets/entregas/semana-04/fugura_1 promoviendo el cluster.png>)
+![Promoción del backend hacia el clúster de producción](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/fugura_1%20promoviendo%20el%20cluster.png)
 
 *Figura de soporte DevOps 1. Promoción aprobada de la release del backend desde el destino de migraciones hacia `production-gke` mediante Google Cloud Deploy. El pantallazo evidencia la versión `backend-gke-v0-4-0-1647cf0` y su implementación estable en el clúster.*
 
-![Actualización de releases para el cierre de Sprint 2](<assets/entregas/semana-04/fugura_2 actualización del release para el sprint 2.png>)
+![Actualización de releases para el cierre de Sprint 2](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/fugura_2%20actualizaci%C3%B3n%20del%20release%20para%20el%20sprint%202.png)
 
 *Figura de soporte DevOps 2. Actualización de las canalizaciones de entrega para el cierre de Sprint 2. Se observan las releases del backend `v0.4.0`, los BFF móvil y web, y el frontend web `v0.3.0`, con sus destinos de producción en Google Cloud Deploy.*
 
-![Soporte de publicación de release e integración continua](<assets/entregas/semana-04/figura 3_soporte de release y la integración conitnua.png>)
+![Soporte de publicación de release e integración continua](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/figura%203_soporte%20de%20release%20y%20la%20integraci%C3%B3n%20conitnua.png)
 
 *Figura de soporte DevOps 3. Historial de GitHub Actions del frontend web. La publicación `v0.3.0`, la validación sobre `main` y el pull request de release hacia `develop` aparecen finalizados correctamente, conservando la trazabilidad entre integración continua y release.*
 
-![Detalle del workflow de release e integración continua](<assets/entregas/semana-04/figura 4_soporte de release y la integración conitnua.png>)
+![Detalle del workflow de release e integración continua](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/figura%204_soporte%20de%20release%20y%20la%20integraci%C3%B3n%20conitnua.png)
 
 *Figura de soporte DevOps 4. Resumen del workflow `release-web` para `v0.3.0`. La ejecución finaliza con estado `Success` y muestra los trabajos `validate`, `checks`, `e2e`, `container` y `evidence`, además de cuatro artefactos publicados.*
 
@@ -110,19 +110,19 @@ Las releases son finales: ninguna figura como borrador o prerelease. La estrateg
 
 Las cifras corresponden a las ejecuciones asociadas con las releases publicadas para el cierre de la semana 4. En backend, el trabajo consolidado vuelve a ejecutar pruebas unitarias junto con las de integración para producir el reporte de cobertura; por ello sus 2.673 ejecuciones no se suman a las 1.936 del trabajo unitario como si fueran casos distintos. El pipeline móvil publica los reportes como artefactos, pero no expone en su resumen una cantidad consolidada de casos; se conserva la evidencia verificable sin inferir un total.
 
-![Soporte de ejecución de pruebas del backend](assets/entregas/semana-04/soporte-pruebas-01-backend.svg)
+![Soporte de ejecución de pruebas del backend](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-01-backend.svg)
 
 *Figura de soporte de pruebas 1. Backend, release `v0.4.0`: el [run 41303281036](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/41303281036) finaliza correctamente los controles de calidad, seguridad, pruebas unitarias, integración/cobertura y construcción de imágenes.*
 
-![Soporte de ejecución de pruebas del frontend web](assets/entregas/semana-04/soporte-pruebas-02-frontend.svg)
+![Soporte de ejecución de pruebas del frontend web](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-02-frontend.svg)
 
 *Figura de soporte de pruebas 2. Frontend web, release `v0.3.0`: el [run 41298668329](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/41298668329) aprueba 2.090 pruebas unitarias y 249 recorridos E2E, además de publicar los reportes de cobertura y Playwright.*
 
-![Soporte de ejecución de pruebas de la aplicación móvil](assets/entregas/semana-04/soporte-pruebas-03-movil.svg)
+![Soporte de ejecución de pruebas de la aplicación móvil](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-03-movil.svg)
 
 *Figura de soporte de pruebas 3. Aplicación móvil, release `v0.2.0`: el [run 41322584154](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/41322584154) aprueba pruebas unitarias, cobertura JaCoCo, pruebas instrumentadas en emulador y compilación del APK.*
 
-![Soporte de ejecución de pruebas de plataforma](assets/entregas/semana-04/soporte-pruebas-04-plataforma.svg)
+![Soporte de ejecución de pruebas de plataforma](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-04-plataforma.svg)
 
 *Figura de soporte de pruebas 4. Plataforma, release `v0.1.0`: el [run 41327462698](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/41327462698) aprueba 43 pruebas de scripts y políticas y 56 pruebas Terraform, para un total de 99 aprobadas y ninguna fallida.*
 
@@ -157,7 +157,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 10 | 0 |
 | Fin semana 4 | 0 | **0** |
 
-![Burndown de desarrollo de Sprint 1 y Sprint 2](assets/entregas/semana-04/burndown-sprint-3.svg)
+![Burndown de desarrollo de Sprint 1 y Sprint 2](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/burndown-sprint-3.svg)
 
 *Figura S4-02. El área azul identifica Sprint 1 —semanas 1 y 2— y el área verde identifica Sprint 2 —semanas 3 y 4—. La curva real llega al cierre de la semana 4 con las 47 PHU finalizadas y saldo cero.*
 
@@ -171,7 +171,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 80 | 60 |
 | Fin semana 4 | 60 | **6** |
 
-![Burndown del proyecto completo hasta semana 4](assets/entregas/semana-04/burndown-proyecto-semanas-1-4.svg)
+![Burndown del proyecto completo hasta semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/burndown-proyecto-semanas-1-4.svg)
 
 *Figura 4. El proyecto completo conserva una base de 107 PHU. El corte real termina con 101 PHU finalizados y seis pendientes, correspondientes exclusivamente a HU031 y HU036. La diferencia frente al avance planificado se explica por 26 PHU aceptados de historias sin sprint asignado.*
 
@@ -187,7 +187,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 37 | 47 |
 | Fin semana 4 | 47 | **47** |
 
-![Velocity de desarrollo acumulada hasta semana 4](assets/entregas/semana-04/velocity-desarrollo-semanas-1-4.svg)
+![Velocity de desarrollo acumulada hasta semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/velocity-desarrollo-semanas-1-4.svg)
 
 *Figura S4-05. El área azul identifica Sprint 1 —semanas 1 y 2— y el área verde identifica Sprint 2 —semanas 3 y 4—. La curva real cierra la semana 4 con 47 PHU finalizadas, igualando el cierre planificado de ambos sprints.*
 
@@ -201,7 +201,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 27 | 47 |
 | Fin semana 4 | 47 | **101** |
 
-![Velocity del proyecto completo hasta semana 4](assets/entregas/semana-04/velocity-proyecto-semanas-1-4.svg)
+![Velocity del proyecto completo hasta semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/velocity-proyecto-semanas-1-4.svg)
 
 *Figura 6. El proyecto completo registra 101 PHU finalizados: 75 PHU pertenecen a historias asignadas a los tres sprints y 26 PHU corresponden a nueve historias aceptadas sin sprint asignado.*
 
@@ -217,7 +217,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 46,5 | 61 |
 | Fin semana 4 | 61 | **61** |
 
-![Valor de desarrollo acumulado hasta semana 4](assets/entregas/semana-04/value-desarrollo-semanas-1-4.svg)
+![Valor de desarrollo acumulado hasta semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/value-desarrollo-semanas-1-4.svg)
 
 *Figura S4-08. El área azul identifica Sprint 1 —semanas 1 y 2— y el área verde identifica Sprint 2 —semanas 3 y 4—. La curva real cierra la semana 4 con 61 puntos de valor finalizados, igualando el cierre planificado de ambos sprints.*
 
@@ -231,7 +231,7 @@ Las métricas distinguen entre el trabajo integrado en `develop` y el trabajo pu
 | Fin semana 3 | 32 | 61 |
 | Fin semana 4 | 61 | **103** |
 
-![Valor del proyecto completo hasta semana 4](assets/entregas/semana-04/value-proyecto-semanas-1-4.svg)
+![Valor del proyecto completo hasta semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/value-proyecto-semanas-1-4.svg)
 
 *Figura 8. El proyecto registra 103 de 107 puntos de valor entregados, equivalentes al 96,26 %. Los cuatro puntos pendientes corresponden exclusivamente a HU031 y HU036.*
 
@@ -250,7 +250,7 @@ El cierre del alcance se presenta en la **Figura 4**, que conserva una única ba
 | Frontend web, líneas | 98,05 % | **98,06 %** | 80 % |
 | Aplicación móvil | 39,49 % de instrucciones; 46,74 % de ramas; 41,44 % de líneas | Reporte JaCoCo de la release `v0.2.0` | [Artefacto de pruebas unitarias](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/41322584154/artifacts/13089564899) |
 
-![Cobertura de código al corte de semana 4](assets/entregas/semana-04/code-coverage-semana-4.svg)
+![Cobertura de código al corte de semana 4](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/code-coverage-semana-4.svg)
 
 *Figura 10. Cobertura verificable al cierre: backend 96 % combinado; web 98,00 % de sentencias, 93,22 % de ramas, 96,96 % de funciones y 98,06 % de líneas; móvil 39,49 % de instrucciones, 46,74 % de ramas y 41,44 % de líneas. Los porcentajes móviles se calcularon directamente con los contadores del `report.xml` incluido en el artefacto JaCoCo de la release `v0.2.0`.*
 
