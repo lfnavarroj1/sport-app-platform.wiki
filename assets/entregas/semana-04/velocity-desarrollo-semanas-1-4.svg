@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+  <title id="title">Velocity de desarrollo de Sprint 1 y Sprint 2 al cierre de semana 4</title>
+  <desc id="desc">La gráfica conserva el modelo visual de la semana 3. Sprint 1 ocupa las semanas 1 y 2 y Sprint 2 ocupa las semanas 3 y 4. El avance real cierra la semana 4 con 47 PHU finalizadas.</desc>
+  <rect width="1080" height="600" fill="#ffffff" rx="12"/>
+  <text x="540" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Velocity de desarrollo — Sprint 1 y Sprint 2</text>
+  <text x="540" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">Cuatro semanas planificadas · cierre real disponible hasta la semana 4</text>
+  <line x1="300" y1="94" x2="350" y2="94" stroke="#2563eb" stroke-width="5"/><text x="361" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance esperado</text>
+  <line x1="590" y1="94" x2="640" y2="94" stroke="#16a34a" stroke-width="5"/><text x="651" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Avance real al corte</text>
+  <rect x="110" y="130" width="405" height="325" fill="#dbeafe" opacity="0.45"/>
+  <rect x="515" y="130" width="405" height="325" fill="#dcfce7" opacity="0.45"/>
+  <text x="260" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1e40af">Sprint 1 · semanas 1–2</text>
+  <text x="718" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">Sprint 2 · semanas 3–4</text>
+  <line x1="515" y1="130" x2="515" y2="455" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="110" y1="130" x2="110" y2="455" stroke="#374151" stroke-width="2"/><line x1="110" y1="455" x2="920" y2="455" stroke="#374151" stroke-width="2"/>
+  <g stroke="#cbd5e1" stroke-width="1"><line x1="110" y1="135" x2="920" y2="135" stroke-dasharray="5 5"/><line x1="110" y1="199" x2="920" y2="199" stroke-dasharray="5 5"/><line x1="110" y1="263" x2="920" y2="263" stroke-dasharray="5 5"/><line x1="110" y1="327" x2="920" y2="327" stroke-dasharray="5 5"/><line x1="110" y1="391" x2="920" y2="391" stroke-dasharray="5 5"/></g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#374151"><text x="92" y="140" text-anchor="end">50</text><text x="92" y="204" text-anchor="end">40</text><text x="92" y="268" text-anchor="end">30</text><text x="92" y="332" text-anchor="end">20</text><text x="92" y="396" text-anchor="end">10</text><text x="92" y="460" text-anchor="end">0</text></g>
+  <text x="28" y="295" transform="rotate(-90 28 295)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">PHU finalizadas</text>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#374151" text-anchor="middle"><text x="110" y="482">Inicio</text><text x="313" y="482">Fin semana 1</text><text x="515" y="482">Fin semana 2</text><text x="718" y="482">Fin semana 3</text><text x="920" y="482">Fin semana 4</text></g>
+  <polyline points="110,455 313,369 515,282 718,218 920,154" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#2563eb"><circle cx="110" cy="455" r="7"/><circle cx="313" cy="369" r="7"/><circle cx="515" cy="282" r="7"/><circle cx="718" cy="218" r="7"/><circle cx="920" cy="154" r="7"/></g>
+  <polyline points="110,455 313,455 515,321 718,154 920,154" fill="none" stroke="#16a34a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#16a34a"><circle cx="110" cy="455" r="7"/><circle cx="313" cy="455" r="7"/><circle cx="515" cy="321" r="7"/><circle cx="718" cy="154" r="7"/><circle cx="920" cy="154" r="8"/></g>
+  <text x="900" y="143" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">47 reales</text>
+  <text x="920" y="178" text-anchor="end" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">47 planificadas</text>
+  <text x="920" y="438" text-anchor="end" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">Cierre real semana 4</text>
+  <rect x="220" y="520" width="640" height="40" rx="7" fill="#dcfce7" stroke="#bbf7d0"/><text x="540" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#166534">Cierre semana 4: 47 PHU finalizadas · saldo 0</text>
+</svg>
