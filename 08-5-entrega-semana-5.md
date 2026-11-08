@@ -1,6 +1,6 @@
 # Entrega semana 5 — entrega 1 de 3 del Sprint 3
 
-> Estado: **Lista para revisión documental; video de semana 5 pendiente de publicación**. Fecha de corte: 8 de noviembre de 2026, hora de Bogotá.
+> Estado: **Publicada con evidencias documentales y video de semana 5**. Fecha de corte: 8 de noviembre de 2026, hora de Bogotá.
 
 ## Resumen
 
@@ -31,7 +31,7 @@ Esta entrega corresponde al **primer corte de tres entregas del Sprint 3**. No r
 | Velocity chart | 5 | 2.2 | Incluido |
 | Value chart | 5 | 2.3 | Incluido |
 | Tablero del proyecto | 15 | 4 | Incluido |
-| Video con evidencias | 15 | 5 | Guion incluido; enlace pendiente |
+| Video con evidencias | 15 | 5 | Incluido en YouTube y VoiceThread |
 | **Total obligatorio** | **100** |  | **Todos los criterios incluidos** |
 
 ## 1. Configuración del ambiente de trabajo DevOps — 55 puntos
@@ -585,35 +585,14 @@ El tablero oficial es [SportApp Platform — Project 4](https://github.com/users
 
 ## 5. Video con evidencias — 15 puntos
 
-El video de semana 5 debe demostrar la **entrega 1 de 3 del Sprint 3** en este orden:
+El video de semana 5 presenta las evidencias de la **entrega 1 de 3 del Sprint 3**:
 
-1. Objetivo, 14 historias, 34 PHU y 26 puntos de valor.
-2. Sprint Backlog, asignación y estados de HU031 y HU036.
-3. Parametrización CI/CD de los cuatro repositorios.
-4. Commits, PR y controles automáticos representativos.
-5. Flujo de ramas, SemVer, releases y despliegue.
-6. Pruebas, cobertura y artefactos.
-7. Burndown, velocity y value, identificando la línea base S4.
-8. Tablero general y vista del Sprint 3.
-9. Demostración funcional y pendientes reales.
-10. Estado del arte de Strava: arquitectura, OAuth, sincronización, actividades, streams, webhooks, seguridad y hoja de ruta.
+| Evidencia | Enlace |
+| --- | --- |
+| YouTube | https://youtu.be/TIWyDXHFUzw |
+| VoiceThread | https://voicethread.com/myvoice/thread/34675840 |
 
-| Evidencia | Estado | Uso |
-| --- | --- | --- |
-| Video de semana 5 | Pendiente de publicación | Evidencia calificable de esta entrega |
-| [YouTube de semana 4](https://youtu.be/QOjlLvfx8jw) | Disponible | Línea base; no sustituye el video S5 |
-| [VoiceThread de semana 4](https://voicethread.com/myvoice/thread/34648898) | Disponible | Línea base; no sustituye el video S5 |
-
-## 6. Validación de coherencia — entrega 1 de 3 del Sprint 3
-
-- La rúbrica suma **100 puntos**: DevOps 55, avance semanal 15, tablero 15 y video 15.
-- Los opcionales no se suman ni compensan faltantes.
-- Backlog, métricas y tablero usan la misma base: 14 historias, 34 PHU y 26 puntos.
-- Doce historias finalizadas aportan 28 PHU y 22 puntos; HU031 y HU036 explican los seis PHU y cuatro puntos restantes.
-- CI, pruebas, releases y métricas heredadas están rotuladas como línea base de semana 4.
-- La semana 4 permanece inalterada; esta página adapta su contenido a la rúbrica de semana 5 y al primer corte de tres entregas del Sprint 3.
-
-## 7. Enlaces oficiales
+## 6. Enlaces oficiales
 
 | Recurso | Enlace |
 | --- | --- |
@@ -622,7 +601,6 @@ El video de semana 5 debe demostrar la **entrega 1 de 3 del Sprint 3** en este o
 | Frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
 | Aplicación móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
 | Tablero | [SportApp Platform — Project 4](https://github.com/users/lfnavarroj1/projects/4) |
-| Línea base inalterada | [Entrega de la semana 4](08-4-entrega-semana-4) |
 | Esta entrega | [Entrega de la semana 5](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-5-entrega-semana-5) |
 
 [Volver a Entregas semanales](08-entregas)
