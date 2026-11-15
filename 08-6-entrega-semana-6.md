@@ -20,7 +20,7 @@ Esta entrega corresponde al **segundo corte de tres entregas del Sprint 3**. No 
 - [backend #72](https://github.com/lfnavarroj1/sport-app-backend/pull/72): integra el backend de **HU031** (Strava) con el patrón Adaptador;
 - [backend #73](https://github.com/lfnavarroj1/sport-app-backend/pull/73): corrige dos vulnerabilidades de dependencias detectadas por `pip-audit`.
 
-Con ello el Sprint 3 pasa de 6 a **3 PHU pendientes**, que corresponden solo a HU031: su cliente móvil está iniciado, pero al corte no tiene PR (ver «Pendientes de las historias del corte» en 1.2). Las gráficas se actualizan con ese avance. Frontend web y plataforma no registran PR nuevos en el periodo.
+Con ello el Sprint 3 pasa de 6 a **3 PHU pendientes**, que corresponden solo a HU031. Su cliente móvil está en revisión en el PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39), abierto y con la CI en curso al corte; ver «Pendientes de las historias del corte» en 1.2. Las gráficas se actualizan con ese avance. Frontend web y plataforma no registran PR nuevos en el periodo.
 
 ## Matriz de cobertura de la rúbrica — 100 puntos
 
@@ -82,7 +82,7 @@ El **Sprint 3** comprometió 14 historias, **34 PHU y 26 puntos de valor**. Al s
 | HU026 | Sugerir rutas | Web y móvil | 2 | 2 | Finalizada | Luis Felipe Navarro Julio |
 | HU027 | Sugerir eventos | Móvil | 2 | 2 | Finalizada | Luis Felipe Navarro Julio |
 | HU029 | Sugerir servicios de acompañamiento | Móvil | 2 | 2 | Finalizada | Luis Felipe Navarro Julio |
-| HU031 | Integrar SportApp con Strava | Móvil | 3 | 3 | En curso: backend integrado ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)); móvil iniciado, sin PR al corte | Luis Felipe Navarro Julio |
+| HU031 | Integrar SportApp con Strava | Móvil | 3 | 3 | En curso: backend integrado ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)); móvil en PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39), pendiente de CI y aprobación | Luis Felipe Navarro Julio |
 | HU036 | Monitorear una práctica en tiempo real | Móvil | 3 | 1 | Finalizada: backend [#54](https://github.com/lfnavarroj1/sport-app-backend/pull/54) y móvil [#38](https://github.com/lfnavarroj1/sport-app-movil/pull/38) | Luis Felipe Navarro Julio |
 | HU037 | Conectar dispositivos de medición | Móvil | 5 | 1 | Finalizada | Luis Felipe Navarro Julio |
 | HU038 | Notificar alimentos y bebidas | Móvil | 2 | 1 | Finalizada | Luis Felipe Navarro Julio |
@@ -102,7 +102,7 @@ Una HU solo se considera finalizada cuando todos sus componentes aplicables est�
 
 **HU031 — no finalizada.** Para que cuente como finalizada y sume sus 3 PHU y 3 puntos de valor, cerrando el Sprint 3 en 34 de 34 PHU:
 
-1. terminar `T-HU031-MOB`, que al corte está iniciada en local sin rama publicada ni PR, y abrir su PR con la CI en verde;
+1. completar la CI del PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) de `T-HU031-MOB`, abierto el 15 de noviembre (40 archivos), hasta que todos los checks estén en verde;
 2. obtener la aprobación del responsable en GitHub;
 3. fusionar el PR en `develop` y verificar la integración.
 
@@ -122,13 +122,14 @@ Sin plataforma ni aplicación registrada, HU031 puede cumplir la regla de cierre
 
 #### Actividad de la semana 6
 
-Durante el periodo del **9 al 15 de noviembre de 2026** se integraron tres PR en `develop`. En backend, el responsable revisa y fusiona manualmente cada PR. En móvil, el PR se integra con todos los checks en verde.
+Durante el periodo del **9 al 15 de noviembre de 2026** se integraron tres PR en `develop` y quedó abierto uno más, el del cliente móvil de HU031. En backend, el responsable revisa y fusiona manualmente cada PR. En móvil, el PR se integra con todos los checks en verde.
 
 | Cambio | Repositorio | Rama | PR | Resultado verificado |
 | --- | --- | --- | --- | --- |
 | HU036 — monitoreo en tiempo real (cliente) | Móvil | `feature/HU036-monitorear-practica-tiempo-real` | [#38](https://github.com/lfnavarroj1/sport-app-movil/pull/38) | Fusionado (`459b79d`); [CI del PR](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/43742797450) en verde, con quality, unit-tests, build, secrets e instrumented-tests |
 | Seguridad de dependencias | Backend | `fix/deps-dnspython-opentelemetry-cve` | [#73](https://github.com/lfnavarroj1/sport-app-backend/pull/73) | Fusionado (`bc6353f`); `dnspython` 2.9.2 y `opentelemetry-api` 1.45.2 por CVE-2026-128089 y CVE-2026-126360; [CI](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/43752571436) en verde |
 | HU031 — integración con Strava (backend) | Backend | `feature/HU031-integrar-strava` | [#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72) | Fusionado (`e046220`); [CI](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/43763991974) en verde: 2.949 pruebas en integración y cobertura, 96 % |
+| HU031 — integración con Strava (cliente) | Móvil | `feature/HU031-integrar-strava` | [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) | Abierto al corte, no fusionado; CI en curso (`secrets` y `unit-tests` en verde); pendiente de aprobación del responsable |
 
 El PR #72 falló primero en el check `security` porque `develop` ya contenía dos dependencias vulnerables. No se omitió el control: se corrigió en el PR #73, el PR #72 incorporó `develop` y volvió a pasar todos los checks antes del merge.
 
@@ -561,7 +562,7 @@ La investigación se contrastó con la [documentación oficial de autenticación
 
 | Nivel | Objetivo | Datos principales | Estado en esta entrega |
 | --- | --- | --- | --- |
-| MVP — importación manual | Vincular la cuenta, solicitar una sincronización y mostrar entrenamientos importados | Identificador, deporte, nombre, fecha, duración, tiempo en movimiento, distancia, desnivel y zona horaria | Backend integrado con simulador; móvil iniciado, sin PR al corte; conexión real pendiente de plataforma y del registro de la aplicación en Strava |
+| MVP — importación manual | Vincular la cuenta, solicitar una sincronización y mostrar entrenamientos importados | Identificador, deporte, nombre, fecha, duración, tiempo en movimiento, distancia, desnivel y zona horaria | Backend integrado con simulador; móvil en revisión (PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39)); conexión real pendiente de plataforma y del registro de la aplicación en Strava |
 | Actualización dirigida por eventos | Detectar creación, actualización, eliminación de actividades y revocación de acceso | Evento webhook con tipo de objeto, tipo de cambio, identificador y propietario | Evolución documentada; fuera del MVP inicial |
 | Seguimiento detallado | Consultar detalle y streams disponibles para enriquecer análisis del entrenamiento | Tiempo, distancia, ubicación, frecuencia cardiaca, cadencia, potencia, velocidad, altitud y temperatura, cuando estén disponibles y autorizados | Investigación documentada; requiere validación de alcance, privacidad y límites |
 
@@ -856,7 +857,7 @@ La evidencia final debe incluir OpenAPI, esquemas de eventos, migraciones, prueb
 | 1. Plataforma | Aplicación registrada, secretos, base `terceros`, tópico, suscripción y simulador | Pendiente: `T-HU031-PLAT` sin ejecutar y aplicación aún no registrada en Strava. El simulador ya existe en backend |
 | 2. Backend Terceros | OAuth, almacenamiento cifrado, sincronización manual, normalización y outbox | **Integrada** ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)) |
 | 3. Entrenamientos | Consumidor idempotente y proyección `source = STRAVA` en HU011/HU033 | **Integrada** ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)) |
-| 4. Móvil | Consentimiento, Custom Tabs, estado, sincronización y desvinculación | Iniciada (`T-HU031-MOB`), sin PR al corte |
+| 4. Móvil | Consentimiento, Custom Tabs, estado, sincronización y desvinculación | En revisión: PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) (`T-HU031-MOB`), CI en curso al corte |
 | 5. Validación | EXP-002, pruebas de resiliencia y E2E real controlado | Parcial: EXP-002 y resiliencia verificadas con simulador; EXP-002 real, carga Locust y E2E real dependen de la fase 1 |
 | 6. Evolución | Webhooks y streams detallados según necesidad y autorización | Fuera del MVP; documentado |
 
@@ -913,7 +914,7 @@ El tablero oficial es [SportApp Platform — Project 4](https://github.com/users
 | Estado | Historias | PHU | Valor | Detalle |
 | --- | ---: | ---: | ---: | --- |
 | Aceptada / Done | 13 | 31 | 23 | HU004, HU009, HU017, HU018, HU022, HU025, HU026, HU027, HU029, HU036, HU037, HU038 y HU039 |
-| En curso / In Progress | 1 | 3 | 3 | HU031: backend integrado ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)); móvil iniciado, sin PR al corte; avance de flujo del 50 % |
+| En curso / In Progress | 1 | 3 | 3 | HU031: backend integrado ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)); móvil en PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39), pendiente de CI y aprobación; avance de flujo del 50 % |
 | **Total Sprint 3** | **14** | **34** | **26** | **13 finalizadas y 1 no finalizada** |
 
 El 15 de noviembre de 2026 se actualizaron en el Project dos historias:
