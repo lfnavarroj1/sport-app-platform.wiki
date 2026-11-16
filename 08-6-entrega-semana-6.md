@@ -925,12 +925,12 @@ El 15 de noviembre de 2026 se actualizaron en el Project dos historias:
 
 ## 5. Video con evidencias — 15 puntos
 
-El video de la semana 6 se encuentra pendiente de publicación. Mientras se prepara la evidencia audiovisual de la **entrega 2 de 3 del Sprint 3**, se conservan como referencia los enlaces del corte anterior; no se presentan como video nuevo de esta semana.
+El video de la semana 6 presenta las evidencias de la **entrega 2 de 3 del Sprint 3**:
 
 | Evidencia | Enlace |
 | --- | --- |
-| YouTube — referencia semana 5 | https://youtu.be/TIWyDXHFUzw |
-| VoiceThread — referencia semana 5 | https://voicethread.com/myvoice/thread/34675840 |
+| YouTube — semana 6 | https://youtu.be/1itP95w-twQ |
+| VoiceThread — semana 6 | https://voicethread.com/myvoice/thread/34700925 |
 
 ## 6. Enlaces oficiales
 
