@@ -205,7 +205,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Entrega 2 de 3 — semana 6 | 11 | 3 |
 | Cierre — semana 7 | 0 | **0** |
 
-![Burndown del Sprint 3 — entrega 3 de 3](assets/entregas/semana-07/burndown-sprint-3-entrega-3.svg)
+![Burndown del Sprint 3 — entrega 3 de 3](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/burndown-sprint-3-entrega-3.svg)
 
 *Figura 3. En el cierre del Sprint 3 no quedan PHU pendientes: HU031 se finalizó y el saldo verificado alcanza la línea esperada.*
 
@@ -222,7 +222,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Fin semana 6 | 60 | 3 |
 | Fin semana 7 | 26 | **0** |
 
-![Burndown del proyecto completo hasta semana 7](assets/entregas/semana-07/burndown-proyecto-semanas-1-7.svg)
+![Burndown del proyecto completo hasta semana 7](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/burndown-proyecto-semanas-1-7.svg)
 
 *Figura 4. El proyecto completo cierra con cero PHU pendientes en el corte de la semana 7.*
 
@@ -235,7 +235,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Entrega 2 de 3 — semana 6 | 23 | 31 |
 | Cierre — semana 7 | 34 | **34** |
 
-![Velocity del Sprint 3 — entrega 3 de 3](assets/entregas/semana-07/velocity-sprint-3-entrega-3.svg)
+![Velocity del Sprint 3 — entrega 3 de 3](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/velocity-sprint-3-entrega-3.svg)
 
 *Figura 5. El cierre verifica 34 de 34 PHU finalizados en el Sprint 3, con los 3 PHU de HU031 incluidos.*
 
@@ -252,7 +252,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Fin semana 6 | 47 | 104 |
 | Fin semana 7 | 81 | **107** |
 
-![Velocity del proyecto completo hasta semana 7](assets/entregas/semana-07/velocity-proyecto-semanas-1-7.svg)
+![Velocity del proyecto completo hasta semana 7](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/velocity-proyecto-semanas-1-7.svg)
 
 *Figura 6. El proyecto completo alcanza 107 de 107 PHU finalizados al corte de la semana 7.*
 
@@ -265,7 +265,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Entrega 2 de 3 — semana 6 | 17 | 23 |
 | Cierre — semana 7 | 26 | **26** |
 
-![Valor del Sprint 3 — entrega 3 de 3](assets/entregas/semana-07/value-sprint-3-entrega-3.svg)
+![Valor del Sprint 3 — entrega 3 de 3](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/value-sprint-3-entrega-3.svg)
 
 *Figura 7. El cierre verifica 26 de 26 puntos de valor del Sprint 3; HU031 aporta los tres últimos.*
 
@@ -282,7 +282,7 @@ Las gráficas conservan el alcance del **Sprint 3** y sus tres entregas. Los pun
 | Fin semana 6 | 61 | 104 |
 | Fin semana 7 | 87 | **107** |
 
-![Valor del proyecto completo hasta semana 7](assets/entregas/semana-07/value-proyecto-semanas-1-7.svg)
+![Valor del proyecto completo hasta semana 7](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/value-proyecto-semanas-1-7.svg)
 
 *Figura 8. El proyecto completo alcanza 107 de 107 puntos de valor entregados al corte de la semana 7.*
 
@@ -569,7 +569,7 @@ La integración con Strava se implementó con el **patrón Adaptador** y quedó 
 
 Todas las referencias de código de esta sección apuntan al componente [`third_party_management`](https://github.com/lfnavarroj1/sport-app-backend/tree/e046220/services/third_party_management/src/third_party_management) del backend, en el commit `e046220`. En adelante, `ruta/…` es relativa a ese directorio.
 
-![Arquitectura de integración entre SportApp y Strava](<assets/entregas/semana-06/SportApp Strava Integration Architecture.png>)
+![Arquitectura de integración entre SportApp y Strava](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-05/SportApp%20Strava%20Integration%20Architecture.png)
 
 *Figura 9. Arquitectura de integración de entrenamientos externos. La figura presenta los contextos de SportApp, la frontera anticorrupción, el proveedor externo y el recorrido completo de una sincronización. Strava entrega datos externos; SportApp los adapta, construye su evento interno y lo publica para que Gestión de Entrenamientos actualice el historial.*
 
