@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="680" viewBox="0 0 1240 680" role="img" aria-labelledby="title desc">
+  <title id="title">Burndown del proyecto completo durante siete semanas</title>
+  <desc id="desc">La gráfica presenta las siete semanas del proyecto. La medición real llega a la semana 7, cierre del Sprint 3, con 0 PHU pendientes.</desc>
+  <rect width="1240" height="680" fill="#ffffff" rx="12"/>
+  <text x="620" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Burndown — proyecto completo</text>
+  <text x="620" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">Siete semanas planificadas · corte real en semana 7 · cierre del Sprint 3 (entrega 3 de 3)</text>
+  <line x1="370" y1="94" x2="420" y2="94" stroke="#2563eb" stroke-width="5"/><text x="431" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Saldo esperado</text>
+  <line x1="660" y1="94" x2="710" y2="94" stroke="#16a34a" stroke-width="5"/><text x="721" y="99" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937">Saldo real al corte</text>
+
+  <rect x="115" y="130" width="290" height="390" fill="#dbeafe" opacity="0.45"/>
+  <rect x="405" y="130" width="290" height="390" fill="#dcfce7" opacity="0.45"/>
+  <rect x="695" y="130" width="435" height="390" fill="#fef3c7" opacity="0.5"/>
+  <text x="210" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1e40af">Sprint 1 · semanas 1–2</text>
+  <text x="550" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">Sprint 2 · semanas 3–4</text>
+  <text x="913" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#92400e">Sprint 3 · semanas 5–7</text>
+  <line x1="405" y1="130" x2="405" y2="520" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="695" y1="130" x2="695" y2="520" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+
+  <line x1="115" y1="130" x2="115" y2="520" stroke="#374151" stroke-width="2"/><line x1="115" y1="520" x2="1130" y2="520" stroke="#374151" stroke-width="2"/>
+  <g stroke="#cbd5e1" stroke-width="1"><line x1="115" y1="135" x2="1130" y2="135" stroke-dasharray="5 5"/><line x1="115" y1="232" x2="1130" y2="232" stroke-dasharray="5 5"/><line x1="115" y1="304" x2="1130" y2="304" stroke-dasharray="5 5"/><line x1="115" y1="426" x2="1130" y2="426" stroke-dasharray="5 5"/></g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#374151"><text x="98" y="140" text-anchor="end">107</text><text x="98" y="237" text-anchor="end">80</text><text x="98" y="309" text-anchor="end">60</text><text x="98" y="431" text-anchor="end">26</text><text x="98" y="525" text-anchor="end">0</text></g>
+  <text x="30" y="325" transform="rotate(-90 30 325)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#374151">PHU pendientes</text>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#374151" text-anchor="middle"><text x="115" y="548">Inicio</text><text x="260" y="548">Semana 1</text><text x="405" y="548">Semana 2</text><text x="550" y="548">Semana 3</text><text x="695" y="548">Semana 4</text><text x="840" y="548">Semana 5</text><text x="985" y="548">Semana 6</text><text x="1130" y="548">Semana 7</text></g>
+
+  <polyline points="115,135 260,135 405,232 550,232 695,304 840,304 985,304 1130,426" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#2563eb"><circle cx="115" cy="135" r="7"/><circle cx="260" cy="135" r="7"/><circle cx="405" cy="232" r="7"/><circle cx="550" cy="232" r="7"/><circle cx="695" cy="304" r="7"/><circle cx="840" cy="304" r="7"/><circle cx="985" cy="304" r="7"/><circle cx="1130" cy="426" r="7"/></g>
+  <polyline points="115,135 260,135 405,211 550,304 695,498 840,498 985,509 1130,520" fill="none" stroke="#16a34a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#16a34a"><circle cx="115" cy="135" r="7"/><circle cx="260" cy="135" r="7"/><circle cx="405" cy="211" r="7"/><circle cx="550" cy="304" r="7"/><circle cx="695" cy="498" r="7"/><circle cx="840" cy="498" r="7"/><circle cx="985" cy="509" r="7"/><circle cx="1130" cy="520" r="8"/></g>
+  <text x="1112" y="505" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">0 reales</text>
+  <rect x="310" y="585" width="620" height="40" rx="7" fill="#dcfce7" stroke="#bbf7d0"/><text x="620" y="610" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#166534">Corte semana 7: saldo real 0 PHU · proyecto completo</text>
+</svg>
