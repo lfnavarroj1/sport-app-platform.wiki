@@ -1040,7 +1040,7 @@ El video de la semana 7 presenta las evidencias de la **entrega 3 de 3 (cierre) 
 
 | Evidencia | Enlace |
 | --- | --- |
-| YouTube — semana 7 | Pendiente de publicar |
+| YouTube — semana 7 | https://youtu.be/QpJCofwZURc |
 | VoiceThread — semana 7 | Pendiente de publicar |
 
 ## 6. Enlaces oficiales
