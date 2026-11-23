@@ -1,8 +1,6 @@
 # Entrega semana 7 — entrega 3 de 3 del Sprint 3
 
-> Estado: **Borrador en preparación**. Fecha de corte: 22 de noviembre de 2026.
->
-> Esta página parte de una copia de la [entrega de la semana 6](08-6-entrega-semana-6). Las cifras, tablas y enlaces fuera de la sección 3.8.2 conservan los valores del corte del 15 de noviembre y deben actualizarse con el corte de la semana 7. La sección 3.8.2 («Patrón Adaptador») ya describe el código implementado.
+> Estado: **Entrega de cierre del Sprint 3**. Fecha de corte: 22 de noviembre de 2026, hora de Bogotá.
 
 ## Resumen
 
@@ -12,17 +10,18 @@
 | Estudiante y único integrante | Luis Felipe Navarro Julio |
 | Periodo | 16 al 22 de noviembre de 2026 |
 | Sprint o fase | **Sprint 3 — entrega 3 de 3 (cierre)** |
-| Objetivo | Presentar el segundo corte del Sprint 3: finalizar HU036, integrar el backend de la integración con Strava (HU031) mediante el patrón Adaptador y actualizar las gráficas con el avance verificado |
+| Objetivo | Cerrar el Sprint 3: completar HU031 (integración con Strava) con su cliente móvil y la plataforma, publicar backend `v0.5.0`, móvil `v0.3.0` y plataforma `v0.5.0`, y actualizar gráficas, tablero y evidencias |
 | Repositorio integrador | [`sport-app-platform`](https://github.com/lfnavarroj1/sport-app-platform) |
 | Tablero | [SportApp Platform — Project 4](https://github.com/users/lfnavarroj1/projects/4) |
 
-Esta entrega corresponde al **segundo corte de tres entregas del Sprint 3**. No representa el cierre del sprint. La semana 5 se conserva como línea base documental del corte anterior. El 15 de noviembre se integraron en `develop` tres PR:
+Esta entrega corresponde a la **tercera y última entrega del Sprint 3** y representa su cierre. Entre el 16 y el 22 de noviembre de 2026 (hora de Bogotá) se integró y publicó:
 
-- [movil #38](https://github.com/lfnavarroj1/sport-app-movil/pull/38): completa **HU036**, que queda finalizada y aceptada;
-- [backend #72](https://github.com/lfnavarroj1/sport-app-backend/pull/72): integra el backend de **HU031** (Strava) con el patrón Adaptador;
-- [backend #73](https://github.com/lfnavarroj1/sport-app-backend/pull/73): corrige dos vulnerabilidades de dependencias detectadas por `pip-audit`.
+- [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) y [#40](https://github.com/lfnavarroj1/sport-app-movil/pull/40) (móvil): completan el cliente de **HU031** (Strava) y rotulan el botón «Conectar con Strava»;
+- [#65](https://github.com/lfnavarroj1/sport-app-platform/pull/65) (plataforma): integra la base `terceros`, la mensajería, el despliegue y la guía de prueba de HU031;
+- [#74](https://github.com/lfnavarroj1/sport-app-backend/pull/74), [#41](https://github.com/lfnavarroj1/sport-app-movil/pull/41) y [#76](https://github.com/lfnavarroj1/sport-app-platform/pull/76): publican las releases backend `v0.5.0`, móvil `v0.3.0` y plataforma `v0.5.0`;
+- [#66](https://github.com/lfnavarroj1/sport-app-platform/pull/66): menú único `sportapp.ps1` para desplegar en local y GCP y lanzar releases.
 
-Con ello el Sprint 3 pasa de 6 a **3 PHU pendientes**, que corresponden solo a HU031. Su cliente móvil está en revisión en el PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39), abierto y con la CI en curso al corte; ver «Pendientes de las historias del corte» en 1.2. Las gráficas se actualizan con ese avance. Frontend web y plataforma no registran PR nuevos en el periodo.
+Con **HU031 finalizada**, el Sprint 3 queda en **34 de 34 PHU y 26 de 26 puntos de valor**, y el proyecto completo en 107 de 107 PHU. Frontend web no registra PR nuevos en el periodo: conserva `v0.3.0`. Los pendientes que no cambian el conteo se declaran en 1.2.
 
 ## Matriz de cobertura de la rúbrica — 100 puntos
 
@@ -39,7 +38,7 @@ Con ello el Sprint 3 pasa de 6 a **3 PHU pendientes**, que corresponden solo a H
 | Velocity chart | 5 | 2.2 | Incluido |
 | Value chart | 5 | 2.3 | Incluido |
 | Tablero del proyecto | 15 | 4 | Incluido |
-| Video con evidencias | 15 | 5 | Incluido en YouTube y VoiceThread |
+| Video con evidencias | 15 | 5 | Pendiente de enlazar al publicar |
 | **Total obligatorio** | **100** |  | **Todos los criterios incluidos** |
 
 ## 1. Configuración del ambiente de trabajo DevOps — 55 puntos
@@ -50,10 +49,10 @@ Los repositorios mantienen canalizaciones independientes. La parametrización se
 
 | Repositorio | Integración continua | Entrega o despliegue continuo | Línea base verificable |
 | --- | --- | --- | --- |
-| Backend | Ruff, mypy, Bandit, pip-audit, Gitleaks, pruebas y cobertura | Ocho imágenes, SemVer y Google Cloud Deploy | [CI `v0.4.0`](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/41303281036) |
+| Backend | Ruff, mypy, Bandit, pip-audit, Gitleaks, pruebas y cobertura | Ocho imágenes, SemVer y Google Cloud Deploy | [CI `v0.5.0`](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/45080477421) |
 | Frontend web | Formato, lint, tipos, auditoría, unidad, cobertura y Playwright | Contenedor, artefactos, tag y release | [CI `v0.3.0`](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/41298668329) |
-| Aplicación móvil | Lint, secretos, unidad, instrumentación y JaCoCo | APK, artefactos, tag y release | [CI `v0.2.0`](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/41322584154) |
-| Plataforma | Markdown, YAML, JSON, scripts y Terraform | Release coordinada y validación de infraestructura | [CI `v0.1.0`](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/41327462698) |
+| Aplicación móvil | Lint, secretos, unidad, instrumentación y JaCoCo | APK, artefactos, tag y release | [CI `v0.3.0`](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/45087089348) |
+| Plataforma | Markdown, YAML, JSON, scripts y Terraform | Release coordinada y validación de infraestructura | [CI `v0.5.0`](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/45100715376) |
 
 | Recorrido | Lanzador | Resultado verificado |
 | --- | --- | --- |
@@ -66,9 +65,9 @@ Los repositorios mantienen canalizaciones independientes. La parametrización se
 
 *Figura 1. Flujo de trabajo y versionamiento al cierre del Sprint 3: backend `v0.5.0`, frontend web `v0.3.0`, móvil `v0.3.0` y plataforma `v0.5.0`. Las releases se publican con un solo script con menú, en el orden backend y frontend, móvil, revisión del sprint y plataforma.*
 
-![Estrategia de releases separadas](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-03/estrategia-release-separada.svg)
+![Estrategia de releases de SportApp](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/estrategia-release-semana-7.svg?v=2)
 
-*Figura 2. Las releases cloud, móvil y de plataforma son independientes y trazables.*
+*Figura 2. Orden de publicación de las releases al cerrar el Sprint 3: backend y frontend, móvil, PR de submódulos, revisión del sprint, plataforma y despliegue. Todas salen de `sportapp-release.ps1`; son independientes y trazables.*
 
 ### 1.2 Sprint Backlog y asignación por integrante — 10 puntos
 
@@ -106,7 +105,7 @@ Las siguientes evidencias complementarias no cambian el conteo de PHU ni de valo
 | --- | --- | --- |
 | E2E de HU036 contra el BFF real | Composición local `sportapp-local`, cuentas sintéticas INTERMEDIATE y FREE, y `Hu036IntegratedE2eTest` | Agente móvil, con el ambiente local activo |
 | Prueba de HU036 con monitor BLE físico (R-20) | Sesión real con un monitor de frecuencia cardiaca y captura de la alerta de riesgo | Luis Felipe Navarro Julio |
-| `T-HU031-PLAT` | Base `terceros`, Secret `sportapp-third-party`, tópico, suscripción, DLQ y componente `strava-integration` | Plataforma, con orden expresa del responsable |
+| `T-HU031-PLAT` | Integrada en `develop` ([#65](https://github.com/lfnavarroj1/sport-app-platform/pull/65), 21 de noviembre): base `terceros`, mensajería, despliegue y guía de prueba. Falta validarla con la aplicación registrada en Strava y los secretos reales | Plataforma y Luis Felipe Navarro Julio |
 | Registro de la aplicación OAuth en Strava y E2E real de HU031 | Vincular, sincronizar y ver la actividad con `source = STRAVA` en el historial | Luis Felipe Navarro Julio |
 | Corrida real de EXP-002 y carga Locust HA012 | Ejecución sobre la plataforma de HU031 | Backend o responsable |
 | Ratificación de las nueve decisiones de contrato del PR [#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72) (ver 3.8.13) | Revisión del responsable | Luis Felipe Navarro Julio |
@@ -115,22 +114,27 @@ Hasta completar el registro en Strava y la plataforma, la integración se valida
 
 ### 1.3 Commits / pull request — 15 puntos
 
-#### Actividad de la semana 6
+#### Actividad de la semana 7
 
-Durante el periodo del **9 al 15 de noviembre de 2026** se integraron tres PR en `develop` y quedó abierto uno más, el del cliente móvil de HU031. En backend, el responsable revisa y fusiona manualmente cada PR. En móvil, el PR se integra con todos los checks en verde.
+Durante el periodo del **16 al 22 de noviembre de 2026** se integraron los siguientes PR (fechas en hora de Bogotá). En backend el responsable revisa y fusiona manualmente cada PR; en móvil y plataforma el PR se integra con todos los checks en verde.
 
 | Cambio | Repositorio | Rama | PR | Resultado verificado |
 | --- | --- | --- | --- | --- |
-| HU036 — monitoreo en tiempo real (cliente) | Móvil | `feature/HU036-monitorear-practica-tiempo-real` | [#38](https://github.com/lfnavarroj1/sport-app-movil/pull/38) | Fusionado (`459b79d`); [CI del PR](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/43742797450) en verde, con quality, unit-tests, build, secrets e instrumented-tests |
-| Seguridad de dependencias | Backend | `fix/deps-dnspython-opentelemetry-cve` | [#73](https://github.com/lfnavarroj1/sport-app-backend/pull/73) | Fusionado (`bc6353f`); `dnspython` 2.9.2 y `opentelemetry-api` 1.45.2 por CVE-2026-128089 y CVE-2026-126360; [CI](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/43752571436) en verde |
-| HU031 — integración con Strava (backend) | Backend | `feature/HU031-integrar-strava` | [#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72) | Fusionado (`e046220`); [CI](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/43763991974) en verde: 2.949 pruebas en integración y cobertura, 96 % |
-| HU031 — integración con Strava (cliente) | Móvil | `feature/HU031-integrar-strava` | [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) | Abierto al corte, no fusionado; CI en curso (`secrets` y `unit-tests` en verde); pendiente de aprobación del responsable |
+| HU031 — integración con Strava (cliente) | Móvil | `feature/HU031-integrar-strava` | [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) | Fusionado el 16 de nov. (`ca49796`); [CI en `develop`](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/43865620259) en verde |
+| HU031 — botón «Conectar con Strava» | Móvil | `feature/HU031-boton-conectar-strava` | [#40](https://github.com/lfnavarroj1/sport-app-movil/pull/40) | Fusionado el 21 de nov. (`8e0ce3b`); [CI del PR](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/44910750248) en verde |
+| HU031 — integración con Strava (plataforma) | Plataforma | `feature/HU031-plat-integracion-strava` | [#65](https://github.com/lfnavarroj1/sport-app-platform/pull/65) | Fusionado el 21 de nov. (`e494cef`) |
+| Menú único de despliegue y releases | Plataforma | `chore/menu-unificado-platform` | [#66](https://github.com/lfnavarroj1/sport-app-platform/pull/66) | Fusionado el 21 de nov. (`0b20ebb`) |
+| Release backend `v0.5.0` | Backend | `develop` → `main` | [#74](https://github.com/lfnavarroj1/sport-app-backend/pull/74) | Fusionado el 22 de nov. (`f8b919b`); [release-validation](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/45080477421) en verde; publicada |
+| Release móvil `v0.3.0` | Móvil | `develop` → `main` | [#41](https://github.com/lfnavarroj1/sport-app-movil/pull/41) | Fusionado el 22 de nov. (`b5b0590`); [release-mobile](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/45087089348) en verde; publicada |
+| Releases de plataforma `v0.2.0` a `v0.5.0` | Plataforma | `release/v0.2.0` … `release/v0.5.0` → `main` | [#67](https://github.com/lfnavarroj1/sport-app-platform/pull/67), [#69](https://github.com/lfnavarroj1/sport-app-platform/pull/69), [#71](https://github.com/lfnavarroj1/sport-app-platform/pull/71), [#76](https://github.com/lfnavarroj1/sport-app-platform/pull/76) | Fusionados el 22 de nov.; `v0.5.0` fija backend `v0.5.0`, frontend `v0.3.0` y móvil `v0.3.0` ([validate-platform](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/45100715376) en verde) |
+| Retorno a `develop` y apertura de ciclo | Plataforma | `chore/abrir-v0.3.0` … `chore/abrir-v0.6.0` | [#68](https://github.com/lfnavarroj1/sport-app-platform/pull/68), [#70](https://github.com/lfnavarroj1/sport-app-platform/pull/70), [#72](https://github.com/lfnavarroj1/sport-app-platform/pull/72), [#77](https://github.com/lfnavarroj1/sport-app-platform/pull/77) | Fusionados el 22 de nov. |
+| Ajustes de despliegue y scripts | Plataforma | `fix/…`, `hotfix/…`, `chore/componentes-…` | [#73](https://github.com/lfnavarroj1/sport-app-platform/pull/73), [#74](https://github.com/lfnavarroj1/sport-app-platform/pull/74), [#75](https://github.com/lfnavarroj1/sport-app-platform/pull/75), [#78](https://github.com/lfnavarroj1/sport-app-platform/pull/78) | Fusionados el 22 de nov.: `THIRD_PARTY_MANAGEMENT_BASE_URL` en `bff-mobile`, secretos y asistente de Strava para GCP, componentes fijados y reinicio de Terceros |
 
-El PR #72 falló primero en el check `security` porque `develop` ya contenía dos dependencias vulnerables. No se omitió el control: se corrigió en el PR #73, el PR #72 incorporó `develop` y volvió a pasar todos los checks antes del merge.
+Frontend web no registra PR en el periodo.
 
 #### Línea base acumulada del Sprint 3
 
-La tabla siguiente conserva los cambios integrados que forman la línea base técnica del Sprint 3. Se incluye como trazabilidad acumulada y no como actividad nueva de la semana 6.
+La tabla siguiente conserva los cambios integrados que forman la línea base técnica del Sprint 3. Se incluye como trazabilidad acumulada y no como actividad nueva de la semana 7.
 
 | Cambio | Repositorio | Rama o recorrido | PR | Resultado verificado |
 | --- | --- | --- | --- | --- |
@@ -165,20 +169,12 @@ La tabla siguiente conserva los cambios integrados que forman la línea base té
 
 ### 1.5 Ejecución de pruebas — 10 puntos
 
-| Componente | Ejecución | Pruebas y controles | Resultado de línea base |
+| Componente | Ejecución | Pruebas y controles | Resultado al cierre |
 | --- | --- | --- | --- |
-| Backend | [CI `v0.4.0`](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/41303281036) | 1.936 unitarias; 2.673 ejecuciones en integración/cobertura | Exitosa; ocho imágenes |
+| Backend | [CI `v0.5.0`](https://github.com/lfnavarroj1/sport-app-backend/actions/runs/45080477421) | Controles de calidad, seguridad, pruebas, cobertura e imágenes | Exitosa |
 | Web | [CI `v0.3.0`](https://github.com/lfnavarroj1/sport-app-frontend/actions/runs/41298668329) | 2.090 unitarias y 249 E2E | Exitosa; 98 % sentencias, 93,22 % ramas, 96,96 % funciones y 98,06 % líneas |
-| Móvil | [CI `v0.2.0`](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/41322584154) | Unitarias, JaCoCo e instrumentadas | Exitosa; APK publicado |
-| Plataforma | [CI `v0.1.0`](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/41327462698) | 43 pruebas de scripts/políticas y 56 Terraform | 99 aprobadas; 0 fallidas |
-
-![Pruebas de backend](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-01-backend.svg)
-
-![Pruebas de frontend web](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-02-frontend.svg)
-
-![Pruebas de aplicación móvil](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-03-movil.svg)
-
-![Pruebas de plataforma](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/soporte-pruebas-04-plataforma.svg)
+| Móvil | [CI `v0.3.0`](https://github.com/lfnavarroj1/sport-app-movil/actions/runs/45087086477) | Unitarias, JaCoCo e instrumentadas | Exitosa; APK publicado |
+| Plataforma | [CI `v0.5.0`](https://github.com/lfnavarroj1/sport-app-platform/actions/runs/45100715376) | Pruebas de scripts, políticas y Terraform | Exitosa |
 
 ### 1.6 Peer review — opcional
 
@@ -304,7 +300,7 @@ Al finalizar el procedimiento debe existir evidencia verificable de los siguient
 7. consulta autenticada del atleta ejecutada correctamente;
 8. consulta de actividades ejecutada con paginación controlada;
 9. renovación del access token comprendida y preparada;
-10. pantallazos sanitizados y organizados como evidencia de la semana 6.
+10. pantallazos sanitizados y organizados como evidencia de la semana 7.
 
 ### 3.2 Requisitos y decisiones que no deben cambiarse
 
@@ -335,7 +331,7 @@ El procedimiento comienza con una cuenta controlada porque Strava crea las aplic
 2. Confirmar que la cuenta tiene una suscripción activa; la [guía oficial de inicio](https://developers.strava.com/docs/getting-started/) la indica como requisito para crear una aplicación.
 3. Verificar que la cuenta tenga al menos una actividad de prueba sin información sensible. Si se usará una actividad real, ocultar ubicaciones y datos personales en toda evidencia.
 
-**Pantallazo S6-01:** cuenta autenticada o pantalla previa al registro, sin correo, identificadores personales ni información de pago.
+**Pantallazo S7-01:** cuenta autenticada o pantalla previa al registro, sin correo, identificadores personales ni información de pago.
 
 #### Paso 2. Crear la aplicación en el panel de API
 
@@ -350,9 +346,9 @@ El procedimiento comienza con una cuenta controlada porque Strava crea las aplic
 6. Guardar la configuración y confirmar que aparece la página **My API Application**.
 7. Tener presente que este registro crea **una aplicación OAuth de SportApp**, no una aplicación por deportista. Cada vinculación posterior produce tokens y scopes asociados al atleta que otorgó el consentimiento.
 
-**Pantallazo S6-02:** formulario o confirmación del registro con nombre, categoría y dominio visibles; ocultar cualquier dato personal.
+**Pantallazo S7-02:** formulario o confirmación del registro con nombre, categoría y dominio visibles; ocultar cualquier dato personal.
 
-**Pantallazo S6-03:** panel de la aplicación mostrando el `client_id`, la capacidad y los límites, pero con `client_secret`, access token y refresh token completamente cubiertos.
+**Pantallazo S7-03:** panel de la aplicación mostrando el `client_id`, la capacidad y los límites, pero con `client_secret`, access token y refresh token completamente cubiertos.
 
 #### Paso 3. Registrar la configuración de SportApp
 
@@ -369,7 +365,7 @@ STRAVA_BASE_URL=https://www.strava.com/api/v3
 
 El `client_id` puede tratarse como configuración. El `client_secret`, los access tokens, los refresh tokens y la clave de cifrado son secretos y deben permanecer fuera del repositorio, la aplicación móvil, los logs y los pantallazos.
 
-**Pantallazo S6-04:** nombres de variables configuradas en el mecanismo elegido, con todos los valores sensibles ocultos.
+**Pantallazo S7-04:** nombres de variables configuradas en el mecanismo elegido, con todos los valores sensibles ocultos.
 
 #### Paso 4. Comprobar el token de prueba del panel
 
@@ -382,7 +378,7 @@ curl -X GET "https://www.strava.com/api/v3/athlete" \
 
 El resultado esperado es `200 OK` con el resumen del atleta autenticado. Antes de capturar la evidencia, ocultar token, nombre, apellido, identificador, ciudad, fotografía y cualquier otro dato personal.
 
-**Pantallazo S6-05:** solicitud y estado `200`, con el encabezado `Authorization` y los datos personales censurados.
+**Pantallazo S7-05:** solicitud y estado `200`, con el encabezado `Authorization` y los datos personales censurados.
 
 #### Paso 5. Construir la solicitud de autorización OAuth
 
@@ -400,7 +396,7 @@ https://www.strava.com/oauth/authorize
 
 SportApp debe generar un `state` impredecible, asociarlo al usuario autenticado y al intento de vinculación, asignarle una expiración corta y consumirlo una sola vez. La URI de retorno debe pertenecer al dominio configurado en el panel. El `client_id` es común, pero cada deportista genera una autorización, scopes y tokens independientes.
 
-**Pantallazo S6-06:** pantalla de consentimiento mostrando la aplicación y los permisos solicitados; ocultar nombre y fotografía del atleta.
+**Pantallazo S7-06:** pantalla de consentimiento mostrando la aplicación y los permisos solicitados; ocultar nombre y fotografía del atleta.
 
 #### Paso 6. Autorizar y validar el retorno
 
@@ -414,7 +410,7 @@ SportApp debe generar un `state` impredecible, asociarlo al usuario autenticado 
 
 El `code` es breve y de un solo uso. No debe publicarse ni permanecer visible en un pantallazo.
 
-**Pantallazo S6-07:** retorno al callback con el resultado del flujo, pero con `code` y `state` completamente cubiertos.
+**Pantallazo S7-07:** retorno al callback con el resultado del flujo, pero con `code` y `state` completamente cubiertos.
 
 #### Paso 7. Intercambiar el código por tokens
 
@@ -430,7 +426,7 @@ curl -X POST "https://www.strava.com/oauth/token" \
 
 La respuesta incluye `access_token`, `refresh_token`, `expires_at`, `expires_in`, atleta y scopes. Guardar los tokens cifrados, conservar los scopes concedidos y no copiar la respuesta completa a la evidencia.
 
-**Pantallazo S6-08:** estado exitoso del intercambio y nombres de los campos recibidos, con valores de tokens, atleta y expiración censurados cuando permitan identificar la sesión.
+**Pantallazo S7-08:** estado exitoso del intercambio y nombres de los campos recibidos, con valores de tokens, atleta y expiración censurados cuando permitan identificar la sesión.
 
 #### Paso 8. Consultar el atleta y sus actividades
 
@@ -443,9 +439,9 @@ curl -X GET "https://www.strava.com/api/v3/athlete/activities?page=1&per_page=10
 
 `GET /athlete/activities` requiere `activity:read`. Las actividades con visibilidad “Only Me” no aparecen salvo que exista justificación y el atleta haya concedido `activity:read_all`. Para la evidencia basta una página pequeña; no se debe publicar el cuerpo completo de una actividad real.
 
-**Pantallazo S6-09:** respuesta `200` de `/athlete` sanitizada.
+**Pantallazo S7-09:** respuesta `200` de `/athlete` sanitizada.
 
-**Pantallazo S6-10:** respuesta `200` de `/athlete/activities` mostrando estructura y cantidad, con nombres, coordenadas, rutas, identificadores y demás datos personales ocultos.
+**Pantallazo S7-10:** respuesta `200` de `/athlete/activities` mostrando estructura y cantidad, con nombres, coordenadas, rutas, identificadores y demás datos personales ocultos.
 
 #### Paso 9. Probar la renovación del access token
 
@@ -461,7 +457,7 @@ curl -X POST "https://www.strava.com/oauth/token" \
 
 Si al token le queda más de una hora, Strava puede devolver el access token vigente. Si expiró o le quedan 3.600 segundos o menos, devuelve uno nuevo. Cada respuesta puede traer un refresh token distinto; debe persistirse atómicamente y usarse en la siguiente renovación.
 
-**Pantallazo S6-11:** renovación exitosa con todos los tokens y datos de sesión censurados.
+**Pantallazo S7-11:** renovación exitosa con todos los tokens y datos de sesión censurados.
 
 #### Paso 10. Ampliar y validar la capacidad multiusuario
 
@@ -472,13 +468,13 @@ Si al token le queda más de una hora, Strava puede devolver el access token vig
 5. Antes de superar diez atletas conectados, enviar la aplicación a revisión de Strava con su descripción, política de privacidad, tratamiento de datos y flujo de desvinculación.
 6. No habilitar la opción para más usuarios que la capacidad aprobada por Strava.
 
-**Pantallazo S6-12:** capacidad ampliada o estado de la solicitud de ampliación, con secretos y datos personales ocultos.
+**Pantallazo S7-12:** capacidad ampliada o estado de la solicitud de ampliación, con secretos y datos personales ocultos.
 
 #### Paso 11. Verificar desvinculación y revocación
 
 La integración final debe permitir al atleta desvincular su cuenta, revocar el acceso en Strava, eliminar los tokens y bloquear nuevas sincronizaciones. La política debe explicar qué ocurre con las actividades ya importadas. Los webhooks se incorporarán en la fase de ambiente público para recibir revocaciones y cambios sin sondeo continuo.
 
-**Pantallazo S6-13:** pantalla de aplicaciones autorizadas o confirmación de desvinculación, sin datos personales.
+**Pantallazo S7-13:** pantalla de aplicaciones autorizadas o confirmación de desvinculación, sin datos personales.
 
 ### 3.4 Recorrido que debe implementar SportApp después de la prueba manual
 
@@ -499,21 +495,21 @@ La integración final debe permitir al atleta desvincular su cuenta, revocar el 
 
 | Código | Evidencia | Estado |
 | --- | --- | --- |
-| S6-01 | Cuenta de prueba preparada | Pendiente |
-| S6-02 | Registro de la aplicación | Pendiente |
-| S6-03 | Panel, capacidad y límites con secretos ocultos | Pendiente |
-| S6-04 | Variables configuradas con valores ocultos | Pendiente |
-| S6-05 | Primera llamada `GET /athlete` | Pendiente |
-| S6-06 | Consentimiento OAuth | Pendiente |
-| S6-07 | Callback validado | Pendiente |
-| S6-08 | Intercambio de código | Pendiente |
-| S6-09 | Atleta autenticado | Pendiente |
-| S6-10 | Lista de actividades sanitizada | Pendiente |
-| S6-11 | Renovación de token | Pendiente |
-| S6-12 | Capacidad multiusuario ampliada o solicitada | Pendiente |
-| S6-13 | Desvinculación o revocación | Pendiente |
+| S7-01 | Cuenta de prueba preparada | Pendiente |
+| S7-02 | Registro de la aplicación | Pendiente |
+| S7-03 | Panel, capacidad y límites con secretos ocultos | Pendiente |
+| S7-04 | Variables configuradas con valores ocultos | Pendiente |
+| S7-05 | Primera llamada `GET /athlete` | Pendiente |
+| S7-06 | Consentimiento OAuth | Pendiente |
+| S7-07 | Callback validado | Pendiente |
+| S7-08 | Intercambio de código | Pendiente |
+| S7-09 | Atleta autenticado | Pendiente |
+| S7-10 | Lista de actividades sanitizada | Pendiente |
+| S7-11 | Renovación de token | Pendiente |
+| S7-12 | Capacidad multiusuario ampliada o solicitada | Pendiente |
+| S7-13 | Desvinculación o revocación | Pendiente |
 
-Los archivos se almacenarán en `assets/entregas/semana-06/` con nombres estables, por ejemplo `S6-02-registro-aplicacion.png`. Después de cada ejecución se actualizará la columna **Estado** y se insertará la imagen correspondiente sin sustituir los soportes ya existentes.
+Los archivos se almacenarán en `assets/entregas/semana-07/` con nombres estables, por ejemplo `S7-02-registro-aplicacion.png`. Después de cada ejecución se actualizará la columna **Estado** y se insertará la imagen correspondiente sin sustituir los soportes ya existentes.
 
 ### 3.6 Criterios de seguridad para los pantallazos
 
@@ -536,9 +532,9 @@ Los archivos se almacenarán en `assets/entregas/semana-06/` con nombres estable
 
 ### 3.8 Diseño técnico consolidado
 
-#### 3.8.1 Resultado de investigación de la entrega 2 de 3
+#### 3.8.1 Resultado de investigación y estado al cierre del Sprint 3
 
-La semana 6 consolida el **estado del arte y la definición documental de la integración con Strava para importar y dar seguimiento a entrenamientos** como segundo corte del Sprint 3. El alcance funcional, el patrón Adaptador, OAuth 2.0, los límites de consumo, la privacidad y la estrategia de pruebas son la base de HU031. **El backend quedó integrado en `develop` el 15 de noviembre** ([backend #72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)), con un simulador de Strava en lugar de credenciales reales (ver 3.8.13). HU031 no se presenta como funcionalidad terminada: siguen pendientes la plataforma (`T-HU031-PLAT`), el registro de la aplicación en Strava, la conexión real, el cliente móvil y el flujo E2E con datos de atletas.
+La semana 7 cierra el Sprint 3 con la integración de Strava para importar y dar seguimiento a entrenamientos. El alcance funcional, el patrón Adaptador, OAuth 2.0, los límites de consumo, la privacidad y la estrategia de pruebas son la base de HU031. **El backend quedó integrado en `develop` el 15 de noviembre** ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)), el cliente móvil el 16 y 21 de noviembre ([#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) y [#40](https://github.com/lfnavarroj1/sport-app-movil/pull/40)) y la plataforma el 21 de noviembre ([#65](https://github.com/lfnavarroj1/sport-app-platform/pull/65)); las releases backend `v0.5.0`, móvil `v0.3.0` y plataforma `v0.5.0` están publicadas. HU031 está **finalizada**. Siguen pendientes, y no se presentan como cumplidos, el registro de la aplicación en Strava, la conexión real y el flujo E2E con datos de atletas: la integración se valida con el simulador (ver 3.8.13).
 
 La investigación se contrastó con la [documentación oficial de autenticación](https://developers.strava.com/docs/authentication/), la [referencia de la API V3](https://developers.strava.com/docs/reference/), la [API de webhooks](https://developers.strava.com/docs/webhooks/), los [límites de consumo](https://developers.strava.com/docs/rate-limits/) y las [guías de marca](https://developers.strava.com/guidelines/). El diseño interno vinculante se conserva en [ADR-042 — Integración con Strava](../../arquitectura/decisiones/ADR-042-integracion-strava.md), [ADR-007 — Adaptador Strava](../../arquitectura/decisiones/ADR-007-adaptador-strava.md), [EXP-002 — Adaptador Strava](../../arquitectura/experimentos/EXP-002-adaptador-strava.md) y el [paquete HU031](../../arquitectura/guias-desarrollo/tareas-hu/HU031-integrar-strava.md).
 
@@ -968,12 +964,12 @@ La evidencia final debe incluir OpenAPI, esquemas de eventos, migraciones, prueb
 
 #### 3.8.12 Hoja de ruta posterior al estado del arte
 
-| Fase | Resultado esperado | Estado al corte de la semana 6 |
+| Fase | Resultado esperado | Estado al cierre de la semana 7 |
 | --- | --- | --- |
-| 1. Plataforma | Aplicación registrada, secretos, base `terceros`, tópico, suscripción y simulador | Pendiente: `T-HU031-PLAT` sin ejecutar y aplicación aún no registrada en Strava. El simulador ya existe en backend |
+| 1. Plataforma | Aplicación registrada, secretos, base `terceros`, tópico, suscripción y simulador | Parcial: integración de plataforma fusionada ([#65](https://github.com/lfnavarroj1/sport-app-platform/pull/65)); falta registrar la aplicación en Strava y validar con secretos reales |
 | 2. Backend Terceros | OAuth, almacenamiento cifrado, sincronización manual, normalización y outbox | **Integrada** ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)) |
 | 3. Entrenamientos | Consumidor idempotente y proyección `source = STRAVA` en HU011/HU033 | **Integrada** ([#72](https://github.com/lfnavarroj1/sport-app-backend/pull/72)) |
-| 4. Móvil | Consentimiento, Custom Tabs, estado, sincronización y desvinculación | En revisión: PR [#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) (`T-HU031-MOB`), CI en curso al corte |
+| 4. Móvil | Consentimiento, Custom Tabs, estado, sincronización y desvinculación | **Integrada** ([#39](https://github.com/lfnavarroj1/sport-app-movil/pull/39) y [#40](https://github.com/lfnavarroj1/sport-app-movil/pull/40)); móvil `v0.3.0` publicada |
 | 5. Validación | EXP-002, pruebas de resiliencia y E2E real controlado | Parcial: EXP-002 y resiliencia verificadas con simulador; EXP-002 real, carga Locust y E2E real dependen de la fase 1 |
 | 6. Evolución | Webhooks y streams detallados según necesidad y autorización | Fuera del MVP; documentado |
 
@@ -1040,13 +1036,12 @@ Cambio de la semana 7 en el Project:
 
 ## 5. Video con evidencias — 15 puntos
 
-El video de la semana 6 presenta las evidencias de la **entrega 2 de 3 del Sprint 3**:
+El video de la semana 7 presenta las evidencias de la **entrega 3 de 3 (cierre) del Sprint 3**:
 
 | Evidencia | Enlace |
 | --- | --- |
-| YouTube — semana 6 | https://youtu.be/1itP95w-twQ |
-| VoiceThread — semana 6 | https://voicethread.com/myvoice/thread/34700925 |
-
+| YouTube — semana 7 | Pendiente de publicar |
+| VoiceThread — semana 7 | Pendiente de publicar |
 
 ## 6. Enlaces oficiales
 

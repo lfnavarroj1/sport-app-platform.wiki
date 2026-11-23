@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Estrategia de releases de SportApp</title>
+  <desc id="desc">Orden de publicación de las releases al cerrar el Sprint 3: backend y frontend, móvil, PR de submódulos, revisión del sprint, plataforma y despliegue en GCP, todas lanzadas desde un solo script con menú.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1200" height="640" rx="14" fill="#fff"/>
+  <text x="600" y="46" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#111827">Estrategia de releases de SportApp</text>
+  <text x="600" y="76" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Un solo script con menú (sportapp-release.ps1) · composición publicada al cierre del Sprint 3</text>
+  <rect x="40" y="110" width="340" height="170" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <circle cx="70" cy="142" r="16" fill="#1d4ed8"/><text x="70" y="148" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">1</text>
+  <text x="96" y="148" font-family="Arial" font-size="18" font-weight="700" fill="#111827">Backend y frontend</text>
+  <text x="60" y="188" font-family="Arial" font-size="13" fill="#334155">sportapp-release.ps1 · «Backend y frontend»</text>
+  <text x="60" y="212" font-family="Arial" font-size="13" fill="#334155">Tag → Cloud Build → imágenes por digest</text>
+  <rect x="60" y="232" width="300" height="32" rx="16" fill="#fff" stroke="#93c5fd"/><text x="210" y="253" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#1d4ed8">Backend v0.5.0 · Web v0.3.0 (sin cambios)</text>
+  <path d="M384 195H424" stroke="#64748b" stroke-width="2.4" fill="none" marker-end="url(#a)"/>
+  <rect x="430" y="110" width="340" height="170" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="2"/>
+  <circle cx="460" cy="142" r="16" fill="#7c3aed"/><text x="460" y="148" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">2</text>
+  <text x="486" y="148" font-family="Arial" font-size="18" font-weight="700" fill="#111827">Aplicación móvil</text>
+  <text x="450" y="188" font-family="Arial" font-size="13" fill="#334155">sportapp-release.ps1 · «Solo aplicación móvil»</text>
+  <text x="450" y="212" font-family="Arial" font-size="13" fill="#334155">APK firmado + SHA256SUMS en GitHub Release</text>
+  <rect x="450" y="232" width="300" height="32" rx="16" fill="#fff" stroke="#c4b5fd"/><text x="600" y="253" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#7c3aed">Móvil v0.3.0</text>
+  <path d="M774 195H814" stroke="#64748b" stroke-width="2.4" fill="none" marker-end="url(#a)"/>
+  <rect x="820" y="110" width="340" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="850" cy="142" r="16" fill="#475569"/><text x="850" y="148" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">3</text>
+  <text x="876" y="148" font-family="Arial" font-size="18" font-weight="700" fill="#111827">PR de submódulos</text>
+  <text x="840" y="188" font-family="Arial" font-size="13" fill="#334155">Fija los tags publicados en el manifiesto</text>
+  <text x="840" y="212" font-family="Arial" font-size="13" fill="#334155">PR hacia develop de la plataforma (#75)</text>
+  <rect x="840" y="232" width="300" height="32" rx="16" fill="#fff" stroke="#94a3b8"/><text x="990" y="253" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#475569">Backend v0.5.0 · Móvil v0.3.0</text>
+  <rect x="40" y="320" width="340" height="170" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+  <circle cx="70" cy="352" r="16" fill="#b45309"/><text x="70" y="358" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">4</text>
+  <text x="96" y="358" font-family="Arial" font-size="18" font-weight="700" fill="#111827">Revisión del sprint</text>
+  <text x="60" y="398" font-family="Arial" font-size="13" fill="#334155">Lo integrado en develop se considera aceptado</text>
+  <text x="60" y="422" font-family="Arial" font-size="13" fill="#334155">El script toma las HU de los commits</text>
+  <rect x="60" y="442" width="300" height="32" rx="16" fill="#fff" stroke="#fcd34d"/><text x="210" y="463" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#b45309">HU031 aceptada</text>
+  <path d="M384 405H424" stroke="#64748b" stroke-width="2.4" fill="none" marker-end="url(#a)"/>
+  <rect x="430" y="320" width="340" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="460" cy="352" r="16" fill="#475569"/><text x="460" y="358" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">5</text>
+  <text x="486" y="358" font-family="Arial" font-size="18" font-weight="700" fill="#111827">Plataforma</text>
+  <text x="450" y="398" font-family="Arial" font-size="13" fill="#334155">sportapp-release.ps1 · «Plataforma»</text>
+  <text x="450" y="422" font-family="Arial" font-size="13" fill="#334155">Manifiesto releases/v0.5.0.yaml</text>
+  <rect x="450" y="442" width="300" height="32" rx="16" fill="#fff" stroke="#94a3b8"/><text x="600" y="463" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#475569">SportApp v0.5.0</text>
+  <path d="M774 405H814" stroke="#64748b" stroke-width="2.4" fill="none" marker-end="url(#a)"/>
+  <rect x="820" y="320" width="340" height="170" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <circle cx="850" cy="352" r="16" fill="#15803d"/><text x="850" y="358" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#fff">6</text>
+  <text x="876" y="358" font-family="Arial" font-size="18" font-weight="700" fill="#111827">Despliegue en GCP</text>
+  <text x="840" y="398" font-family="Arial" font-size="13" fill="#334155">sportapp-gcp.ps1 promote</text>
+  <text x="840" y="422" font-family="Arial" font-size="13" fill="#334155">Cloud Deploy + aprobación humana</text>
+  <rect x="840" y="442" width="300" height="32" rx="16" fill="#fff" stroke="#86efac"/><text x="990" y="463" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#15803d">Solo backend y frontend web</text>
+  <path d="M990 280 V300 H210 V320" stroke="#64748b" stroke-width="2.4" fill="none" marker-end="url(#a)"/>
+  <rect x="40" y="520" width="1120" height="90" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="600" y="552" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#0f172a">Ninguna release dispara a otra: cada una se lanza por separado y conserva su propio SemVer.</text>
+  <text x="600" y="578" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Solo GCP recibe despliegues, y únicamente de backend y frontend web; el APK se distribuye desde su GitHub Release.</text>
+  <text x="600" y="600" text-anchor="middle" font-family="Arial" font-size="13" fill="#64748b">Menú único: sportapp.ps1 (opción 2, releases en secuencia con una confirmación por etapa).</text>
+</svg>
