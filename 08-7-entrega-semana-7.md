@@ -62,7 +62,7 @@ Los repositorios mantienen canalizaciones independientes. La parametrización se
 | Plataforma | `scripts/sportapp-release.ps1` (opción *Plataforma*) | SportApp `v0.5.0` publicada como versión coordinada |
 | Menú único | `scripts/sportapp.ps1` | Opción 2: releases en secuencia con una confirmación por etapa; delega en `sportapp-release.ps1` |
 
-![Flujo de trabajo y estrategia de versionamiento](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/flujo-trabajo-versionamiento-repositorios-semana-7.svg)
+![Flujo de trabajo y estrategia de versionamiento](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/flujo-trabajo-versionamiento-repositorios-semana-7.svg?v=2)
 
 *Figura 1. Flujo de trabajo y versionamiento al cierre del Sprint 3: backend `v0.5.0`, frontend web `v0.3.0`, móvil `v0.3.0` y plataforma `v0.5.0`. Las releases se publican con un solo script con menú, en el orden backend y frontend, móvil, revisión del sprint y plataforma.*
 
