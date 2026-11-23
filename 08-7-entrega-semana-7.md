@@ -57,13 +57,14 @@ Los repositorios mantienen canalizaciones independientes. La parametrización se
 
 | Recorrido | Lanzador | Resultado verificado |
 | --- | --- | --- |
-| Cloud | `scripts/sportapp-release.ps1` | Backend `v0.4.0` y frontend web `v0.3.0` publicados |
-| Móvil | `scripts/sportapp-release-movil.ps1` | Aplicación móvil `v0.2.0` publicada |
-| Plataforma | `scripts/sportapp-release-plataforma.ps1` | SportApp `v0.1.0` publicada como versión coordinada |
+| Cloud | `scripts/sportapp-release.ps1` (opción *Backend y frontend*) | Backend `v0.5.0` publicado; frontend web `v0.3.0` sin cambios |
+| Móvil | `scripts/sportapp-release.ps1` (opción *Solo aplicación móvil*) | Aplicación móvil `v0.3.0` publicada |
+| Plataforma | `scripts/sportapp-release.ps1` (opción *Plataforma*) | SportApp `v0.5.0` publicada como versión coordinada |
+| Menú único | `scripts/sportapp.ps1` | Opción 2: releases en secuencia con una confirmación por etapa; delega en `sportapp-release.ps1` |
 
-![Flujo de trabajo y estrategia de versionamiento](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-04/flujo-trabajo-versionamiento-repositorios.svg)
+![Flujo de trabajo y estrategia de versionamiento](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-07/flujo-trabajo-versionamiento-repositorios-semana-7.svg)
 
-*Figura 1. Parametrización DevOps conservada como línea base para la entrega 2 de 3 del Sprint 3.*
+*Figura 1. Flujo de trabajo y versionamiento al cierre del Sprint 3: backend `v0.5.0`, frontend web `v0.3.0`, móvil `v0.3.0` y plataforma `v0.5.0`. Las releases se publican con un solo script con menú, en el orden backend y frontend, móvil, revisión del sprint y plataforma.*
 
 ![Estrategia de releases separadas](https://raw.githubusercontent.com/wiki/lfnavarroj1/sport-app-platform/assets/entregas/semana-03/estrategia-release-separada.svg)
 
@@ -157,10 +158,10 @@ La tabla siguiente conserva los cambios integrados que forman la línea base té
 
 | Repositorio | Versión vigente al corte | Estado |
 | --- | --- | --- |
-| Backend | [`v0.4.0`](https://github.com/lfnavarroj1/sport-app-backend/releases/tag/v0.4.0) | Publicada |
+| Backend | [`v0.5.0`](https://github.com/lfnavarroj1/sport-app-backend/releases/tag/v0.5.0) | Publicada |
 | Frontend web | [`v0.3.0`](https://github.com/lfnavarroj1/sport-app-frontend/releases/tag/v0.3.0) | Publicada |
-| Aplicación móvil | [`v0.2.0`](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.2.0) | Publicada |
-| Plataforma | [`v0.1.0`](https://github.com/lfnavarroj1/sport-app-platform/releases/tag/v0.1.0) | Publicada |
+| Aplicación móvil | [`v0.3.0`](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.3.0) | Publicada |
+| Plataforma | [`v0.5.0`](https://github.com/lfnavarroj1/sport-app-platform/releases/tag/v0.5.0) | Publicada: composición backend `v0.5.0`, frontend `v0.3.0` y móvil `v0.3.0`; HU031 aceptada |
 
 ### 1.5 Ejecución de pruebas — 10 puntos
 
@@ -1055,7 +1056,7 @@ El video de la semana 6 presenta las evidencias de la **entrega 2 de 3 del Sprin
 | Backend | [`sport-app-backend`](https://github.com/lfnavarroj1/sport-app-backend) |
 | Frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
 | Aplicación móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
-| Descarga del APK móvil | [APK `sportapp-movil-v0.2.0-sistema-v0.1.0.apk`](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.2.0/sportapp-movil-v0.2.0-sistema-v0.1.0.apk) · [release móvil v0.2.0](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.2.0) · [SHA256SUMS](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.2.0/SHA256SUMS) |
+| Descarga del APK móvil | [APK `sportapp-movil-v0.3.0-sistema-v0.2.0.apk`](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.3.0/sportapp-movil-v0.3.0-sistema-v0.2.0.apk) · [release móvil v0.3.0](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.3.0) · [SHA256SUMS](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.3.0/SHA256SUMS) |
 | Web (release del frontend) | [Frontend web v0.3.0](https://github.com/lfnavarroj1/sport-app-frontend/releases/tag/v0.3.0) |
 | Tablero | [SportApp Platform — Project 4](https://github.com/users/lfnavarroj1/projects/4) |
 | Esta entrega | [Entrega de la semana 7](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-7-entrega-semana-7) |
