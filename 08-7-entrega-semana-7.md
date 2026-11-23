@@ -1057,7 +1057,7 @@ El video de la semana 6 presenta las evidencias de la **entrega 2 de 3 del Sprin
 | Frontend web | [`sport-app-frontend`](https://github.com/lfnavarroj1/sport-app-frontend) |
 | Aplicación móvil | [`sport-app-movil`](https://github.com/lfnavarroj1/sport-app-movil) |
 | Descarga del APK móvil | [APK `sportapp-movil-v0.3.0-sistema-v0.2.0.apk`](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.3.0/sportapp-movil-v0.3.0-sistema-v0.2.0.apk) · [release móvil v0.3.0](https://github.com/lfnavarroj1/sport-app-movil/releases/tag/v0.3.0) · [SHA256SUMS](https://github.com/lfnavarroj1/sport-app-movil/releases/download/v0.3.0/SHA256SUMS) |
-| Web (release del frontend) | [Frontend web v0.3.0](https://github.com/lfnavarroj1/sport-app-frontend/releases/tag/v0.3.0) |
+| Web (aplicación desplegada) | [https://web-661510407464.us-central1.run.app/](https://web-661510407464.us-central1.run.app/) · [release del frontend v0.3.0](https://github.com/lfnavarroj1/sport-app-frontend/releases/tag/v0.3.0) |
 | Tablero | [SportApp Platform — Project 4](https://github.com/users/lfnavarroj1/projects/4) |
 | Esta entrega | [Entrega de la semana 7](https://github.com/lfnavarroj1/sport-app-platform/wiki/08-7-entrega-semana-7) |
 
