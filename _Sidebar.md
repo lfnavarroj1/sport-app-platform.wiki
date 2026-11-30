@@ -1,6 +1,7 @@
 # SportApp
 
 - [Inicio](Home)
+- [Manual de usuario](11-manual-de-usuario)
 - [Resumen ejecutivo](01-resumen-ejecutivo)
 - [Planeación y sprints](02-planeacion-y-sprints)
 - [Avance de historias y MVP](03-avance-historias-y-mvp)
